@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, animate, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Star, Moon, Sun, Check, Layers, Hourglass, UserCog, Plane, Tags, Clock, FileText, Route, BellRing, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Star, Moon, Sun, Check, Layers, Hourglass, UserCog, Plane, Tags, Clock, FileText, Route, BellRing, ArrowUpWideNarrow, CalendarRange, Timer, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 import { Booking } from "@/components/sections/Booking";
 import { Backdrop, Head, Fade, BrowserFrame, PhoneMockup, Lightbox, SOFT, preloadImage, type ZoomState } from "@/components/ui/kit";
@@ -60,19 +60,22 @@ const T = {
     },
     bentoLabel: "Napredne funkcije",
     bentoH1: "Više od rezervacija,",
-    bentoH2: "devet stvari koje štede vrijeme",
+    bentoH2: "dvanaest stvari koje štede vrijeme",
     bentoSub: "Osnova je naš rent a car sistem, isti koji koristi i Maximum. Ovo smo razvili za firmu s većom flotom i više gostiju, a danas može raditi i kod vas.",
     bentoLink: "Pogledajte i Maximum case study",
     modules: [
       { k: "group", t: "Ista vozila kao jedan model", d: "Više istih automobila gost vidi kao jedan model. Kad stigne upit, sistem sam dodijeli slobodno vozilo, a vlasnik ga uvijek može zamijeniti." },
       { k: "wait", t: "Traka Čeka vozilo", d: "Rezervacija kojoj još nije dodijeljen auto ne nestaje. Stoji na vrhu kalendara dok joj ne dodijelite vozilo." },
+      { k: "bump", t: "Duži najam ima prednost", d: "Kad je sve zauzeto, a neko traži duži najam, sajt mu ipak ponudi auto koji ima samo jednu kratku rezervaciju. Kratka se prebaci na drugo vozilo, a veći posao ostaje u firmi." },
+      { k: "gap", t: "Cijena za rupe u kalendaru", d: "Slobodan dan ili dva između dva najma prodaju se po višoj cijeni, uz ograničenu kilometražu za jednodnevni najam. Koliko, bira vlasnik." },
+      { k: "tariff", t: "Sezona, akcije i popusti", d: "Ljetne cijene, minimalan broj dana u sezoni i popust samo na izabrana vozila računaju se sami, i na sajtu i u panelu." },
+      { k: "pause", t: "Pauza i tolerancija", d: "Auto ostaje nedostupan onoliko koliko treba za pregled i pripremu, a gost koji kasni sat ili dva ne plaća novi dan." },
       { k: "staff", t: "Nalozi za radnike", d: "Radnik se prijavljuje svojim imenom i šifrom i vidi samo kalendar: koji auto izdaje, a koji vraća. Cijene i postavke ne vidi." },
-      { k: "transfer", t: "Parking i transferi", d: "Posebna stranica za parking kod aerodroma i transfere do pet aerodroma, s upitom direktno na WhatsApp." },
-      { k: "tariff", t: "Sezona, akcije i duži najam", d: "Ljetne cijene, akcijski popusti i niža dnevna cijena za duži najam računaju se sami, i na sajtu i u panelu." },
       { k: "hold", t: "Gost nije došao ili kasni", d: "Jednim klikom oslobodite auto ili ga zadržite blokiranim još 24 sata, da se sljedeći najam ne preklopi." },
       { k: "contract", t: "Ugovor jednim klikom", d: "Iz rezervacije nastaje ugovor s podacima gosta, vozača i vozila, spreman za štampu." },
+      { k: "transfer", t: "Parking i transferi", d: "Posebna stranica za parking kod aerodroma i transfere do pet aerodroma, s upitom direktno na WhatsApp." },
       { k: "route", t: "Dostava i plan puta", d: "Gost može zatražiti dostavu na svoju adresu te upisati rutu i okvirnu kilometražu, pa agencija sve zna prije poziva." },
-      { k: "notify", t: "Obavijesti i zaštita", d: "Vlasnik svaki upit odmah dobija na email, a gost potvrdu na svom jeziku. Forme su zaštićene od botova i lažnih upita." },
+      { k: "notify", t: "Zvončić i obavijesti", d: "Novi upiti, poruke i upozorenja stižu na zvončić u panelu i na email vlasnika, a gost dobija potvrdu na svom jeziku. Forme su zaštićene od botova." },
     ],
     ctaH: "Želite ovakav sistem za svoju flotu?",
     ctaSub: "Fast & Furious koristi Premium paket, namijenjen flotama od 20 vozila naviše. Isti sistem prilagođavamo vašim vozilima, cijenama i lokacijama.",
@@ -135,19 +138,22 @@ const T = {
     },
     bentoLabel: "Advanced features",
     bentoH1: "More than bookings,",
-    bentoH2: "nine things that save time",
+    bentoH2: "twelve things that save time",
     bentoSub: "The base is our car rental system, the same one Maximum uses. We built this for a company with a bigger fleet and more guests, and today it can run for you too.",
     bentoLink: "See the Maximum case study too",
     modules: [
       { k: "group", t: "Identical cars as one model", d: "Guests see several identical cars as one model. When a request comes in, the system assigns a free car, and the owner can always swap it." },
       { k: "wait", t: "Waiting for a car lane", d: "A booking without an assigned car never disappears. It stays on top of the calendar until you give it a car." },
+      { k: "bump", t: "Longer rentals come first", d: "When everything is booked and someone asks for a longer rental, the site still offers a car that has just one short booking. The short one moves to another car and the bigger deal stays with the company." },
+      { k: "gap", t: "Pricing for calendar gaps", d: "A free day or two between rentals sells at a higher rate, with limited mileage for one day rentals. The owner decides how much." },
+      { k: "tariff", t: "Seasons, deals and discounts", d: "Summer rates, a minimum number of days in season and discounts on selected cars only are calculated automatically, on the site and in the panel." },
+      { k: "pause", t: "Buffer and grace time", d: "A car stays unavailable as long as it takes to check and prepare it, and a guest who is an hour or two late does not pay an extra day." },
       { k: "staff", t: "Staff accounts", d: "Staff log in with their own name and password and see only the calendar: which car goes out and which comes back. No prices, no settings." },
-      { k: "transfer", t: "Parking and transfers", d: "A separate page for airport parking and transfers to five airports, with requests going straight to WhatsApp." },
-      { k: "tariff", t: "Seasons, deals and longer rentals", d: "Summer rates, discounts and a lower daily price for longer rentals are calculated automatically, on the site and in the panel." },
       { k: "hold", t: "No show or late return", d: "One click frees the car or keeps it blocked for another 24 hours, so the next rental never overlaps." },
       { k: "contract", t: "Contract in one click", d: "A booking turns into a contract with guest, driver and car details, ready to print." },
+      { k: "transfer", t: "Parking and transfers", d: "A separate page for airport parking and transfers to five airports, with requests going straight to WhatsApp." },
       { k: "route", t: "Delivery and route plan", d: "Guests can ask for delivery to their address and enter the route and rough mileage, so the agency knows everything before the call." },
-      { k: "notify", t: "Notifications and protection", d: "The owner gets every request by email right away, and the guest gets a confirmation in their language. Forms are protected from bots and fake requests." },
+      { k: "notify", t: "Bell and notifications", d: "New requests, messages and warnings land on the bell in the panel and in the owner's email, and the guest gets a confirmation in their language. Forms are protected from bots." },
     ],
     ctaH: "Want a system like this for your fleet?",
     ctaSub: "Fast & Furious runs on the Premium package, made for fleets of 20 cars and more. We adapt the same system to your cars, prices and locations.",
@@ -175,7 +181,7 @@ const IMG = {
   adminMob: { light: "/portfolio/ff-kalendar-mob-svijetla.webp", dark: "/portfolio/ff-kalendar-mob-tamna.webp" },
   fine: "/portfolio/ff-kazne.webp",
 };
-const MODULE_ICONS: Record<string, LucideIcon> = { group: Layers, wait: Hourglass, staff: UserCog, transfer: Plane, tariff: Tags, hold: Clock, contract: FileText, route: Route, notify: BellRing };
+const MODULE_ICONS: Record<string, LucideIcon> = { bump: ArrowUpWideNarrow, gap: CalendarRange, pause: Timer, group: Layers, wait: Hourglass, staff: UserCog, transfer: Plane, tariff: Tags, hold: Clock, contract: FileText, route: Route, notify: BellRing };
 const EASE = [0.22, 1, 0.36, 1] as const;
 const STEP_MS = 5200;
 
@@ -494,7 +500,7 @@ function Modules({ d }: { d: Copy }) {
                          whileInView={{ opacity: 1, y: 0 }}
                          viewport={{ once: true, amount: 0.3 }}
                          transition={reduce ? { duration: 0 } : { duration: 0.55, delay: (i % 3) * 0.07, ease: EASE }}
-                         className={`group rounded-[20px] p-5 transition-[border-color,box-shadow] duration-300 sm:p-7 ${i === d.modules.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""} ${
+                         className={`group rounded-[20px] p-5 transition-[border-color,box-shadow] duration-300 sm:p-7 ${
                            tone === "navy" ? "bg-[#0F172A]" : tone === "ocean" ? "bg-[#0F3554]" : "border border-[#E5E7EB] bg-white hover:border-[#CBD5E1] hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_32px_-20px_rgba(15,23,42,0.25)]"}`}
                          style={dark ? { boxShadow: "0 1px 2px rgba(15,23,42,0.06), 0 24px 48px -28px rgba(15,23,42,0.5)" } : undefined}>
                 <div className="flex items-center justify-between">
