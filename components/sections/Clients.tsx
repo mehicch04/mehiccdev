@@ -10,7 +10,7 @@ type L = "bs" | "en";
 const LIST: { name: string; img: string; href: string; live: boolean; cat: Record<L, string> }[] = [
   { name: "Maximum Rent a Car", img: "/portfolio/maximum-poslije.webp", href: "/maximum", live: true, cat: { bs: "Sistem za online rezervacije vozila", en: "Online vehicle booking system" } },
   { name: "OxyBaric Mostar", img: "/portfolio/oxybaric.webp", href: "/portfolio", live: true, cat: { bs: "Digitalna prezentacija klinike", en: "Digital presence for a clinic" } },
-  { name: "Adnan Gosto", img: "/portfolio/gosto-hero.webp", href: "/portfolio", live: false, cat: { bs: "Platforma za online coaching", en: "Online coaching platform" } },
+  { name: "Adnan Gosto", img: "/portfolio/gosto-naslovna.webp", href: "/portfolio", live: false, cat: { bs: "Web aplikacija za online coaching", en: "Online coaching web app" } },
   { name: "Roobet Rewards", img: "/portfolio/roobet.webp", href: "https://roobet.com/", live: true, cat: { bs: "Dizajn programa nagrada", en: "Rewards program design" } },
 ];
 
