@@ -27,7 +27,7 @@ const ROI: Record<Kind, { value: number; extra: number; max: number; vmax: numbe
 const PRICES: Record<Kind, { price: number; old?: number }[]> = {
   web: [{ price: 690 }, { price: 990, old: 1290 }, { price: 1490 }],
   app: [{ price: 990 }, { price: 1790, old: 2290 }, { price: 2890 }],
-  rc: [{ price: 1390 }, { price: 1990, old: 2490 }, { price: 2990, old: 3490 }],
+  rc: [{ price: 1290, old: 1490 }, { price: 2190, old: 2490 }, { price: 2990, old: 3490 }],
 };
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -75,12 +75,12 @@ const COPY: Record<L, Copy> = {
           items: ["Online plaćanje i depozit", "Povezivanje s Google Calendarom i drugim alatima", "Automatizacije rutinskih poslova", "Detaljne dozvole po članu tima", "Prioritetna podrška"] },
       ]),
       rc: withPrices("rc", [
-        { name: "Start", for: "3 do 9 vozila", tag: "Katalog vozila i forma za rezervaciju.", time: "2 do 3 sedmice",
-          items: ["Sajt s katalogom vozila i cijenama", "Forma za rezervaciju, upit stiže na email", "Dugme za poziv i WhatsApp", "Prilagođeno telefonu", "Izmjene vozila i cijena radimo mi, po satu"] },
-        { name: "Pro", for: "10 do 20 vozila", tag: "Kompletan sistem kao kod Maximuma.", time: "3 do 4 sedmice", base: "Sve iz Start paketa, plus:",
-          items: ["Admin panel: sami mijenjate vozila, cijene i slike", "Kalendar dostupnosti po vozilu", "Gost vidi samo slobodna vozila, nema duplih termina", "Potvrda rezervacije jednim klikom", "Obavijest za svaki novi upit", "Do 4 jezika po vašem izboru", "2 mjeseca podrške gratis"] },
-        { name: "Premium", for: "20+ vozila, više lokacija", tag: "Više poslovnica, jedan sistem.", time: "4 do 6 sedmica", base: "Sve iz Pro paketa, plus:",
-          items: ["Više poslovnica u jednom panelu", "Flota i preuzimanje po poslovnici", "Različito mjesto preuzimanja i vraćanja", "Pristup za osoblje po poslovnici", "Prioritetna podrška"] },
+        { name: "Start", for: "3 do 9 vozila", tag: "Sajt koji prima upite umjesto vas.", time: "2 do 3 sedmice",
+          items: ["Sajt na 2 jezika, prilagođen telefonu", "Katalog vozila s cijenama i galerijom", "Upit i kad su sva vozila zauzeta", "Mail vama i potvrda gostu", "Panel za vozila, cijene i upite", "1 mjesec podrške gratis"] },
+        { name: "Pro", for: "10 do 20 vozila", tag: "Kompletan sistem za rezervacije.", time: "3 do 4 sedmice", base: "Sve iz Start paketa, plus:",
+          items: ["Kalendar flote po tablicama", "Gost vidi samo slobodna vozila", "Potvrda jednim klikom, mail i WhatsApp gostu", "Sezone, cijena po dužini najma i akcije", "Ugovor jednim klikom i pretraga kazni", "Sajt na 3 jezika, cijene u KM i EUR", "2 mjeseca podrške gratis"] },
+        { name: "Premium", for: "20+ vozila, više lokacija", tag: "Sistem koji zarađuje i kad niste tu.", time: "4 do 6 sedmica", base: "Sve iz Pro paketa, plus:",
+          items: ["Nalozi za radnike i više poslovnica", "Ista vozila kao jedan model", "Duži najam ima prednost pred kratkim", "Viša cijena za rupe u kalendaru", "Sajt na 4 jezika", "3 mjeseca podrške gratis i prioritet"] },
       ]),
     },
   },
@@ -125,12 +125,12 @@ const COPY: Record<L, Copy> = {
           items: ["Online payment and deposit", "Google Calendar and other tool integrations", "Automation of routine work", "Detailed permissions per team member", "Priority support"] },
       ]),
       rc: withPrices("rc", [
-        { name: "Start", for: "3 to 9 vehicles", tag: "Vehicle catalogue and booking form.", time: "2 to 3 weeks",
-          items: ["Site with vehicle catalogue and prices", "Booking form, inquiries go to your email", "Call and WhatsApp buttons", "Built for phones", "We make vehicle and price changes, billed hourly"] },
-        { name: "Pro", for: "10 to 20 vehicles", tag: "The full system, like Maximum's.", time: "3 to 4 weeks", base: "Everything in Start, plus:",
-          items: ["Admin panel: edit vehicles, prices and photos yourself", "Availability calendar per vehicle", "Guests see only free vehicles, no double bookings", "Confirm a booking in one click", "Alert for every new inquiry", "Up to 4 languages of your choice", "2 months of free support"] },
-        { name: "Premium", for: "20+ vehicles, several locations", tag: "Several branches, one system.", time: "4 to 6 weeks", base: "Everything in Pro, plus:",
-          items: ["Several branches in one panel", "Fleet and pickup per branch", "Different pickup and return locations", "Staff access per branch", "Priority support"] },
+        { name: "Start", for: "3 to 9 vehicles", tag: "A site that takes inquiries for you.", time: "2 to 3 weeks",
+          items: ["Site in 2 languages, built for phones", "Vehicle catalogue with prices and gallery", "Inquiry even when every car is booked", "Email to you and confirmation to the guest", "Panel for vehicles, prices and inquiries", "1 month of free support"] },
+        { name: "Pro", for: "10 to 20 vehicles", tag: "The complete booking system.", time: "3 to 4 weeks", base: "Everything in Start, plus:",
+          items: ["Fleet calendar by plate number", "Guests see only free vehicles", "One click confirmation, email and WhatsApp to the guest", "Seasons, price by rental length and deals", "Contract in one click and fine lookup", "Site in 3 languages, prices in BAM and EUR", "2 months of free support"] },
+        { name: "Premium", for: "20+ vehicles, several locations", tag: "A system that earns even when you're away.", time: "4 to 6 weeks", base: "Everything in Pro, plus:",
+          items: ["Staff accounts and several branches", "Identical cars as one model", "Longer rentals take priority over short ones", "Higher price for gaps in the calendar", "Site in 4 languages", "3 months of free support and priority"] },
       ]),
     },
   },

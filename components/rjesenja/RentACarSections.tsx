@@ -9,7 +9,7 @@ import { RcCompare } from "@/components/rjesenja/RcCompare";
 import { SystemDemo } from "@/components/sections/SystemDemo";
 import { Booking } from "@/components/sections/Booking";
 import { Backdrop, Head, Fade, BrowserFrame, SOFT } from "@/components/ui/kit";
-import { PricingBuilder } from "@/components/sections/PricingBuilder";
+import { RcPlans } from "@/components/rjesenja/RcPlans";
 
 function Hero({ c }: { c: RcCopy }) {
   const h = c.hero;
@@ -164,10 +164,9 @@ function Packages({ c }: { c: RcCopy }) {
     <section id="paketi" className="relative bg-white scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <Head label={p.label} h={p.heading1} accent={p.headingAccent} />
-        <div className="mt-12">
-          <PricingBuilder embed fixed="rc" cta="#upit" id="rc-paketi" heading={false} />
+        <div className="mt-10">
+          <RcPlans />
         </div>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-[13px] text-[#64748B]">{p.note}</p>
 
         <div className="mx-auto mt-16 max-w-5xl">
           <p className="text-center text-[13px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">{p.afterHeading}</p>

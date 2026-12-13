@@ -74,19 +74,19 @@ export const COPY = {
     },
     packages: {
       label: "Paketi",
-      heading1: "Odaberite prema",
-      headingAccent: "veličini flote",
+      heading1: "Platite jednom,",
+      headingAccent: "bez provizije",
       recommended: "Preporučeno",
       items: [
         {
-          name: "Start", size: "3 do 9 vozila", price: "od 1.390 KM", priceNote: "jednokratno · oko €710",
+          name: "Start", size: "3 do 9 vozila", price: "od 1.290 KM", priceNote: "jednokratno · oko €660",
           perDay: "oko 3,80 KM dnevno u prvoj godini",
           catch: "Izmjene vozila i cijena radimo mi i naplaćuju se po satu.",
           features: ["Sajt na jednom jeziku", "Katalog vozila s cijenama", "Forma za rezervaciju", "Prilagođeno telefonu", "Bez admin panela"],
           cta: "Zatražite ponudu",
         },
         {
-          name: "Pro", size: "10 do 20 vozila", price: "od 1.990 KM", priceNote: "jednokratno · oko €1.015",
+          name: "Pro", size: "10 do 20 vozila", price: "od 2.190 KM", priceNote: "jednokratno · oko €1.120",
           perDay: "oko 5,45 KM dnevno u prvoj godini",
           bonus: "2 mjeseca besplatne podrške", bonusNote: "vrijednost 200 KM",
           catch: "Sve mijenjate sami iz panela, bez dodatnih troškova.",
@@ -173,7 +173,7 @@ export const COPY = {
       heading1: "Ono što nas",
       headingAccent: "najčešće pitaju",
       items: [
-        { q: "Koliko traje izrada?", a: "Start paket obično dvije do tri sedmice od trenutka kada dobijemo podatke i fotografije. Pro i Premium traju duže jer imaju admin panel i kalendar. Tačan rok dobijate uz ponudu." },
+        { q: "Koliko traje izrada?", a: "Start paket obično dvije do tri sedmice od trenutka kada dobijemo podatke i fotografije. Pro i Premium traju duže jer imaju kalendar flote i više funkcija. Tačan rok dobijate uz ponudu." },
         { q: "Šta je potrebno od vas?", a: "Popis vozila s cijenama, fotografije vozila i osnovni podaci firme. Ako nemate fotografije, dogovorimo snimanje. Sve ostalo radimo mi." },
         { q: "Može li se povezati s postojećim sajtom?", a: "Može. Sistem može zamijeniti postojeći sajt ili se dodati na vašu domenu kao poseban dio, ako želite zadržati ono što već imate." },
         { q: "Šta uključuje održavanje?", a: "Hosting, sigurnosne nadogradnje, backup i sitne izmjene u toku mjeseca. Dogovara se zasebno, nije obavezno i može se prekinuti." },
@@ -255,19 +255,19 @@ export const COPY = {
     },
     packages: {
       label: "Packages",
-      heading1: "Pick one by",
-      headingAccent: "your fleet size",
+      heading1: "Pay once,",
+      headingAccent: "no commission",
       recommended: "Recommended",
       items: [
         {
-          name: "Start", size: "3 to 9 vehicles", price: "from €710", priceNote: "one time · 1,390 KM",
+          name: "Start", size: "3 to 9 vehicles", price: "from €660", priceNote: "one time · 1,290 KM",
           perDay: "about €2 a day in the first year",
           catch: "We make vehicle and price changes for you, billed by the hour.",
           features: ["Single language website", "Vehicle catalogue with prices", "Booking form", "Built for phones", "No admin panel"],
           cta: "Request a quote",
         },
         {
-          name: "Pro", size: "10 to 20 vehicles", price: "from €1,015", priceNote: "one time · 1,990 KM",
+          name: "Pro", size: "10 to 20 vehicles", price: "from €1,120", priceNote: "one time · 2,190 KM",
           perDay: "about €2.80 a day in the first year",
           bonus: "2 months of free support", bonusNote: "€100 value",
           catch: "You change everything yourself from the panel, at no extra cost.",
@@ -354,7 +354,7 @@ export const COPY = {
       heading1: "What people",
       headingAccent: "ask us most",
       items: [
-        { q: "How long does it take to build?", a: "The Start package usually takes two to three weeks from the moment we get your details and photos. Pro and Premium take longer because of the admin panel and calendar. You get an exact timeline with the quote." },
+        { q: "How long does it take to build?", a: "The Start package usually takes two to three weeks from the moment we get your details and photos. Pro and Premium take longer because of the fleet calendar and extra features. You get an exact timeline with the quote." },
         { q: "What do you need from us?", a: "A list of vehicles with prices, vehicle photos and basic company details. If you do not have photos, we arrange a shoot. We handle the rest." },
         { q: "Can it work with our existing website?", a: "Yes. The system can replace your current site or sit on your domain as a separate part if you want to keep what you already have." },
         { q: "What does maintenance include?", a: "Hosting, security updates, backups and small changes during the month. It is agreed separately, it is optional and you can stop it." },
