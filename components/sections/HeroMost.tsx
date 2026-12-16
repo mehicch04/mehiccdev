@@ -18,6 +18,7 @@ const T = {
     cta2: "Pogledajte projekte",
     trust: ["Prije mehiccdev-a: ", "2 godine", " u timu agencije iz SAD i ", "QA", " za firmu iz Yokohame"],
     with: "Rade s nama",
+    about: "O nama: iskustvo iz SAD i Japana",
   },
   en: {
     pill: ["Experience from ", "the US and Japan", ", now in Mostar"],
@@ -28,6 +29,7 @@ const T = {
     cta2: "See our work",
     trust: ["Before mehiccdev: ", "2 years", " on a US agency team and ", "QA", " for a company in Yokohama"],
     with: "Working with us",
+    about: "About us: experience from the US and Japan",
   },
 };
 
@@ -64,11 +66,12 @@ export function HeroMost() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-5xl px-5 pt-28 text-center sm:px-6 sm:pt-36">
-        <motion.span {...up(0)}
-          className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#0F172A]/50 py-1.5 pl-2 pr-3.5 text-[12px] text-[#CBD5E1] sm:text-[14.5px]">
+        <motion.a {...up(0)} href="/o-nama" aria-label={d.about}
+          className="group inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#0F172A]/50 py-1.5 pl-2 pr-3 text-[12px] text-[#CBD5E1] transition-colors hover:border-white/30 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-[14.5px]">
           <span className="flex gap-1"><FlagIcon f="us" /><FlagIcon f="jp" /></span>
           <span>{d.pill[0]}<b className="font-semibold text-white">{d.pill[1]}</b>{d.pill[2]}</span>
-        </motion.span>
+          <ArrowRight size={14} className="shrink-0 text-[#94A3B8] transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-white" />
+        </motion.a>
 
         <h1 id="hero-title" className="mt-6 text-[36px] font-bold leading-[1.05] tracking-[-0.04em] min-[400px]:text-[40px] sm:text-[54px] lg:text-[64px]" style={{ textWrap: "balance" }}>
           {d.h1a} <br className="hidden sm:block" />{d.h1b}
