@@ -8,9 +8,9 @@ import { useLanguage } from "@/components/ui/LanguageProvider";
 type L = "bs" | "en";
 
 const LIST: { name: string; img: string; href: string; live: boolean; cat: Record<L, string> }[] = [
-  { name: "Maximum Rent a Car", img: "/portfolio/maximum-poslije.webp", href: "/maximum", live: true, cat: { bs: "Sistem za online rezervacije vozila", en: "Online vehicle booking system" } },
-  { name: "OxyBaric Mostar", img: "/portfolio/oxybaric.webp", href: "/portfolio", live: true, cat: { bs: "Digitalna prezentacija klinike", en: "Digital presence for a clinic" } },
-  { name: "Adnan Gosto", img: "/portfolio/gosto-naslovna.webp", href: "/portfolio", live: false, cat: { bs: "Web aplikacija za online coaching", en: "Online coaching web app" } },
+  { name: "Fast & Furious", img: "/portfolio/ff-hero.webp", href: "/fast-furious", live: true, cat: { bs: "Rent a car s kalendarom flote", en: "Rent a car with a fleet calendar" } },
+  { name: "Maximum", img: "/portfolio/maximum-poslije.webp", href: "/maximum", live: true, cat: { bs: "Rent a car s online rezervacijama", en: "Rent a car with online booking" } },
+  { name: "Adnan Gosto", img: "/portfolio/gosto-naslovna.webp", href: "/portfolio", live: false, cat: { bs: "Aplikacija za online coaching", en: "Online coaching app" } },
   { name: "Roobet Rewards", img: "/portfolio/roobet.webp", href: "https://roobet.com/", live: true, cat: { bs: "Dizajn programa nagrada", en: "Rewards program design" } },
 ];
 
