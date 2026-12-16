@@ -1,1 +1,0 @@
-export const INTRO_SCRIPT = `try{var m=document.documentElement,p=location.pathname;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(p==="/"||p==="/o-nama")&&!sessionStorage.getItem("mehiccdev-map")){m.setAttribute("data-map","");setTimeout(function(){m.removeAttribute("data-map")},10000)}}catch(e){}`;

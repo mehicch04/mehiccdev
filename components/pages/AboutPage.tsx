@@ -7,7 +7,6 @@ import { ArrowRight, ArrowUpRight, Clock, Gift, Linkedin, ShieldCheck, ShieldHal
 import { useLanguage } from "@/components/ui/LanguageProvider";
 import { W_CITIES } from "@/components/ui/geo";
 import { HL_FLAT, LAND_FLAT } from "@/components/ui/worldFlat";
-import { MapIntro } from "@/components/ui/MapIntro";
 import { FlagIcon } from "@/components/ui/Flags";
 import { About } from "@/components/sections/About";
 import { Clients } from "@/components/sections/Clients";
@@ -300,15 +299,9 @@ function AboutHero({ go }: { go: boolean }) {
 }
 
 export function AboutPage() {
-  const [go, setGo] = useState(false);
-  const done = useCallback(() => setGo(true), []);
-  useEffect(() => {
-    if (!document.documentElement.hasAttribute("data-map")) setGo(true);
-  }, []);
   return (
     <main className="relative bg-white">
-      <MapIntro onDone={done} />
-      <AboutHero go={go} />
+      <AboutHero go />
       <About />
       <Clients />
       <Process />

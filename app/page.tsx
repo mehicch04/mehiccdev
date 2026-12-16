@@ -1,5 +1,5 @@
 import { Navbar }     from "@/components/sections/Navbar";
-import { HeroWorld }  from "@/components/sections/HeroWorld";
+import { HeroMost }   from "@/components/sections/HeroMost";
 import { Clients }    from "@/components/sections/Clients";
 import { HomeWork }   from "@/components/sections/HomeWork";
 import { HomeServices } from "@/components/sections/HomeServices";
@@ -8,14 +8,12 @@ import { HomePlans } from "@/components/sections/HomePlans";
 import { Faq }        from "@/components/sections/Faq";
 import { Booking }    from "@/components/sections/Booking";
 import { Footer }     from "@/components/sections/Footer";
-import { MapIntro }   from "@/components/ui/MapIntro";
 
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <MapIntro />
       <Navbar overDark />
-      <HeroWorld />
+      <HeroMost />
       <Clients />
       <HomeWork />
       <HomeServices />
