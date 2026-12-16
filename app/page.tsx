@@ -1,8 +1,8 @@
 import { Navbar }     from "@/components/sections/Navbar";
 import { HeroWorld }  from "@/components/sections/HeroWorld";
 import { Clients }    from "@/components/sections/Clients";
-import { Portfolio }  from "@/components/sections/Portfolio";
-import { Services }   from "@/components/sections/Services";
+import { HomeWork }   from "@/components/sections/HomeWork";
+import { HomeServices } from "@/components/sections/HomeServices";
 import { Process }    from "@/components/sections/Process";
 import { HomePlans } from "@/components/sections/HomePlans";
 import { Faq }        from "@/components/sections/Faq";
@@ -17,8 +17,8 @@ export default function HomePage() {
       <Navbar overDark />
       <HeroWorld />
       <Clients />
-      <Portfolio />
-      <Services />
+      <HomeWork />
+      <HomeServices />
       <Process />
       <HomePlans />
       <Faq />
