@@ -14,7 +14,7 @@ import { RcPlans } from "@/components/rjesenja/RcPlans";
 
 function HeroPhone({ p }: { p: RcCopy["hero"]["phone"] }) {
   return (
-    <div className="w-[200px] rounded-[38px] border-[8px] border-[#020617] bg-[#020617] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/10 sm:w-[236px] lg:w-[232px]">
+    <div className="w-[200px] rounded-[38px] border-[8px] border-[#020617] bg-[#020617] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/10 sm:w-[236px] lg:w-[196px] xl:w-[214px]">
       <div className="relative aspect-[9/19] overflow-hidden rounded-[32px]" style={{ background: "linear-gradient(180deg,#1E2A4A 0%,#121B34 55%,#2B2546 100%)" }}>
         <div className="absolute left-1/2 top-2.5 h-[22px] w-[74px] -translate-x-1/2 rounded-full bg-black" />
         <p className="mt-11 text-center text-[11.5px] font-medium text-white/75">{p.date}</p>
@@ -39,8 +39,8 @@ function Hero({ c }: { c: RcCopy }) {
   const h = c.hero;
   const wa = waLink(lang) ?? "#upit";
   return (
-    <section data-hero data-dark className="relative overflow-hidden bg-[#0B1324] text-white">
-      <div className="mx-auto max-w-6xl px-6 pb-12 pt-28 sm:pt-32 lg:px-8 lg:pb-12 lg:pt-32">
+    <section data-hero data-dark className="hero-light relative overflow-hidden bg-[#0B1324] text-white">
+      <div className="mx-auto max-w-6xl px-6 pb-12 pt-28 sm:pt-32 lg:px-8 lg:pb-16 lg:pt-32">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
           <div className="relative z-10">
             <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#94A3B8]">
@@ -65,8 +65,8 @@ function Hero({ c }: { c: RcCopy }) {
             </p>
           </div>
 
-          <div className="relative h-[440px] sm:h-[520px] lg:h-[470px]">
-            <div className="absolute right-[-75%] top-10 w-[160%] overflow-hidden rounded-xl ring-1 ring-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] sm:right-[-14%] sm:top-4 sm:w-[100%] lg:right-[-52%] lg:top-2 lg:w-[150%]">
+          <div className="relative h-[440px] sm:h-[520px] lg:h-[430px] xl:h-[468px]">
+            <div className="absolute right-[-75%] top-10 w-[160%] overflow-hidden rounded-xl ring-1 ring-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] sm:right-[-14%] sm:top-4 sm:w-[100%] lg:right-[-52%] lg:top-0 lg:w-[150%] xl:w-[160%] xl:right-[-62%]">
               <Image src="/portfolio/ff-kalendar-svijetla.webp" alt={h.calAlt} width={2880} height={1800} sizes="(min-width:1024px) 760px, 100vw" className="block h-auto w-full" priority />
             </div>
             <div className="absolute bottom-0 left-[4%] sm:left-[4%] lg:left-[-4%]">
@@ -75,7 +75,7 @@ function Hero({ c }: { c: RcCopy }) {
           </div>
         </div>
 
-        <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/10 pt-7 lg:mt-10 lg:grid-cols-4">
+        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/10 pt-8 lg:mt-20 lg:grid-cols-4">
           {h.proof.map((x) => {
             const body = (<><dt className="text-[14.5px] font-semibold text-white">{x.t}</dt><dd className="mt-1 text-[13px] leading-snug text-[#94A3B8]">{x.d}</dd></>);
             return x.href
@@ -90,7 +90,7 @@ function Hero({ c }: { c: RcCopy }) {
 
 function CompareStrip({ c }: { c: RcCopy }) {
   return (
-    <section className="relative bg-white">
+    <section className="strip relative bg-white">
       <Backdrop>
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
           <Fade><RcCompare /></Fade>
