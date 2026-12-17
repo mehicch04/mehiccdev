@@ -148,38 +148,50 @@ function Difference({ c }: { c: RcCopy }) {
   );
 }
 
+type CaseData = { label: string; heading1: string; headingAccent: string; desc: string; stats: readonly { v: string; l: string }[]; note: string; cta: string; caseLink: string; ctaHref: string; imageAlt: string };
+
+function CaseRow({ s, url, img, href, rev }: { s: CaseData; url: string; img: string; href: string; rev?: boolean }) {
+  return (
+    <Fade className="grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-12">
+      <div className={rev ? "lg:order-2" : ""}>
+        <BrowserFrame url={url}>
+          <span className="relative block aspect-[16/10]">
+            <Image src={img} alt={s.imageAlt} fill sizes="(max-width: 1024px) 100vw, 620px" quality={85} className="object-cover object-top" />
+          </span>
+        </BrowserFrame>
+      </div>
+      <div>
+        <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">{s.label}</p>
+        <h3 className="mt-3 text-[26px] leading-[1.15] font-semibold tracking-tight text-[#0F172A] sm:text-[28px]">{s.heading1} <span className="block text-[#0F3554]">{s.headingAccent}</span></h3>
+        <p className="mt-4 text-[15px] leading-relaxed text-[#475569]">{s.desc}</p>
+        <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-[#F1F5F9] py-5">
+          {s.stats.map((x) => (
+            <div key={x.l}>
+              <dd className="text-[22px] font-semibold tracking-tight text-[#0F172A] tabular-nums">{x.v}</dd>
+              <dt className="mt-0.5 text-[12px] leading-snug text-[#64748B]">{x.l}</dt>
+            </div>
+          ))}
+        </dl>
+        {s.note && <p className="mt-3 text-[12.5px] text-[#94A3B8]">{s.note}</p>}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={href} className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#1E293B]">{s.caseLink} <ArrowRight size={15} /></a>
+          <a href={s.ctaHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] px-5 py-3 text-[14px] font-semibold text-[#0F172A] hover:bg-[#F9FAFB]">{s.cta} <ArrowUpRight size={15} /></a>
+        </div>
+      </div>
+    </Fade>
+  );
+}
+
 function CaseStudy({ c }: { c: RcCopy }) {
-  const s = c.caseStudy;
+  const h = c.cases;
   return (
     <section id="case-study" className="relative bg-white scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <Fade className="grid overflow-hidden rounded-[20px] border border-[#E5E7EB] bg-white lg:grid-cols-[1.1fr_1fr]">
-          <div className="border-b border-[#E5E7EB] bg-[#F8FAFC] p-6 sm:p-9 lg:border-b-0 lg:border-r">
-            <BrowserFrame url="maximum-rent.vercel.app">
-              <span className="relative block aspect-[16/10]">
-                <Image src="/portfolio/maximum-poslije.webp" alt={s.imageAlt} fill sizes="(max-width: 1024px) 100vw, 620px" quality={85} className="object-cover object-top" />
-              </span>
-            </BrowserFrame>
-          </div>
-          <div className="flex flex-col justify-center p-6 sm:p-9">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">{s.label}</p>
-            <h2 className="mt-3 text-[28px] leading-[1.15] font-semibold tracking-tight text-[#0F172A]">{s.heading1} <span className="text-[#0F3554]">{s.headingAccent}</span></h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#475569]">{s.desc}</p>
-            <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-[#F1F5F9] py-5">
-              {s.stats.map((x) => (
-                <div key={x.l}>
-                  <dd className="text-[22px] font-semibold tracking-tight text-[#0F172A] tabular-nums">{x.v}</dd>
-                  <dt className="mt-0.5 text-[12px] leading-snug text-[#64748B]">{x.l}</dt>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-3 text-[12.5px] text-[#94A3B8]">{s.note}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="/maximum" className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#1E293B]">{s.caseLink} <ArrowRight size={15} /></a>
-              <a href={s.ctaHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] px-5 py-3 text-[14px] font-semibold text-[#0F172A] hover:bg-[#F9FAFB]">{s.cta} <ArrowUpRight size={15} /></a>
-            </div>
-          </div>
-        </Fade>
+        <Head label={h.label} h={h.heading} sub={h.sub} />
+        <div className="mt-6 divide-y divide-[#EEF0F3]">
+          <CaseRow s={c.ffCase} url="ff-rentacar.com" img="/portfolio/ff-hero.webp" href="/fast-furious" />
+          <CaseRow s={c.caseStudy} url="maximum-rent.vercel.app" img="/portfolio/maximum-poslije.webp" href="/maximum" rev />
+        </div>
       </div>
     </section>
   );
