@@ -81,7 +81,7 @@ export default function RentACarPage() {
               dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICE_LD) }} />
       <script type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-      <Navbar />
+      <Navbar overDark />
       <RentACarSections />
       <Footer />
     </>
