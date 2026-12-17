@@ -14,7 +14,7 @@ import { RcPlans } from "@/components/rjesenja/RcPlans";
 
 function HeroPhone({ p }: { p: RcCopy["hero"]["phone"] }) {
   return (
-    <div className="w-[200px] rounded-[38px] border-[8px] border-[#020617] bg-[#020617] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/10 sm:w-[236px] lg:w-[196px] xl:w-[214px]">
+    <div className="w-[236px] rounded-[38px] border-[8px] border-[#020617] bg-[#020617] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/10 sm:w-[236px] lg:w-[236px] xl:w-[236px]">
       <div className="relative aspect-[9/19] overflow-hidden rounded-[32px]" style={{ background: "linear-gradient(180deg,#1E2A4A 0%,#121B34 55%,#2B2546 100%)" }}>
         <div className="absolute left-1/2 top-2.5 h-[22px] w-[74px] -translate-x-1/2 rounded-full bg-black" />
         <p className="mt-11 text-center text-[11.5px] font-medium text-white/75">{p.date}</p>
@@ -65,11 +65,15 @@ function Hero({ c }: { c: RcCopy }) {
             </p>
           </div>
 
-          <div className="relative h-[440px] sm:h-[520px] lg:h-[430px] xl:h-[468px]">
-            <div className="absolute right-[-75%] top-10 w-[160%] overflow-hidden rounded-xl ring-1 ring-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] sm:right-[-14%] sm:top-4 sm:w-[100%] lg:right-[-52%] lg:top-0 lg:w-[150%] xl:w-[160%] xl:right-[-62%]">
-              <Image src="/portfolio/ff-kalendar-svijetla.webp" alt={h.calAlt} width={2880} height={1800} sizes="(min-width:1024px) 760px, 100vw" className="block h-auto w-full" priority />
+          <div className="relative h-[330px] sm:h-[470px] lg:h-[430px] xl:h-[470px]">
+            <div className="absolute right-[-30%] top-0 w-[118%] overflow-hidden rounded-xl bg-white ring-1 ring-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] sm:right-[-10%] sm:w-[100%] lg:right-[-22%] lg:w-[108%] xl:right-[-26%] xl:w-[112%]">
+              <div className="flex h-7 items-center gap-1.5 bg-[#F3F4F6] px-3 sm:h-8">
+                <span className="h-2 w-2 rounded-full bg-[#D1D5DB]" /><span className="h-2 w-2 rounded-full bg-[#D1D5DB]" /><span className="h-2 w-2 rounded-full bg-[#D1D5DB]" />
+                <span className="ml-2 truncate text-[10.5px] text-[#94A3B8] sm:text-[11.5px]">ff-rentacar.com/admin</span>
+              </div>
+              <Image src="/portfolio/ff-kalendar-svijetla.webp" alt={h.calAlt} width={2880} height={1800} sizes="(min-width:1024px) 720px, 100vw" className="block h-auto w-full" priority />
             </div>
-            <div className="absolute bottom-0 left-[4%] sm:left-[4%] lg:left-[-4%]">
+            <div className="absolute bottom-[-20px] left-0 origin-bottom-left scale-[0.52] sm:bottom-[-40px] sm:left-[-3%] sm:scale-[0.7] lg:bottom-[-56px] lg:left-[3%] lg:scale-[0.68] xl:left-[2%] xl:scale-[0.7]">
               <HeroPhone p={h.phone} />
             </div>
           </div>
