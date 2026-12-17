@@ -38,7 +38,6 @@ const CLIENTS = [
   { n: "Maximum", h: "/maximum" },
   { n: "Adnan Gosto", h: "/portfolio" },
   { n: "OxyBaric", h: "/portfolio" },
-  { n: "Roobet", h: "/portfolio" },
 ];
 
 const STARS = [
@@ -53,7 +52,7 @@ export function HeroMost() {
   const d = T[(lang === "en" ? "en" : "bs") as L];
   const reduce = useReducedMotion() ?? false;
   const up = (i: number) =>
-    reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: 0.05 + i * 0.07, ease: EASE } };
+    reduce ? {} : { initial: { y: 14 }, animate: { y: 0 }, transition: { duration: 0.6, delay: 0.05 + i * 0.07, ease: EASE } };
 
   return (
     <section data-hero data-dark aria-labelledby="hero-title"

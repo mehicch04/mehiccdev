@@ -16,7 +16,7 @@ const T: Record<"bs" | "en", Content> = {
     label: "Kako radimo",
     h: "Od prve poruke",
     accent: "do gotovog projekta",
-    sub: "Četiri koraka, bez iznenađenja. U svakom trenutku znate gdje je projekat i šta slijedi.",
+    sub: "U svakom trenutku znate gdje je projekat i šta slijedi.",
     steps: [
       { t: "Pošaljete upit", d: "Napišete šta vam treba, svojim riječima. Ne treba vam nikakvo tehničko znanje.", meta: "2 minute" },
       { t: "Besplatna konsultacija", d: "Javimo se u roku od 24 sata i zajedno prođemo kroz ideju, bez ikakve obaveze.", meta: "do 24 sata" },
@@ -30,7 +30,7 @@ const T: Record<"bs" | "en", Content> = {
     label: "How we work",
     h: "From the first message",
     accent: "to a finished project",
-    sub: "Four steps, no surprises. At any moment you know where the project stands and what comes next.",
+    sub: "At any moment you know where the project stands and what comes next.",
     steps: [
       { t: "You send an inquiry", d: "Tell us what you need in your own words. No technical knowledge needed.", meta: "2 minutes" },
       { t: "Free consultation", d: "We get back to you within 24 hours and go through the idea together, with no obligation.", meta: "within 24 hours" },

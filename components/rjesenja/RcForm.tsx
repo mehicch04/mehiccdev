@@ -82,7 +82,7 @@ export function RcForm({ c }: { c: RcCopy }) {
               <div className="grid gap-6">
                 <div>
                   <p className={lbl}>{f.fleetSize}</p>
-                  <Chips values={FLEET_SIZES} value={v.fleetSize} onPick={set("fleetSize")} name={f.fleetSize} />
+                  <Chips values={FLEET_SIZES} labels={{ "1-9": "do 9", "10-20": "10 do 20", "21-40": "21 do 40", "40+": "preko 40" }} value={v.fleetSize} onPick={set("fleetSize")} name={f.fleetSize} />
                   {err.fleetSize && <p className="mt-1.5 text-[12.5px] text-[#B91C1C]">{err.fleetSize}</p>}
                 </div>
                 <div>

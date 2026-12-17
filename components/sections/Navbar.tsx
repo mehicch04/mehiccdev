@@ -9,8 +9,8 @@ import { Logo } from "@/components/ui/Logo";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 
 const LABELS = {
-  bs: { services: "Usluge", portfolio: "Portfolio", about: "O nama", saas: "Flagship", pricing: "Cjenovnik", contact: "Kontakt", book: "Zakaži poziv", solutions: "Rješenja", portfolioAll: "Sve reference" },
-  en: { services: "Services", portfolio: "Portfolio", about: "About", saas: "Flagship", pricing: "Pricing", contact: "Contact", book: "Book a call", solutions: "Solutions", portfolioAll: "All references" },
+  bs: { services: "Usluge", portfolio: "Portfolio", about: "O nama", saas: "Rent a car", pricing: "Cjenovnik", contact: "Kontakt", book: "Zakaži poziv", call: "Nazovite +387 62 784 029", solutions: "Rješenja", portfolioAll: "Sve reference" },
+  en: { services: "Services", portfolio: "Portfolio", about: "About", saas: "Car rental", pricing: "Pricing", contact: "Contact", book: "Book a call", call: "Call +387 62 784 029", solutions: "Solutions", portfolioAll: "All references" },
 };
 
 const BOOKING_PAGES = ["/", "/rjesenja/rent-a-car", "/maximum", "/portfolio", "/zakazi", "/cjenovnik", "/o-nama"];
@@ -60,7 +60,7 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
     { label: L.services,  href: "/#usluge"    },
     { label: L.about,     href: "/o-nama"     },
     { label: L.pricing,   href: "/cjenovnik"  },
-    { label: L.saas,      href: "/flagship"   },
+    { label: L.saas,      href: "/rjesenja/rent-a-car" },
   ];
 
   return (
@@ -253,6 +253,14 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
                            shadow-lg shadow-brand-600/25 transition-all"
               >
                 {L.book} <ArrowUpRight size={15} />
+              </a>
+              <a
+                href="tel:+38762784029"
+                onClick={() => setMobileOpen(false)}
+                className="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-xl border border-[var(--border)]
+                           text-[15px] font-semibold text-[var(--text)]"
+              >
+                {L.call}
               </a>
             </nav>
           </motion.div>

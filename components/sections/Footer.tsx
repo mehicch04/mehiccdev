@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MapPin, Instagram, Linkedin, ArrowUp, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Instagram, Linkedin, ArrowUp, ArrowUpRight, Phone } from "lucide-react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 import { Logo } from "@/components/ui/Logo";
 import { Horizon } from "@/components/ui/Horizon";
@@ -129,6 +129,11 @@ export function Footer() {
                   </div>
                 </li>
               ))}
+              <li>
+                <a href="tel:+38762784029" className={`inline-flex items-center gap-1.5 ${link}`}>
+                  <Phone size={13} className="shrink-0" /> +387 62 784 029
+                </a>
+              </li>
             </ul>
           </div>
         </div>

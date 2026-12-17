@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/ui/LanguageProvider";
 import { Head, Fade } from "@/components/ui/kit";
 
 const PEOPLE: { src: string; banner: string; icon: LucideIcon; linkedin: string; cv?: string }[] = [
-  { src: "/team/bakir.jpg", banner: "/team/bakir-banner.webp", icon: Code2, linkedin: "https://www.linkedin.com/in/bakir-mehic-qa-engineer/", cv: "/cv/Bakir_Mehic_CV.pdf" },
+  { src: "/team/bakir.jpg", banner: "/team/bakir-banner.webp", icon: Code2, linkedin: "https://www.linkedin.com/in/bakir-mehic-qa-engineer/" },
   { src: "/team/nedim.jpg", banner: "/team/nedim-banner.webp", icon: Megaphone, linkedin: "https://www.linkedin.com/in/nedim-kupusija-4632a533b/" },
 ];
 
@@ -29,13 +29,13 @@ const T: Record<"bs" | "en", Content> = {
         name: "Bakir Mehić",
         role: "Razvoj i dizajn",
         bio:  "Vodim projekat od prve skice do objave. Pravim sajtove i web aplikacije, pa ih testiram tako da greške nađem ja, a ne vaši kupci. Zadnji veći projekat je kompletna aplikacija za iznajmljivanje vozila koja i danas radi.",
-        tags: ["Webflow & Next.js", "AI Prompt Engineering", "QA Engineer"],
+        tags: ["Next.js aplikacije", "Rent a car sistemi", "Testiranje prije predaje"],
       },
       {
         name: "Nedim Kupusija",
         role: "Marketing i mreže",
         bio:  "Vodim društvene mreže i reklame tako da se svaki uloženi euro može pratiti. Znate šta je objavljeno, ko je to vidio i koliko je upita stiglo. Bez marketinškog žargona, samo jasan plan i mjesečni izvještaj koji se razumije iz prve.",
-        tags: ["Brand Scaling", "Content Strategija", "Online Optimizacija"],
+        tags: ["Instagram i Facebook", "Meta i Google oglasi", "Mjesečni izvještaj"],
       },
     ],
   },
@@ -51,13 +51,13 @@ const T: Record<"bs" | "en", Content> = {
         name: "Bakir Mehić",
         role: "Development & Design",
         bio:  "I take projects from the first sketch to launch. I build websites and web apps, then test them so that I find the bugs, not your customers. My most recent build is a complete car rental app that is still running today.",
-        tags: ["Webflow & Next.js", "AI Prompt Engineering", "QA Engineer"],
+        tags: ["Next.js apps", "Car rental systems", "Testing before handover"],
       },
       {
         name: "Nedim Kupusija",
         role: "Marketing & Social",
         bio:  "I run social media and ads so every euro can be tracked. You know what was posted, who saw it, and how many inquiries it brought. No marketing jargon, just a clear plan and a monthly report you can actually read.",
-        tags: ["Brand Scaling", "Content Strategy", "Online Optimization"],
+        tags: ["Instagram and Facebook", "Meta and Google ads", "Monthly report"],
       },
     ],
   },

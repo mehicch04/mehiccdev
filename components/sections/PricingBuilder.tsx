@@ -21,7 +21,7 @@ const RATE = 1.95583;
 const ICON: Record<Kind, LucideIcon> = { web: Globe, app: LayoutDashboard, rc: Car };
 const ROI: Record<Kind, { value: number; extra: number; max: number; vmax: number }> = {
   web: { value: 150, extra: 3, max: 20, vmax: 600 },
-  app: { value: 60, extra: 12, max: 60, vmax: 300 },
+  app: { value: 60, extra: 5, max: 60, vmax: 300 },
   rc: { value: 180, extra: 6, max: 30, vmax: 600 },
 };
 const PRICES: Record<Kind, { price: number; old?: number }[]> = {
@@ -36,7 +36,7 @@ const withPrices = (k: Kind, t: Omit<Tier, "price" | "old">[]): Tier[] => t.map(
 const COPY: Record<L, Copy> = {
   bs: {
     eyebrow: "Cjenovnik", h: "Složite paket i odmah vidite cijenu.",
-    sub: "Bez čekanja na ponudu. Cijena koju vidite je cijena koju plaćate, a na pozivu je samo potvrdimo.",
+    sub: "Bez čekanja na ponudu. Odmah vidite polaznu cijenu, a tačnu potvrdimo na pozivu kad čujemo šta vam treba.",
     s1: "Šta vam treba?", s2: "Koji obim vam treba?", s2rc: "Koliko vozila imate?", s3: "Kada vam se vrati uloženo?", calc: "kalkulator povrata",
     valueLabel: (u) => `Jedan ${u} donosi`, extraLabel: "Novih upita mjesečno",
     pkg: "paket", more: "Više mjesečno", back: "Vraća se za", day: "dan", days: "dana",
@@ -86,7 +86,7 @@ const COPY: Record<L, Copy> = {
   },
   en: {
     eyebrow: "Pricing", h: "Build your package and see the price right away.",
-    sub: "No waiting for a quote. The price you see is the price you pay, and we simply confirm it on a call.",
+    sub: "No waiting for a quote. You see the starting price right away, and we confirm the exact one on a call once we hear what you need.",
     s1: "What do you need?", s2: "What scope do you need?", s2rc: "How many vehicles do you have?", s3: "When does it pay for itself?", calc: "payback calculator",
     valueLabel: (u) => `One ${u} brings`, extraLabel: "New inquiries a month",
     pkg: "package", more: "More per month", back: "Pays back in", day: "day", days: "days",

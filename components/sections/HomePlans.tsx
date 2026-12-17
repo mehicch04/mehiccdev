@@ -19,7 +19,7 @@ const T = {
     pick: "Šta vam treba?",
     hint: { web: "Za firme kojima treba ozbiljan sajt i upiti.", app: "Za sve što se zakazuje, iznajmljuje ili evidentira.", rc: "Sistem za rezervacije po veličini vaše flote." },
     more: "Detaljno o rent a car sistemu",
-    foot: "Niste sigurni šta vam treba? Zakažite besplatan poziv od 15 minuta i dobićete tačnu cijenu.",
+    foot: "Niste sigurni šta vam treba? Zakažite besplatan poziv od 30 minuta i dobićete tačnu cijenu.",
   },
   en: {
     label: "Pricing", h: "Clear prices,", accent: "no surprises",
@@ -27,7 +27,7 @@ const T = {
     pick: "What do you need?",
     hint: { web: "For businesses that need a proper website and inquiries.", app: "For anything booked, rented or tracked.", rc: "A booking system priced by your fleet size." },
     more: "More about the car rental system",
-    foot: "Not sure what you need? Book a free 15 minute call and get an exact price.",
+    foot: "Not sure what you need? Book a free 30 minute call and get an exact price.",
   },
 };
 

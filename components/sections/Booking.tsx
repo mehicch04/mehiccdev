@@ -104,13 +104,6 @@ const day0 = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const pad = (n: number) => String(n).padStart(2, "0");
 const key = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const monday = (d: Date) => { const x = day0(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
-const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
-const rand = (seed: number) => {
-  let t = (seed + 0x6d2b79f5) >>> 0;
-  t = Math.imul(t ^ (t >>> 15), t | 1);
-  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-};
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 
 function plural(n: number, l: Lang) {
@@ -149,18 +142,9 @@ export function Booking({ id = "zakazi" }: { id?: string }) {
   }, [today]);
   const base = first ? monday(first).getTime() : 0;
 
-  const fake = (x: Date) => {
-    if (!today) return SLOTS;
-    const n = Math.round((day0(x).getTime() - today.getTime()) / 86400000);
-    const k = key(x);
-    const r = rand(hash(`n${k}`));
-    const count = n <= 3 ? 2 + (r < 0.4 ? 1 : 0) : n <= 7 ? 1 + (r < 0.45 ? 1 : 0) : n <= 10 ? (r < 0.7 ? 1 : 0) : n <= 15 ? (r < 0.35 ? 1 : 0) : 0;
-    return SLOTS.map((t, j) => [t, rand(hash(`${k}|${j}`))] as const).sort((p, q) => p[1] - q[1]).slice(0, count).map(([t]) => t).sort();
-  };
   const busy = (x: Date) => {
-    const base0 = fake(x);
     const r = real[key(x)];
-    return r ? SLOTS.filter((t) => base0.includes(t) || r.includes(t)) : base0;
+    return r ? SLOTS.filter((t) => r.includes(t)) : [];
   };
   const status = (x: Date): Status => {
     if (!today || x <= today || !OPEN.includes(x.getDay())) return "off";

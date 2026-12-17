@@ -10,7 +10,6 @@ import { HL_FLAT, LAND_FLAT } from "@/components/ui/worldFlat";
 import { FlagIcon } from "@/components/ui/Flags";
 import { About } from "@/components/sections/About";
 import { Clients } from "@/components/sections/Clients";
-import { Process } from "@/components/sections/Process";
 import { Booking } from "@/components/sections/Booking";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -27,7 +26,7 @@ const T = {
     primary: "Kako bi radilo kod mene?", secondary: "Isporučeni projekti",
     careLabel: "Uključeno u svaki sistem",
     care: [
-      { t: "3 mjeseca podrške gratis", d: "Nakon predaje smo tu za sve izmjene i pitanja, bez naplate." },
+      { t: "Do 3 mjeseca podrške gratis", d: "Nakon predaje smo tu za izmjene i pitanja, bez naplate. Koliko dugo, zavisi od paketa." },
       { t: "12 mjeseci garancije", d: "Ako nešto ne radi kako treba, javite se i popravljamo besplatno." },
       { t: "Zaštita podataka", d: "Zaštita od upada i krađe podataka, po standardu stranog tržišta." },
     ],
@@ -47,7 +46,7 @@ const T = {
     primary: "How would it work for me?", secondary: "Delivered projects",
     careLabel: "Included with every system",
     care: [
-      { t: "3 months of free support", d: "After delivery we handle changes and questions at no cost." },
+      { t: "Up to 3 months of free support", d: "After delivery we handle changes and questions at no cost. How long depends on the package." },
       { t: "12 month warranty", d: "If something doesn't work as it should, we fix it for free." },
       { t: "Data protection", d: "Protection against breaches and data theft, to foreign market standards." },
     ],
@@ -304,7 +303,6 @@ export function AboutPage() {
       <AboutHero go />
       <About />
       <Clients />
-      <Process />
       <Booking />
     </main>
   );

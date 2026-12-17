@@ -153,11 +153,11 @@ const PRICING: Record<"bs" | "en", PricingData> = {
       },
       {
         name: "Rast", tag: "Aktivan rast i prve reklame koje donose upite.", price: "150 KM", alt: "oko €75", note: "budžet za reklame zaseban",
-        features: ["2 platforme (Instagram + Facebook)", "16 objava + Stories / Reels", "1 aktivna reklamna kampanja", "Mjesečna content strategija", "Analytics + mjesečni izvještaj"],
+        features: ["2 platforme (Instagram + Facebook)", "16 objava + Stories / Reels", "1 aktivna reklamna kampanja", "Mjesečni plan objava", "Analitika i mjesečni izvještaj"],
       },
       {
-        name: "Dominacija", tag: "Pun nastup: dominacija u vašem gradu.", price: "250 KM", alt: "oko €125", note: "budžet za reklame zaseban",
-        features: ["SVE iz paketa Rast, plus:", "Pun content kalendar (do 30 objava)", "Više reklamnih kampanja (Meta + Google)", "Reels produkcija + community management", "Strateški pozivi + prioritetna podrška"],
+        name: "Dominacija", tag: "Sve mreže i reklame, uz snimanje Reelsa.", price: "250 KM", alt: "oko €125", note: "budžet za reklame zaseban",
+        features: ["SVE iz paketa Rast, plus:", "Do 30 objava mjesečno", "Više reklamnih kampanja na Meti i Googleu", "Snimanje Reelsa i odgovaranje na komentare", "Mjesečni poziv za plan i prioritetna podrška"],
       },
     ],
   },
@@ -285,11 +285,11 @@ const PRICING: Record<"bs" | "en", PricingData> = {
       },
       {
         name: "Growth", tag: "Active growth and first ads that bring inquiries.", price: "€75", alt: "about 150 KM", note: "ad budget separate",
-        features: ["2 platforms (Instagram + Facebook)", "16 posts + Stories / Reels", "1 active ad campaign", "Monthly content strategy", "Analytics + monthly report"],
+        features: ["2 platforms (Instagram + Facebook)", "16 posts + Stories / Reels", "1 active ad campaign", "Monthly posting plan", "Analytics and monthly report"],
       },
       {
-        name: "Domination", tag: "Full presence: dominate your city.", price: "€125", alt: "about 250 KM", note: "ad budget separate",
-        features: ["EVERYTHING in Growth, plus:", "Full content calendar (up to 30 posts)", "Multiple ad campaigns (Meta + Google)", "Reels production + community management", "Strategy calls + priority support"],
+        name: "Domination", tag: "All networks and ads, with Reels filmed for you.", price: "€125", alt: "about 250 KM", note: "ad budget separate",
+        features: ["EVERYTHING in Growth, plus:", "Up to 30 posts a month", "Several ad campaigns on Meta and Google", "Reels filmed and comments answered", "Monthly planning call and priority support"],
       },
     ],
   },

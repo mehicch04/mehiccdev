@@ -19,9 +19,9 @@ const T = {
     primary: "Pogledajte cijene", secondary: "Zakažite poziv",
     trust: ["Plaćanje 50% na početku, 50% po predaji", "Bez naše mjesečne pretplate", "Bez provizije po rezervaciji"],
     chart: "Ukupan trošak kroz 3 godine", month: "mjesec", cross: (n: number) => `${n}. mjesec`,
-    subL: "Pretplata", subPer: "/mj", once: "mehiccdev, jednom",
-    note: "Poređenje s tipičnom pretplatom za sistem rezervacija. Primjer, ne tačna cijena konkurencije.",
-    rate: 120, total: 1790, money: (n: number) => `${n.toLocaleString("de-DE")} KM`,
+    subL: "Pretplata", subPer: "/mj", once: "mehiccdev, s hostingom",
+    note: "Poređenje s tipičnom pretplatom za sistem rezervacija. Zelena linija uključuje i hosting od oko 40 KM mjesečno. Primjer, ne tačna cijena konkurencije.",
+    rate: 120, total: 1790, host: 40, money: (n: number) => `${n.toLocaleString("de-DE")} KM`,
   },
   en: {
     eyebrow: "Pricing", h1: "Pay once.", h1b: "Not every month.",
@@ -29,9 +29,9 @@ const T = {
     primary: "See the prices", secondary: "Book a call",
     trust: ["50% upfront, 50% on delivery", "No monthly subscription to us", "No fee per booking"],
     chart: "Total cost over 3 years", month: "month", cross: (n: number) => `month ${n}`,
-    subL: "Subscription", subPer: "/mo", once: "mehiccdev, one time",
-    note: "Compared with a typical booking system subscription. An example, not a specific competitor's price.",
-    rate: 60, total: 915, money: (n: number) => `€${n.toLocaleString("en-US")}`,
+    subL: "Subscription", subPer: "/mo", once: "mehiccdev, with hosting",
+    note: "Compared with a typical booking system subscription. The green line includes about €20 a month of hosting. An example, not a specific competitor's price.",
+    rate: 60, total: 915, host: 20, money: (n: number) => `€${n.toLocaleString("en-US")}`,
   },
 };
 
@@ -58,9 +58,10 @@ function CostChart({ d }: { d: (typeof T)["bs"] }) {
   const max = d.rate * MONTHS;
   const x = (i: number) => P + (i / MONTHS) * (W - P * 2);
   const y = (v: number) => H - P - (v / max) * (H - P * 2);
-  const cross = Math.ceil(d.total / d.rate);
+  const cross = Math.ceil(d.total / (d.rate - d.host));
+  const cy = y(d.total + d.host * cross);
   const line = Array.from({ length: m + 1 }, (_, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(d.rate * i).toFixed(1)}`).join(" ");
-  const flat = `M${x(0)} ${y(d.total)} L${x(Math.max(m, 0.001)).toFixed(1)} ${y(d.total)}`;
+  const flat = `M${x(0)} ${y(d.total)} L${x(Math.max(m, 0.001)).toFixed(1)} ${y(d.total + d.host * m).toFixed(1)}`;
   const past = m >= cross;
   const labelLeft = x(cross) > W * 0.62;
 
@@ -75,11 +76,11 @@ function CostChart({ d }: { d: (typeof T)["bs"] }) {
         <path d={line} fill="none" stroke="#DC2626" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         <path d={flat} fill="none" stroke="#16A34A" strokeWidth="2.5" strokeLinecap="round" />
         <motion.g initial={false} animate={{ opacity: past ? 1 : 0, scale: past ? 1 : 0.6 }} transition={{ duration: 0.35, ease: EASE }}
-                  style={{ transformOrigin: `${x(cross)}px ${y(d.total)}px` }}>
-          <circle cx={x(cross)} cy={y(d.total)} r="9" fill="#0F172A" opacity="0.12" />
-          <circle cx={x(cross)} cy={y(d.total)} r="4.5" fill="#0F172A" />
-          <rect x={labelLeft ? x(cross) - 82 : x(cross) + 10} y={y(d.total) - 34} width="72" height="22" rx="6" fill="#0F172A" />
-          <text x={labelLeft ? x(cross) - 46 : x(cross) + 46} y={y(d.total) - 19} fontSize="11.5" fill="#FFFFFF" fontWeight="600" textAnchor="middle">{d.cross(cross)}</text>
+                  style={{ transformOrigin: `${x(cross)}px ${cy}px` }}>
+          <circle cx={x(cross)} cy={cy} r="9" fill="#0F172A" opacity="0.12" />
+          <circle cx={x(cross)} cy={cy} r="4.5" fill="#0F172A" />
+          <rect x={labelLeft ? x(cross) - 82 : x(cross) + 10} y={cy - 34} width="72" height="22" rx="6" fill="#0F172A" />
+          <text x={labelLeft ? x(cross) - 46 : x(cross) + 46} y={cy - 19} fontSize="11.5" fill="#FFFFFF" fontWeight="600" textAnchor="middle">{d.cross(cross)}</text>
         </motion.g>
       </svg>
       <div className="mt-3 grid grid-cols-2 gap-3">
@@ -89,7 +90,7 @@ function CostChart({ d }: { d: (typeof T)["bs"] }) {
         </div>
         <div className="rounded-2xl bg-[#F0FDF4] p-4">
           <p className="flex items-center gap-1.5 text-[12px] text-[#15803D]"><span className="h-2 w-2 rounded-full bg-[#16A34A]" />{d.once}</p>
-          <p className="mt-1 text-[20px] font-semibold tabular-nums text-[#0F172A] sm:text-[22px]">{d.money(d.total)}</p>
+          <p className="mt-1 text-[20px] font-semibold tabular-nums text-[#0F172A] sm:text-[22px]">{d.money(d.total + d.host * m)}</p>
         </div>
       </div>
       <p className="mt-3 text-[12px] leading-relaxed text-[#64748B]">{d.note}</p>

@@ -17,7 +17,7 @@ const T: Record<L, { label: string; h: string; sub: string; foot: string; rows: 
       { name: "Sajtovi", desc: "Brz sajt firme koji se dobro vidi na Googleu i donosi pozive.", price: "od 690 KM", time: "7 dana do 4 sedmice", href: "#cjenovnik" },
       { name: "Web aplikacije", desc: "Rezervacije, termini, evidencija i plaćanje, napravljeni tačno oko vašeg posla.", price: "od 990 KM", time: "2 do 8 sedmica", href: "#cjenovnik" },
       { name: "Rent a car sistem", desc: "Sajt za goste i panel za vlasnika: kalendar flote, ugovori, kazne i izvještaji.", price: "od 1.290 KM", time: "2 do 6 sedmica", href: "/rjesenja/rent-a-car" },
-      { name: "Marketing", desc: "Instagram, Facebook i oglasi koji dovode kupce na vaš novi sajt.", price: "po dogovoru", time: "mjesečno", href: "#zakazi" },
+      { name: "Marketing", desc: "Instagram, Facebook i oglasi koji dovode kupce na vaš novi sajt.", price: "od 60 KM", time: "mjesečno", href: "#zakazi" },
     ],
   },
   en: {
@@ -29,7 +29,7 @@ const T: Record<L, { label: string; h: string; sub: string; foot: string; rows: 
       { name: "Websites", desc: "A fast company website that ranks well on Google and brings in calls.", price: "from €350", time: "7 days to 4 weeks", href: "#cjenovnik" },
       { name: "Web apps", desc: "Bookings, appointments, records and payments, built around the way you work.", price: "from €510", time: "2 to 8 weeks", href: "#cjenovnik" },
       { name: "Rent a car system", desc: "A site for guests and a panel for the owner: fleet calendar, contracts, fines and reports.", price: "from €660", time: "2 to 6 weeks", href: "/rjesenja/rent-a-car" },
-      { name: "Marketing", desc: "Instagram, Facebook and ads that bring customers to your new site.", price: "on request", time: "monthly", href: "#zakazi" },
+      { name: "Marketing", desc: "Instagram, Facebook and ads that bring customers to your new site.", price: "from €30", time: "monthly", href: "#zakazi" },
     ],
   },
 };
