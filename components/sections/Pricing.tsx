@@ -49,11 +49,11 @@ const PRICING: Record<"bs" | "en", PricingData> = {
     freeSub: "Održavanje samo po želji",
     defaultTag: "Zadano",
     afterBoxes: [
-      { label: "Bez održavanja", price: "0 KM", per: "/mj", sub: "Sistem radi sam i ne plaćate ništa mjesečno, dok vi ne odlučite drugačije.", free: true },
-      { label: "Mjesečna podrška", price: "100 KM", alt: "oko €50", per: "/mj", sub: "do 4 sata mjesečno za izmjene, nadogradnje i pomoć · prioritetno javljanje" },
+      { label: "Bez održavanja", price: "0 KM", per: "/mj", sub: "Sistem radi sam. Nama ne plaćate ništa mjesečno, dok vi ne odlučite drugačije.", free: true },
+      { label: "Mjesečna podrška", price: "100 KM", alt: "oko €50", per: "/mj", sub: "3 sata mjesečno za izmjene, nadogradnje i pomoć · prioritetna podrška · kod većih sistema cijena ovisi o obimu posla" },
       { label: "Po potrebi", price: "50 KM", alt: "oko €25", per: "/h", sub: "plaćate samo kada nešto zatreba, po utrošenom vremenu" },
     ],
-    hostingNote: "Hosting se plaća zasebno, po stvarnoj potrošnji, i kod većine sajtova je to vrlo mali iznos.",
+    hostingNote: "Hosting plaćate direktno Vercelu, oko 40 KM (20 $) mjesečno, a nalog je na vaše ime. Baza podataka, gdje je potrebna, radi na besplatnom planu.",
     rcBanner: {
       eyebrow: "Za rent a car firme",
       title: "Imate rent a car firmu?",
@@ -181,11 +181,11 @@ const PRICING: Record<"bs" | "en", PricingData> = {
     freeSub: "Maintenance is up to you",
     defaultTag: "Default",
     afterBoxes: [
-      { label: "No maintenance", price: "€0", per: "/mo", sub: "The system runs on its own and you pay nothing monthly, until you decide otherwise.", free: true },
-      { label: "Monthly support", price: "€50", alt: "about 100 KM", per: "/mo", sub: "up to 4 hours a month for changes, upgrades and help · priority response" },
+      { label: "No maintenance", price: "€0", per: "/mo", sub: "The system runs on its own. You pay us nothing monthly, until you decide otherwise.", free: true },
+      { label: "Monthly support", price: "€50", alt: "about 100 KM", per: "/mo", sub: "3 hours a month for changes, upgrades and help · priority support · for larger systems the price depends on the scope of work" },
       { label: "As needed", price: "€25", alt: "about 50 KM", per: "/h", sub: "you pay only when you need something, for the time spent" },
     ],
-    hostingNote: "Hosting is billed separately based on actual usage, and for most sites it is a very small amount.",
+    hostingNote: "You pay hosting directly to Vercel, about €20 a month, and the account is in your name. The database, where needed, runs on the free plan.",
     rcBanner: {
       eyebrow: "For car rental companies",
       title: "Running a car rental company?",

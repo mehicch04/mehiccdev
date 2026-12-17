@@ -15,9 +15,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const T = {
   bs: {
     eyebrow: "Cjenovnik", h1: "Platite jednom.", h1b: "Ne svaki mjesec.",
-    sub: "Gotove platforme naplaćuju pretplatu dok god ih koristite. Kod nas je sistem vaš, a mjesečni trošak je nula.",
+    sub: "Gotove platforme naplaćuju pretplatu dok god ih koristite. Kod nas je sistem vaš, a mjesečno plaćate samo hosting.",
     primary: "Pogledajte cijene", secondary: "Zakažite poziv",
-    trust: ["Plaćanje 50% na početku, 50% po predaji", "0 KM mjesečno, bez pretplate", "Bez provizije po rezervaciji"],
+    trust: ["Plaćanje 50% na početku, 50% po predaji", "Bez naše mjesečne pretplate", "Bez provizije po rezervaciji"],
     chart: "Ukupan trošak kroz 3 godine", month: "mjesec", cross: (n: number) => `${n}. mjesec`,
     subL: "Pretplata", subPer: "/mj", once: "mehiccdev, jednom",
     note: "Poređenje s tipičnom pretplatom za sistem rezervacija. Primjer, ne tačna cijena konkurencije.",
@@ -25,9 +25,9 @@ const T = {
   },
   en: {
     eyebrow: "Pricing", h1: "Pay once.", h1b: "Not every month.",
-    sub: "Off the shelf platforms charge a subscription for as long as you use them. With us the system is yours and the monthly cost is zero.",
+    sub: "Off the shelf platforms charge a subscription for as long as you use them. With us the system is yours, and monthly you pay only for hosting.",
     primary: "See the prices", secondary: "Book a call",
-    trust: ["50% upfront, 50% on delivery", "€0 per month, no subscription", "No fee per booking"],
+    trust: ["50% upfront, 50% on delivery", "No monthly subscription to us", "No fee per booking"],
     chart: "Total cost over 3 years", month: "month", cross: (n: number) => `month ${n}`,
     subL: "Subscription", subPer: "/mo", once: "mehiccdev, one time",
     note: "Compared with a typical booking system subscription. An example, not a specific competitor's price.",

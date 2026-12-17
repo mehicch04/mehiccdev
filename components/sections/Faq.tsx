@@ -24,7 +24,7 @@ const T: Record<"bs" | "en", Content> = {
     askMail: "Pošaljite upit",
     items: [
       { q: "Koliko košta sajt ili aplikacija?", a: "Web aplikacije kreću od 990 KM (oko €505) i plaćate ih jednom. Tačnu cijenu dobijete nakon besplatne konsultacije, kad znamo šta vam tačno treba." },
-      { q: "Da li plaćam mjesečnu pretplatu?", a: "Ne. Aplikaciju plaćate jednom i ona je vaša. Održavanje je po želji: 100 KM mjesečno ili 50 KM po satu, samo kad vam zatreba. Hosting se plaća zasebno, po stvarnoj potrošnji." },
+      { q: "Da li plaćam mjesečnu pretplatu?", a: "Ne. Aplikaciju plaćate jednom i ona je vaša. Održavanje je po želji: 100 KM mjesečno za 3 sata rada i prioritetnu podršku, ili 50 KM po satu, samo kad vam zatreba. Hosting plaćate direktno Vercelu, oko 40 KM mjesečno." },
       { q: "Koliko traje izrada?", a: "Zavisi od obima posla. Rok dobijete u ponudi nakon konsultacije, a napredak pratite cijelo vrijeme." },
       { q: "Mogu li sam mijenjati tekst, slike i cijene?", a: "Da. Dobijete jednostavan panel i uputstvo, pa za uobičajene izmjene ne trebate programera." },
       { q: "Radite li i marketing?", a: "Da. Nedim vodi društvene mreže i reklame, a paketi kreću od 60 KM mjesečno, bez ugovorne obaveze. Uz svaku aplikaciju prvi mjesec marketinga je besplatan." },
@@ -41,7 +41,7 @@ const T: Record<"bs" | "en", Content> = {
     askMail: "Send an inquiry",
     items: [
       { q: "How much does a website or app cost?", a: "Web apps start at €505 (about 990 KM) and you pay once. You get an exact price after a free consultation, once we know exactly what you need." },
-      { q: "Do I pay a monthly subscription?", a: "No. You pay for the app once and it's yours. Maintenance is optional: €50 a month or €25 an hour, only when you need it. Hosting is billed separately, based on actual usage." },
+      { q: "Do I pay a monthly subscription?", a: "No. You pay for the app once and it's yours. Maintenance is optional: €50 a month for 3 hours of work and priority support, or €25 an hour, only when you need it. Hosting is paid directly to Vercel, about €20 a month." },
       { q: "How long does it take?", a: "It depends on the scope. You get the deadline in the quote after the consultation, and you can follow the progress the whole time." },
       { q: "Can I change text, photos and prices myself?", a: "Yes. You get a simple panel and a guide, so everyday changes don't need a developer." },
       { q: "Do you do marketing too?", a: "Yes. Nedim runs social media and ads, and packages start at €30 a month with no contract commitment. With every app, the first month of marketing is free." },

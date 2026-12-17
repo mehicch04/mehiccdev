@@ -44,14 +44,14 @@ const COPY: Record<L, Copy> = {
     your: "Vaš paket", introPrice: "uvodna cijena", startPrice: "početna cijena", once: "jednokratno", start: "Na početku", end: "Po predaji",
     daily: "dnevno u prvoj godini", ready: "gotovo za", gets: "Šta dobijate",
     roiA: "Po vašoj računici paket se vraća za", roiB: "", popular: "Najčešće", cta: "Zakažite besplatan poziv", ctaInq: "Zatražite ponudu za ovaj paket",
-    foot: "0 KM mjesečno. Podrška samo ako je želite, 100 KM/mj.",
+    foot: "Bez naše mjesečne pretplate. Podrška samo ako je želite, 100 KM/mj.",
     howT: "Kako ide saradnja",
     how: [
       { t: "Besplatan poziv", d: "Pokažemo vam sistem uživo i potvrdimo cijenu." },
       { t: "50% i kreće izrada", d: "Dobijate link i pratite napredak svake sedmice." },
       { t: "Testirate, pa platite ostatak", d: "Ostatak plaćate tek kad ste zadovoljni." },
     ],
-    always: ["Domena i podaci su vaši", "0 KM mjesečno, bez pretplate", "Plaćanje 50% na početku, 50% po predaji", "Bez provizije po rezervaciji"],
+    always: ["Domena i podaci su vaši", "Bez naše mjesečne pretplate", "Plaćanje 50% na početku, 50% po predaji", "Bez provizije po rezervaciji"],
     kinds: {
       web: { label: "Sajt", sub: "prezentacija i upiti", unit: "posao" },
       app: { label: "Web aplikacija", sub: "rezervacije, termini, panel", unit: "termin" },
@@ -94,14 +94,14 @@ const COPY: Record<L, Copy> = {
     your: "Your package", introPrice: "launch price", startPrice: "starting price", once: "one time", start: "Upfront", end: "On delivery",
     daily: "a day in the first year", ready: "ready in", gets: "What you get",
     roiA: "By your numbers the package pays back in", roiB: "", popular: "Most chosen", cta: "Book a free call", ctaInq: "Request an offer for this package",
-    foot: "€0 per month. Support only if you want it, €50/mo.",
+    foot: "No monthly subscription to us. Support only if you want it, €50/mo.",
     howT: "How it works",
     how: [
       { t: "Free call", d: "We show you the system live and confirm the price." },
       { t: "50% and we start", d: "You get a link and follow progress every week." },
       { t: "You test, then pay the rest", d: "You pay the rest only when you're happy." },
     ],
-    always: ["Your domain and your data", "€0 per month, no subscription", "50% upfront, 50% on delivery", "No fee per booking"],
+    always: ["Your domain and your data", "No monthly subscription to us", "50% upfront, 50% on delivery", "No fee per booking"],
     kinds: {
       web: { label: "Website", sub: "presentation and inquiries", unit: "new job" },
       app: { label: "Web app", sub: "bookings, slots, admin panel", unit: "booking" },
