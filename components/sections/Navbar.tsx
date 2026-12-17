@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { useLanguage } from "@/components/ui/LanguageProvider";
@@ -15,21 +15,11 @@ const LABELS = {
 
 const BOOKING_PAGES = ["/", "/rjesenja/rent-a-car", "/maximum", "/portfolio", "/zakazi", "/cjenovnik", "/o-nama"];
 
-const SOLUTIONS = [
-  {
-    href: "/rjesenja/rent-a-car",
-    label: { bs: "Rent a Car sistem", en: "Car rental system" },
-    desc:  { bs: "Rezervacije, flota i kalendar", en: "Bookings, fleet and calendar" },
-    isNew: true,
-  },
-];
 
 export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
   const [scrolled,   setScrolled]   = useState(false);
   const [past,       setPast]       = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [solOpen,    setSolOpen]    = useState(false);
-  const [solAccOpen, setSolAccOpen] = useState(false);
   const { lang, setLang }           = useLanguage();
   const L = LABELS[(lang as "bs" | "en")] ?? LABELS.bs;
   const pathname = usePathname();
@@ -60,7 +50,6 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
     { label: L.services,  href: "/#usluge"    },
     { label: L.about,     href: "/o-nama"     },
     { label: L.pricing,   href: "/cjenovnik"  },
-    { label: L.saas,      href: "/rjesenja/rent-a-car" },
   ];
 
   return (
@@ -84,49 +73,11 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
           </a>
 
           <ul className="hidden lg:flex items-center gap-1">
-            <li className="relative"
-                onMouseEnter={() => setSolOpen(true)}
-                onMouseLeave={() => setSolOpen(false)}>
-              <button
-                type="button"
-                onClick={() => setSolOpen((v) => !v)}
-                aria-expanded={solOpen}
-                aria-haspopup="true"
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${item}`}
-              >
-                {L.solutions}
-                <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse" />
-                <ChevronDown size={13} className={`transition-transform duration-200 ${solOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              {solOpen && (
-                <div className="absolute left-0 top-full pt-2 w-72">
-                  <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]
-                                  lg:backdrop-blur-xl shadow-2xl shadow-black/25 p-2">
-                    {SOLUTIONS.map((s) => (
-                      <a key={s.href} href={s.href}
-                         onClick={() => setSolOpen(false)}
-                         className="flex flex-col gap-0.5 px-3.5 py-3 rounded-xl
-                                    transition-colors duration-200 hover:bg-[var(--surface)]">
-                        <span className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-[var(--text)]">
-                            {s.label[(lang as "bs" | "en")] ?? s.label.bs}
-                          </span>
-                          {"isNew" in s && s.isNew && (
-                            <span className="px-1.5 py-0.5 rounded-full bg-brand-600 text-white
-                                             text-[9px] font-extrabold uppercase tracking-wider">
-                              {lang === "en" ? "New" : "Novo"}
-                            </span>
-                          )}
-                        </span>
-                        <span className="text-[12px] text-[var(--text-muted)]">
-                          {s.desc[(lang as "bs" | "en")] ?? s.desc.bs}
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
+            <li>
+              <a href="/rjesenja/rent-a-car"
+                 className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${item}`}>
+                {L.saas}
+              </a>
             </li>
 
             <li>
@@ -201,28 +152,12 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
                        bg-[var(--bg)] shadow-2xl shadow-black/20 overflow-hidden"
           >
             <nav className="px-5 py-4 flex flex-col">
-              <button
-                type="button"
-                onClick={() => setSolAccOpen((v) => !v)}
-                aria-expanded={solAccOpen}
-                className="flex items-center justify-between text-[15px] font-semibold text-[var(--text)] py-3.5
-                           border-b border-[var(--border)]"
-              >
-                {L.solutions}
-                <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse" />
-                <ChevronDown size={15} className={`text-[var(--text-muted)] transition-transform duration-200 ${solAccOpen ? "rotate-180" : ""}`} />
-              </button>
-              {solAccOpen && (
-                <div className="flex flex-col border-b border-[var(--border)]">
-                  {SOLUTIONS.map((s) => (
-                    <a key={s.href} href={s.href} onClick={() => setMobileOpen(false)}
-                       className="flex items-center justify-between py-3 pl-3 text-[14px] text-[var(--text-muted)]">
-                      {s.label[(lang as "bs" | "en")] ?? s.label.bs}
-                      <ArrowUpRight size={13} />
-                    </a>
-                  ))}
-                </div>
-              )}
+              <a href="/rjesenja/rent-a-car" onClick={() => setMobileOpen(false)}
+                 className="flex items-center justify-between text-[15px] font-semibold text-[var(--text)] py-3.5
+                            border-b border-[var(--border)]">
+                {L.saas}
+                <ArrowUpRight size={14} className="text-[var(--text-muted)]" />
+              </a>
 
               <a href="/portfolio" onClick={() => setMobileOpen(false)}
                  className="flex items-center justify-between text-[15px] font-semibold text-[var(--text)] py-3.5
