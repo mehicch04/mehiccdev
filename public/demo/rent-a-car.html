@@ -16,7 +16,7 @@ var playing=false,started=false;
 var ac=null,buf=null,src=null;
 try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
 if(ac)fetch('rac/zvuk.m4a').then(function(r){return r.arrayBuffer()}).then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a,ok,no)})}).then(function(b){buf=b;if(playing&&!v.paused)startAudio()}).catch(function(){});
-function startAudio(){stopAudio();if(!ac||!buf||ac.state!=='running'||v.paused||v.ended)return;var at=v.currentTime;if(at>=buf.duration-.05)return;src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);try{src.start(0,at)}catch(e){}}
+function startAudio(){stopAudio();if(!ac||!buf||ac.state!=='running'||v.paused||v.ended)return;var at=v.currentTime;if(at>=buf.duration-.05)return;src=ac.createBufferSource();src.buffer=buf;var g=ac.createGain();g.gain.value=0.5;src.connect(g);g.connect(ac.destination);try{src.start(0,at)}catch(e){}}
 function stopAudio(){if(src){try{src.stop()}catch(e){}src.disconnect();src=null}}
 function unlock(){if(ac&&ac.state!=='running')ac.resume().then(function(){if(!v.paused)startAudio()}).catch(function(){})}
 v.addEventListener('playing',function(){playing=true;startAudio()});
