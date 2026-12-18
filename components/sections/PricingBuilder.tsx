@@ -207,6 +207,12 @@ export function PricingBuilder({ fixed, cta = "#zakazi", id = "cjenovnik", headi
   const dayWord = days === 1 ? d.day : d.days;
 
   const pick = useCallback((k: Kind) => { setKind(k); setTier(1); setValue(ROI[k].value); setExtra(ROI[k].extra); }, []);
+  useEffect(() => {
+    if (fixed) return;
+    const on = (e: Event) => { const k = (e as CustomEvent<Kind>).detail; if (k === "web" || k === "app" || k === "rc") pick(k); };
+    window.addEventListener("pricing:pick", on);
+    return () => window.removeEventListener("pricing:pick", on);
+  }, [fixed, pick]);
   const reveal = (i: number) => reduce ? {} : {
     initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, margin: "-80px" }, transition: { duration: 0.6, ease: EASE, delay: i * 0.08 },
