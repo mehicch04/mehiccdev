@@ -34,13 +34,19 @@ function HeroPhone({ p }: { p: RcCopy["hero"]["phone"] }) {
   );
 }
 
+const STARS = Array.from({ length: 70 }, (_, i) => {
+  const x = ((i * 37.3) % 100).toFixed(1), y = ((i * 53.7) % 62).toFixed(1), o = (0.15 + ((i * 13) % 10) / 22).toFixed(2);
+  return `radial-gradient(1.2px 1.2px at ${x}% ${y}%, rgba(255,255,255,${o}), transparent)`;
+}).join(",");
+
 function Hero({ c }: { c: RcCopy }) {
   const { lang } = useLanguage();
   const h = c.hero;
   const wa = waLink(lang) ?? "#upit";
   return (
-    <section data-hero data-dark className="hero-light relative overflow-hidden bg-[#0B1324] text-white">
-      <div className="mx-auto max-w-6xl px-6 pb-12 pt-28 sm:pt-32 lg:px-8 lg:pb-16 lg:pt-32">
+    <section data-hero data-dark className="hero-light relative overflow-hidden bg-[#0B1324] text-white" style={{ background: "linear-gradient(180deg,#0A1122 0%,#0F1A33 55%,#1A1C38 100%)" }}>
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: STARS }} />
+      <div className="relative mx-auto max-w-6xl px-6 pb-12 pt-28 sm:pt-32 lg:px-8 lg:pb-16 lg:pt-32">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
           <div className="relative z-10">
             <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#94A3B8]">
