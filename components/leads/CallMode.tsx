@@ -302,7 +302,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
                   <StatusIcon stage={lead.stage} /> {t(stageLabel(lead.stage))}
                 </span>
               </Prop>
-              <Prop label={t("Prilika")}>
+              <Prop label={t("Prioritet")}>
                 <span className="flex items-center gap-1.5">
                   <Priority score={lead.score} /> {t(priorityLabel(lead.score))} <span className="text-fg-3">{lead.score}</span>
                 </span>

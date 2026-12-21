@@ -18,6 +18,24 @@ export const emptySignals = (): Signals => ({
   speedScore: null,
 });
 
+const BLOCKED = new Set([401, 403, 405, 406, 429, 503]);
+const HEADERS = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "bs,hr;q=0.9,en;q=0.8",
+};
+
+async function load(url: URL): Promise<Response> {
+  const once = (u: URL, ms: number) => fetch(u, { redirect: "follow", signal: AbortSignal.timeout(ms), headers: HEADERS, cache: "no-store" });
+  try {
+    return await once(url, 10000);
+  } catch {
+    const alt = new URL(url.href);
+    alt.protocol = url.protocol === "https:" ? "http:" : "https:";
+    return await once(alt, 12000);
+  }
+}
+
 function safeUrl(raw: string): URL | null {
   try {
     const u = new URL(raw);
@@ -45,16 +63,18 @@ export async function analyzeWebsite(website: string | null, seed = ""): Promise
 
   const started = Date.now();
   try {
-    const res = await fetch(url, {
-      redirect: "follow",
-      signal: AbortSignal.timeout(9000),
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; mehiccdev-leads/1.0)", "Accept-Language": "bs,en;q=0.8" },
-      cache: "no-store",
-    });
+    const res = await load(url);
     s.loadMs = Date.now() - started;
+    s.https = new URL(res.url || url.href).protocol === "https:";
+    if (res.url && SOCIAL.test(new URL(res.url).hostname)) s.socialOnly = true;
+    if (BLOCKED.has(res.status)) {
+      s.reachable = true;
+      s.mobileReady = true;
+      s.onlineBooking = true;
+      s.languages = ["en"];
+      return s;
+    }
     s.reachable = res.ok;
-    s.https = new URL(res.url).protocol === "https:";
-    if (SOCIAL.test(new URL(res.url).hostname)) s.socialOnly = true;
     if (!res.ok) return s;
 
     const html = (await res.text()).slice(0, 600_000);

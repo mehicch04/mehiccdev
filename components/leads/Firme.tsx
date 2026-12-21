@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
-import { Building2, ChevronRight, Columns3, List, MapPin, Plus, Search, Star } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Building2, ChevronRight, Columns3, List, MapPin, Plus, Search, Star } from "lucide-react";
 import type { Lead, Stage } from "@/lib/leads/types";
 import { STAGES, stageLabel } from "@/lib/leads/config";
 import { fmtWhen, isDue, isLate, km } from "@/lib/leads/format";
@@ -14,6 +14,16 @@ import { shownReasons } from "@/lib/leads/score";
 import Peek from "./Peek";
 import { Avatar, Kbd, MenuItem, Popover, Priority, StatusIcon, useToast } from "./ui";
 
+type FSort = "follow" | "score" | "name" | "rating" | "contact" | "created";
+const F_LABEL: Record<FSort, string> = { follow: "Po follow upu", score: "Prioritet", name: "Naziv", rating: "Google ocjena", contact: "Zadnji kontakt", created: "Datum dodavanja" };
+const F_DIR: Record<FSort, 1 | -1> = { follow: 1, score: -1, name: 1, rating: -1, contact: -1, created: -1 };
+const F_GET: Record<Exclude<FSort, "follow">, (l: Lead) => number | string> = {
+  score: (l) => l.score,
+  name: (l) => l.name.toLowerCase(),
+  rating: (l) => (l.rating ?? 0) * 100000 + l.reviews,
+  contact: (l) => (l.lastContactAt ? Date.parse(l.lastContactAt) : 0),
+  created: (l) => Date.parse(l.createdAt),
+};
 const byFollow = (a: Lead, b: Lead) => (a.nextFollowUp ? 0 : 1) - (b.nextFollowUp ? 0 : 1) || (a.nextFollowUp ?? "").localeCompare(b.nextFollowUp ?? "");
 
 const LIST_ORDER: Stage[] = ["ponuda", "call", "kontaktiran", "novi", "dobijen", "odbio"];
@@ -41,6 +51,16 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
 
   useEffect(() => setLeads(initial), [initial]);
 
+  const [sort, setSort] = useState<{ key: FSort; dir: 1 | -1 }>({ key: "follow", dir: 1 });
+  const cmp = useCallback(
+    (a: Lead, b: Lead) => {
+      if (sort.key === "follow") return byFollow(a, b) || b.score - a.score;
+      const x = F_GET[sort.key](a), y = F_GET[sort.key](b);
+      const c = typeof x === "string" ? x.localeCompare(y as string, "bs") : (x as number) - (y as number);
+      return c * sort.dir || b.score - a.score;
+    },
+    [sort],
+  );
   const cities = useMemo(() => Array.from(new Set(initial.map((l) => l.city))).sort(), [initial]);
   const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const shown = useMemo(() => leads.filter((l) => (!q || norm(l.name).includes(norm(q))) && (!city || l.city === city)), [leads, q, city]);
@@ -51,9 +71,9 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
         stage: st,
         items: shown
           .filter((l) => l.stage === st)
-          .sort((a, b) => byFollow(a, b) || b.score - a.score),
+          .sort(cmp),
       })).filter((g) => g.items.length),
-    [shown],
+    [shown, cmp],
   );
   const flat = useMemo(() => groups.flatMap((g) => (collapsed.has(g.stage) ? [] : g.items)), [groups, collapsed]);
 
@@ -182,6 +202,33 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
             </>
           )}
         </Popover>
+        <Popover
+          width={220}
+          trigger={(_, toggle) => (
+            <button onClick={toggle} className={clsx("flex h-7 items-center gap-1.5 rounded-md border border-dashed px-2 text-xs transition-colors", sort.key !== "follow" ? "border-line bg-bg-hover text-fg" : "border-line-strong text-fg-3 hover:text-fg")}>
+              {sort.key === "follow" ? <ArrowUpDown className="h-3.5 w-3.5" /> : sort.dir === 1 ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />}
+              {sort.key === "follow" ? t("Sortiraj") : t(F_LABEL[sort.key])}
+            </button>
+          )}
+        >
+          {(close) => (
+            <>
+              {(Object.keys(F_LABEL) as FSort[]).map((k) => (
+                <MenuItem
+                  key={k}
+                  active={sort.key === k}
+                  onClick={() => {
+                    setSort((c) => (c.key === k && k !== "follow" ? { key: k, dir: (c.dir * -1) as 1 | -1 } : { key: k, dir: F_DIR[k] }));
+                    close();
+                  }}
+                  hint={sort.key === k && k !== "follow" ? <span className="text-xs text-fg-3">{sort.dir === 1 ? "↑" : "↓"}</span> : undefined}
+                >
+                  {t(F_LABEL[k])}
+                </MenuItem>
+              ))}
+            </>
+          )}
+        </Popover>
         <span className="ml-auto hidden items-center gap-3 text-xs text-fg-3 md:flex">
           {view === "lista" && (
             <>
@@ -279,7 +326,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
         <div className="overflow-x-auto px-4 py-4 lg:px-5">
           <div className="grid min-w-[1140px] grid-cols-6 gap-3">
             {STAGES.map((s) => {
-              const col = shown.filter((l) => l.stage === s.key).sort((a, b) => byFollow(a, b) || b.score - a.score);
+              const col = shown.filter((l) => l.stage === s.key).sort(cmp);
               const sum = col.reduce((a, l) => a + (l.dealValue ?? 0), 0);
               return (
                 <div

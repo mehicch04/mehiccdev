@@ -169,7 +169,7 @@ export default function LeadPanel({
           }
         </Popover>
       </Prop>
-      <Prop label={t("Prilika")}>
+      <Prop label={t("Prioritet")}>
         <span className="flex items-center gap-2 text-sm text-fg-2">
           <Priority score={lead.score} /> {t(priorityLabel(lead.score))} <span className="tabular-nums text-fg-3">{lead.score}/100</span>
         </span>

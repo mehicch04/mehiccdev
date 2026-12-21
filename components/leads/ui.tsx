@@ -69,7 +69,7 @@ export function Priority({ score, showNumber = false }: { score: number; showNum
   const lvl = priorityLevel(score);
   const hot = lvl >= 3;
   return (
-    <span className="inline-flex items-center gap-1.5" title={`${t("Prilika")} ${score}/100`}>
+    <span className="inline-flex items-center gap-1.5" title={`${t("Prioritet")} ${score}/100`}>
       {lvl === 4 ? (
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="shrink-0">
           <rect x="1" y="1" width="12" height="12" rx="3" fill="rgb(var(--lx-alert))" />

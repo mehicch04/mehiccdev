@@ -148,7 +148,14 @@ const EN: Record<string, string> = {
   "Poništeno.": "Undone.",
 
   Faza: "Stage",
-  Prilika: "Score",
+  Prioritet: "Priority",
+  "Sortiraj": "Sort",
+  "Po follow upu": "By follow up",
+  "Naziv": "Name",
+  "Google ocjena": "Google rating",
+  "Zadnji kontakt": "Last contact",
+  "Datum dodavanja": "Date added",
+
   "Follow up": "Follow up",
   Izvor: "Source",
   "Radno vrijeme": "Opening hours",
@@ -206,6 +213,7 @@ const EN: Record<string, string> = {
   "Promjena faze nije uspjela.": "Stage change failed.",
   "{name} je sada u fazi {stage}": "{name} moved to {stage}",
   "Nema broja": "No number",
+  "ne radi": "down",
   "Google mapa": "Google Maps",
   Mapa: "Map",
   "zatvori": "close",

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
-import { ArrowUpRight, Check, ChevronDown, Loader2, MapPin, Plus, Search, Star, Tag, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, Loader2, MapPin, Plus, Search, Star, Tag, X } from "lucide-react";
 import { CITIES, NICHES, nicheByKey } from "@/lib/leads/config";
 import type { ScoredPlace } from "@/lib/leads/types";
 import { Topbar } from "@/components/leads/Shell";
@@ -15,6 +15,27 @@ import { Avatar, MenuItem, Popover, Priority, useToast } from "@/components/lead
 type Result = ScoredPlace & { inList: boolean };
 type Filter = "nove" | "vruce" | "bez-sajta" | "sve";
 const KEY = "leads:search:v2";
+
+const SITE_KEYS = new Set(["no-site", "broken"]);
+
+type SortKey = "score" | "name" | "city" | "rating" | "site";
+const FIRST_DIR: Record<SortKey, 1 | -1> = { score: -1, name: 1, city: 1, rating: -1, site: 1 };
+const siteRank = (r: ScoredPlace) => (!r.website ? 0 : r.signals.socialOnly ? 1 : r.reasons.some((x) => x.key === "broken") ? 2 : 3);
+const SORTERS: Record<SortKey, (r: ScoredPlace) => number | string> = {
+  score: (r) => r.score,
+  name: (r) => r.name.toLowerCase(),
+  city: (r) => r.city.toLowerCase(),
+  rating: (r) => (r.rating ?? 0) * 100000 + r.reviews,
+  site: siteRank,
+};
+
+function Pill({ children, hot, className }: { children: React.ReactNode; hot?: boolean; className?: string }) {
+  return (
+    <span className={clsx("inline-flex h-5 max-w-full shrink-0 items-center truncate rounded border px-1.5 text-xs leading-none", hot ? "border-alert/25 bg-alert/[.06] text-alert" : "border-line bg-bg-subtle text-fg-2", className)}>
+      <span className="truncate">{children}</span>
+    </span>
+  );
+}
 
 export default function Pretraga() {
   const { t, lang, when, ago, p } = useT();
@@ -27,6 +48,7 @@ export default function Pretraga() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("nove");
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [progress, setProgress] = useState<Record<string, "wait" | "run" | "err" | number>>({});
 
@@ -98,12 +120,30 @@ export default function Pretraga() {
 
   const shown = useMemo(() => {
     const r = results ?? [];
-    if (filter === "sve") return r;
     const fresh = r.filter((x) => !x.inList);
-    if (filter === "vruce") return fresh.filter((x) => x.score >= 55);
-    if (filter === "bez-sajta") return fresh.filter((x) => !x.website || x.signals.socialOnly);
-    return fresh;
-  }, [results, filter]);
+    const list = filter === "sve" ? r : filter === "vruce" ? fresh.filter((x) => x.score >= 55) : filter === "bez-sajta" ? fresh.filter((x) => !x.website || x.signals.socialOnly) : fresh;
+    if (!sort) return list;
+    const get = SORTERS[sort.key];
+    return [...list].sort((x, y) => {
+      const a = get(x), b = get(y);
+      const c = typeof a === "string" ? a.localeCompare(b as string, "bs") : (a as number) - (b as number);
+      return c * sort.dir || y.score - x.score;
+    });
+  }, [results, filter, sort]);
+
+  const sortBy = (key: SortKey) =>
+    setSort((cur) => (!cur || cur.key !== key ? { key, dir: FIRST_DIR[key] } : cur.dir === FIRST_DIR[key] ? { key, dir: (cur.dir * -1) as 1 | -1 } : null));
+  const Head = ({ k, children, className }: { k: SortKey; children: React.ReactNode; className?: string }) => {
+    const on = sort?.key === k;
+    return (
+      <th className={clsx("font-normal", className)} aria-sort={on ? (sort!.dir === 1 ? "ascending" : "descending") : "none"}>
+        <button onClick={() => sortBy(k)} className={clsx("group/h -ml-1.5 inline-flex h-6 items-center gap-1 rounded px-1.5 transition-colors hover:bg-bg-hover hover:text-fg", on && "text-fg")}>
+          {children}
+          {on ? (sort!.dir === 1 ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />) : <ArrowDown className="h-3 w-3 opacity-0 transition-opacity group-hover/h:opacity-40" />}
+        </button>
+      </th>
+    );
+  };
 
   const selectable = shown.filter((r) => !r.inList);
   const allSel = selectable.length > 0 && selectable.every((r) => selected.has(r.placeId));
@@ -324,10 +364,20 @@ export default function Pretraga() {
             })}
           </ul>
           <div className="hidden md:block">
-            <table className="w-full text-sm">
+            <table className="w-full table-fixed text-sm">
+              <colgroup>
+                <col className="w-11" />
+                <col className="w-[92px]" />
+                <col className="w-[30%] xl:w-[22%]" />
+                <col className="hidden w-[120px] lg:table-column" />
+                <col className="w-[92px]" />
+                <col className="hidden w-[180px] xl:table-column" />
+                <col />
+                <col className="w-[96px]" />
+              </colgroup>
               <thead className="sticky top-12 z-10 bg-bg">
                 <tr className="h-9 border-b border-line text-left text-xs text-fg-3">
-                  <th className="w-10 pl-5 font-normal">
+                  <th className="pl-5 font-normal">
                     <input
                       type="checkbox"
                       className="h-3.5 w-3.5 accent-[rgb(var(--lx-fg))]"
@@ -336,13 +386,13 @@ export default function Pretraga() {
                       onChange={() => setSelected(allSel ? new Set() : new Set(selectable.map((r) => r.placeId)))}
                     />
                   </th>
-                  <th className="w-20 font-normal">{t("Prilika")}</th>
-                  <th className="w-[230px] font-normal">{t("Firma")}</th>
-                  <th className="hidden w-28 font-normal lg:table-cell">{t("Grad")}</th>
-                  <th className="w-24 font-normal">Google</th>
-                  <th className="hidden w-44 font-normal xl:table-cell">{t("Sajt")}</th>
+                  <Head k="score">{t("Prioritet")}</Head>
+                  <Head k="name">{t("Firma")}</Head>
+                  <Head k="city" className="hidden lg:table-cell">{t("Grad")}</Head>
+                  <Head k="rating">Google</Head>
+                  <Head k="site" className="hidden xl:table-cell">{t("Sajt")}</Head>
                   <th className="font-normal">{t("Zašto")}</th>
-                  <th className="w-28 pr-5" />
+                  <th className="pr-5" />
                 </tr>
               </thead>
               <tbody>
@@ -350,7 +400,7 @@ export default function Pretraga() {
                   const on = selected.has(r.placeId);
                   const host = r.website?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
                   return (
-                    <tr key={r.placeId} className={clsx("group h-11 animate-fade border-b border-line transition-colors hover:bg-bg-hover", on && "bg-bg-hover")}>
+                    <tr key={r.placeId} className={clsx("group h-[60px] animate-fade border-b border-line transition-colors hover:bg-bg-hover", on && "bg-bg-hover")}>
                       <td className="pl-5">
                         <input
                           type="checkbox"
@@ -370,41 +420,59 @@ export default function Pretraga() {
                       <td>
                         <Priority score={r.score} showNumber />
                       </td>
-                      <td>
-                        <div className="flex items-center gap-2.5">
-                          <Avatar name={r.name} />
-                          <span className="font-medium text-fg">{r.name}</span>
-                          <span className="hidden text-fg-3 2xl:inline">{r.phone}</span>
+                      <td className="pr-4">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <Avatar name={r.name} size={28} />
+                          <div className="min-w-0">
+                            <p className="truncate font-medium leading-5 text-fg" title={r.name}>{r.name}</p>
+                            {r.phone ? (
+                              <a href={`tel:${r.phone.replace(/\s/g, "")}`} className="block truncate text-xs leading-4 tabular-nums text-fg-3 hover:text-fg">
+                                {r.phone}
+                              </a>
+                            ) : (
+                              <p className="text-xs leading-4 text-fg-4">{t("Nema broja")}</p>
+                            )}
+                          </div>
                         </div>
                       </td>
-                      <td className="hidden text-fg-2 lg:table-cell">{r.city}</td>
-                      <td className="tabular-nums text-fg-2">
+                      <td className="hidden pr-4 lg:table-cell">
+                        <span className="block truncate text-fg-2" title={r.city}>{r.city}</span>
+                      </td>
+                      <td className="tabular-nums">
                         {r.rating ? (
-                          <span className="inline-flex items-center gap-1">
+                          <span className="inline-flex items-center gap-1 text-fg">
                             <Star className="h-3 w-3 fill-[#F5B301] text-[#F5B301]" />
-                            {r.rating.toFixed(1)} <span className="text-fg-3">{r.reviews}</span>
+                            {r.rating.toFixed(1)}
+                            <span className="text-fg-3">({r.reviews})</span>
                           </span>
                         ) : (
                           <span className="text-fg-4">{t("nema")}</span>
                         )}
                       </td>
-                      <td className="hidden xl:table-cell">
+                      <td className="hidden pr-4 xl:table-cell">
                         {!r.website ? (
-                          <span className="font-medium text-alert">{t("Nema sajta")}</span>
+                          <Pill hot>{t("Nema sajta")}</Pill>
                         ) : (
-                          <a href={r.website} target="_blank" rel="noreferrer" className="inline-flex max-w-[150px] items-center gap-1 text-fg-2 hover:text-fg">
-                            <span className="truncate">{host}</span>
-                            <ArrowUpRight className="h-3 w-3 shrink-0 text-fg-3" />
-                          </a>
+                          <span className="flex min-w-0 items-center gap-2">
+                            <a href={r.website} target="_blank" rel="noreferrer" className="inline-flex min-w-0 items-center gap-1 text-fg-2 hover:text-fg">
+                              <span className="truncate">{host}</span>
+                              <ArrowUpRight className="h-3 w-3 shrink-0 text-fg-3" />
+                            </a>
+                            {r.reasons.some((x) => x.key === "broken") && <Pill hot>{t("ne radi")}</Pill>}
+                          </span>
                         )}
                       </td>
-                      <td className="max-w-0 pr-4">
-                        <span className="block truncate text-fg-3">
+                      <td className="pr-4">
+                        <div className="flex h-5 min-w-0 flex-wrap items-center gap-1 overflow-hidden">
                           {shownReasons(r.reasons)
+                            .filter((x) => x.key !== "rated")
                             .slice(0, 3)
-                            .map((x) => t(x.label))
-                            .join(" · ")}
-                        </span>
+                            .map((x) => (
+                              <Pill key={x.key} hot={x.tone === "hot"} className={SITE_KEYS.has(x.key) ? "xl:hidden" : undefined}>
+                                {t(x.label)}
+                              </Pill>
+                            ))}
+                        </div>
                       </td>
                       <td className="pr-5 text-right">
                         {r.inList ? (
