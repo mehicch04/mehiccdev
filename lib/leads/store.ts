@@ -49,9 +49,30 @@ async function putLead(l: Lead) {
   } else mem().leads.set(l.id, l);
 }
 
+const STAGE_W: Record<string, number> = { dobijen: 5, ponuda: 4, call: 3, kontaktiran: 2, odbio: 1, novi: 0 };
+const keepScore = (l: Lead) => STAGE_W[l.stage] * 1e6 + l.attempts * 1e3 + (l.lastContactAt ? 100 : 0) + (l.nextFollowUp ? 10 : 0) + (l.fleetSize || l.dealValue || l.email || l.contactName ? 1 : 0);
+
 async function listLeadsRaw(): Promise<Lead[]> {
   const all = remote ? ((await redis<string[] | null>(["HVALS", K_LEADS])) ?? []).map((v) => JSON.parse(v) as Lead) : Array.from(mem().leads.values());
-  return all.sort((a, b) => b.score - a.score);
+  const best = new Map<string, Lead>();
+  const extra: Lead[] = [];
+  for (const l of all) {
+    const cur = best.get(l.placeId);
+    if (!cur) best.set(l.placeId, l);
+    else {
+      const win = keepScore(l) > keepScore(cur) || (keepScore(l) === keepScore(cur) && l.createdAt < cur.createdAt) ? l : cur;
+      extra.push(win === l ? cur : l);
+      best.set(l.placeId, win);
+    }
+  }
+  if (extra.length && remote) {
+    const loose = extra.filter((l) => l.stage === "novi" && !l.attempts && !l.lastContactAt && !l.nextFollowUp);
+    if (loose.length) {
+      await redis(["HDEL", K_LEADS, ...loose.map((l) => l.id)]).catch(() => null);
+      for (const l of loose) await redis(["HSET", K_PLACES, l.placeId, best.get(l.placeId)!.id]).catch(() => null);
+    }
+  }
+  return Array.from(best.values()).sort((a, b) => b.score - a.score);
 }
 
 export const listLeads = cache(listLeadsRaw);
@@ -93,9 +114,19 @@ function fromPlace(p: ScoredPlace, extra: Partial<Lead> = {}): Lead {
 }
 
 export async function addLeads(places: ScoredPlace[]): Promise<Lead[]> {
-  const have = await existingPlaceIds(places.map((p) => p.placeId));
-  const created = places.filter((p) => !have.has(p.placeId)).map((p) => fromPlace(p));
-  for (const l of created) await putLead(l);
+  const unique = Array.from(new Map(places.map((p) => [p.placeId, p])).values());
+  const have = await existingPlaceIds(unique.map((p) => p.placeId));
+  const created: Lead[] = [];
+  for (const p of unique) {
+    if (have.has(p.placeId)) continue;
+    const l = fromPlace(p);
+    if (remote) {
+      const claimed = await redis<number>(["HSETNX", K_PLACES, l.placeId, l.id]);
+      if (!claimed) continue;
+      await redis(["HSET", K_LEADS, l.id, JSON.stringify(l)]);
+    } else mem().leads.set(l.id, l);
+    created.push(l);
+  }
   return created;
 }
 

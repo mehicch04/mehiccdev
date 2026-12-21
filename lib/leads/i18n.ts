@@ -150,6 +150,13 @@ const EN: Record<string, string> = {
   Faza: "Stage",
   Prioritet: "Priority",
   "Sortiraj": "Sort",
+  "Broj recenzija": "Reviews",
+  "Samo FB ili IG": "Only FB or IG",
+  "Ne radi": "Down",
+  "nije": "never",
+  "Recenzije": "Reviews",
+  "Ocjena": "Rating",
+
   "Po follow upu": "By follow up",
   "Naziv": "Name",
   "Google ocjena": "Google rating",

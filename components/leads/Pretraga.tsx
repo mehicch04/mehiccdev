@@ -1,7 +1,7 @@
 "use client";
 import { useT } from "./I18n";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
@@ -18,14 +18,15 @@ const KEY = "leads:search:v2";
 
 const SITE_KEYS = new Set(["no-site", "broken"]);
 
-type SortKey = "score" | "name" | "city" | "rating" | "site";
-const FIRST_DIR: Record<SortKey, 1 | -1> = { score: -1, name: 1, city: 1, rating: -1, site: 1 };
+type SortKey = "score" | "name" | "city" | "rating" | "reviews" | "site";
+const FIRST_DIR: Record<SortKey, 1 | -1> = { score: -1, name: 1, city: 1, rating: -1, reviews: -1, site: 1 };
 const siteRank = (r: ScoredPlace) => (!r.website ? 0 : r.signals.socialOnly ? 1 : r.reasons.some((x) => x.key === "broken") ? 2 : 3);
 const SORTERS: Record<SortKey, (r: ScoredPlace) => number | string> = {
   score: (r) => r.score,
   name: (r) => r.name.toLowerCase(),
   city: (r) => r.city.toLowerCase(),
   rating: (r) => (r.rating ?? 0) * 100000 + r.reviews,
+  reviews: (r) => r.reviews,
   site: siteRank,
 };
 
@@ -48,6 +49,7 @@ export default function Pretraga() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("nove");
+  const adding = useRef(new Set<string>());
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [progress, setProgress] = useState<Record<string, "wait" | "run" | "err" | number>>({});
@@ -150,10 +152,15 @@ export default function Pretraga() {
 
   async function add(ids: string[]) {
     if (!results || !ids.length) return;
-    const places = results.filter((r) => ids.includes(r.placeId) && !r.inList);
-    const res = await fetch("/api/admin/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ places }) });
-    const data = (await res.json()) as { created?: { id: string; website: string | null }[]; error?: string };
-    if (!res.ok) return toast(t(data.error ?? "Dodavanje nije uspjelo."));
+    const places = results.filter((r) => ids.includes(r.placeId) && !r.inList && !adding.current.has(r.placeId));
+    if (!places.length) return;
+    places.forEach((r) => adding.current.add(r.placeId));
+    const res = await fetch("/api/admin/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ places }) }).catch(() => null);
+    const data = ((await res?.json().catch(() => null)) ?? {}) as { created?: { id: string; website: string | null }[]; error?: string };
+    if (!res?.ok) {
+      places.forEach((r) => adding.current.delete(r.placeId));
+      return toast(t(data.error ?? "Dodavanje nije uspjelo."));
+    }
     setResults((rs) => rs!.map((r) => (ids.includes(r.placeId) ? { ...r, inList: true } : r)));
     setSelected(new Set());
     const created = data.created ?? [];
@@ -370,7 +377,8 @@ export default function Pretraga() {
                 <col className="w-[92px]" />
                 <col className="w-[30%] xl:w-[22%]" />
                 <col className="hidden w-[120px] lg:table-column" />
-                <col className="w-[92px]" />
+                <col className="w-[72px]" />
+                <col className="hidden w-[100px] lg:table-column" />
                 <col className="hidden w-[180px] xl:table-column" />
                 <col />
                 <col className="w-[96px]" />
@@ -389,7 +397,8 @@ export default function Pretraga() {
                   <Head k="score">{t("Prioritet")}</Head>
                   <Head k="name">{t("Firma")}</Head>
                   <Head k="city" className="hidden lg:table-cell">{t("Grad")}</Head>
-                  <Head k="rating">Google</Head>
+                  <Head k="rating">{t("Ocjena")}</Head>
+                  <Head k="reviews" className="hidden lg:table-cell">{t("Recenzije")}</Head>
                   <Head k="site" className="hidden xl:table-cell">{t("Sajt")}</Head>
                   <th className="font-normal">{t("Zašto")}</th>
                   <th className="pr-5" />
@@ -443,12 +452,12 @@ export default function Pretraga() {
                           <span className="inline-flex items-center gap-1 text-fg">
                             <Star className="h-3 w-3 fill-[#F5B301] text-[#F5B301]" />
                             {r.rating.toFixed(1)}
-                            <span className="text-fg-3">({r.reviews})</span>
                           </span>
                         ) : (
                           <span className="text-fg-4">{t("nema")}</span>
                         )}
                       </td>
+                      <td className="hidden tabular-nums text-fg-2 lg:table-cell">{r.reviews || <span className="text-fg-4">0</span>}</td>
                       <td className="hidden pr-4 xl:table-cell">
                         {!r.website ? (
                           <Pill hot>{t("Nema sajta")}</Pill>

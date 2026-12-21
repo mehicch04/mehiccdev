@@ -14,19 +14,67 @@ import { shownReasons } from "@/lib/leads/score";
 import Peek from "./Peek";
 import { Avatar, Kbd, MenuItem, Popover, Priority, StatusIcon, useToast } from "./ui";
 
-type FSort = "follow" | "score" | "name" | "rating" | "contact" | "created";
-const F_LABEL: Record<FSort, string> = { follow: "Po follow upu", score: "Prioritet", name: "Naziv", rating: "Google ocjena", contact: "Zadnji kontakt", created: "Datum dodavanja" };
-const F_DIR: Record<FSort, 1 | -1> = { follow: 1, score: -1, name: 1, rating: -1, contact: -1, created: -1 };
+type FSort = "follow" | "score" | "name" | "city" | "site" | "rating" | "reviews" | "fleet" | "deal" | "contact" | "created";
+const F_LABEL: Record<FSort, string> = {
+  follow: "Po follow upu",
+  score: "Prioritet",
+  name: "Naziv",
+  city: "Grad",
+  site: "Sajt",
+  rating: "Google ocjena",
+  reviews: "Broj recenzija",
+  fleet: "Broj vozila",
+  deal: "Vrijednost",
+  contact: "Zadnji kontakt",
+  created: "Datum dodavanja",
+};
+const F_DIR: Record<FSort, 1 | -1> = { follow: 1, score: -1, name: 1, city: 1, site: 1, rating: -1, reviews: -1, fleet: -1, deal: -1, contact: -1, created: -1 };
+const siteRank = (l: Lead) => (!l.website ? 0 : l.signals?.socialOnly ? 1 : l.reasons.some((x) => x.key === "broken") ? 2 : 3);
 const F_GET: Record<Exclude<FSort, "follow">, (l: Lead) => number | string> = {
   score: (l) => l.score,
   name: (l) => l.name.toLowerCase(),
+  city: (l) => l.city.toLowerCase(),
+  site: siteRank,
   rating: (l) => (l.rating ?? 0) * 100000 + l.reviews,
+  reviews: (l) => l.reviews,
+  fleet: (l) => l.fleetSize ?? -1,
+  deal: (l) => l.dealValue ?? -1,
   contact: (l) => (l.lastContactAt ? Date.parse(l.lastContactAt) : 0),
   created: (l) => Date.parse(l.createdAt),
 };
+const COLS = "grid-cols-[64px_20px_minmax(0,1fr)_86px] md:grid-cols-[72px_20px_minmax(0,1fr)_120px_96px_86px] lg:grid-cols-[72px_20px_minmax(0,1fr)_120px_140px_96px_64px_86px] xl:grid-cols-[72px_20px_minmax(0,1fr)_120px_150px_100px_70px_96px_100px_86px]";
+const COLS_PEEK = "grid-cols-[72px_20px_minmax(0,1fr)_86px]";
+
 const byFollow = (a: Lead, b: Lead) => (a.nextFollowUp ? 0 : 1) - (b.nextFollowUp ? 0 : 1) || (a.nextFollowUp ?? "").localeCompare(b.nextFollowUp ?? "");
 
 const LIST_ORDER: Stage[] = ["ponuda", "call", "kontaktiran", "novi", "dobijen", "odbio"];
+
+function SortHead({ k, sort, onSort, children, className }: { k: FSort; sort: { key: FSort; dir: 1 | -1 }; onSort: (k: FSort) => void; children: React.ReactNode; className?: string }) {
+  const on = sort.key === k && k !== "follow";
+  return (
+    <button onClick={() => onSort(k)} className={clsx("group/h flex h-6 min-w-0 items-center gap-1 rounded text-left transition-colors hover:text-fg", on && "text-fg", className)}>
+      <span className="truncate">{children}</span>
+      {on ? (sort.dir === 1 ? <ArrowUp className="h-3 w-3 shrink-0" /> : <ArrowDown className="h-3 w-3 shrink-0" />) : k !== "follow" && <ArrowDown className="h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover/h:opacity-40" />}
+    </button>
+  );
+}
+
+function SiteCell({ l }: { l: Lead }) {
+  const { t } = useT();
+  const r = siteRank(l);
+  if (r < 3)
+    return (
+      <span className="inline-flex h-5 max-w-full items-center rounded border border-alert/25 bg-alert/[.06] px-1.5 text-xs text-alert">
+        <span className="truncate">{t(r === 0 ? "Nema sajta" : r === 1 ? "Samo FB ili IG" : "Ne radi")}</span>
+      </span>
+    );
+  const host = l.website!.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
+  return (
+    <a href={l.website!} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="block truncate text-xs text-fg-2 hover:text-fg">
+      {host}
+    </a>
+  );
+}
 
 function FollowUp({ iso }: { iso: string | null }) {
   const { t, lang, when, ago, p } = useT();
@@ -61,6 +109,8 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
     },
     [sort],
   );
+  const sortBy = (k: FSort) =>
+    setSort((c) => (c.key !== k ? { key: k, dir: F_DIR[k] } : c.dir === F_DIR[k] ? { key: k, dir: (c.dir * -1) as 1 | -1 } : { key: "follow", dir: 1 }));
   const cities = useMemo(() => Array.from(new Set(initial.map((l) => l.city))).sort(), [initial]);
   const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const shown = useMemo(() => leads.filter((l) => (!q || norm(l.name).includes(norm(q))) && (!city || l.city === city)), [leads, q, city]);
@@ -251,6 +301,24 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
               </Link>
             </div>
           )}
+          {groups.length > 0 && (
+            <div role="row" className={clsx("sticky top-12 z-20 grid h-8 items-center gap-x-3 border-b border-line bg-bg px-4 text-xs text-fg-3 lg:px-5", peek ? COLS_PEEK : COLS)}>
+              <SortHead k="score" sort={sort} onSort={sortBy}>{t("Prioritet")}</SortHead>
+              <span />
+              <SortHead k="name" sort={sort} onSort={sortBy}>{t("Firma")}</SortHead>
+              {!peek && (
+                <>
+                  <SortHead k="city" sort={sort} onSort={sortBy} className="hidden md:flex">{t("Grad")}</SortHead>
+                  <SortHead k="site" sort={sort} onSort={sortBy} className="hidden lg:flex">{t("Sajt")}</SortHead>
+                  <SortHead k="rating" sort={sort} onSort={sortBy} className="hidden md:flex">Google</SortHead>
+                  <SortHead k="fleet" sort={sort} onSort={sortBy} className="hidden justify-end lg:flex">{t("Vozila")}</SortHead>
+                  <SortHead k="deal" sort={sort} onSort={sortBy} className="hidden justify-end xl:flex">{t("Vrijednost")}</SortHead>
+                  <SortHead k="contact" sort={sort} onSort={sortBy} className="hidden xl:flex">{t("Kontakt")}</SortHead>
+                </>
+              )}
+              <SortHead k="follow" sort={sort} onSort={sortBy} className="justify-end">{t("Follow up")}</SortHead>
+            </div>
+          )}
           {groups.map((g) => {
             const isCol = collapsed.has(g.stage);
             const sum = g.items.reduce((a, l) => a + (l.dealValue ?? 0), 0);
@@ -264,7 +332,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                       return n;
                     })
                   }
-                  className="sticky top-12 z-10 flex h-9 w-full items-center gap-2 border-b border-line bg-bg-subtle px-4 text-left text-sm lg:px-5"
+                  className="sticky top-20 z-10 flex h-9 w-full items-center gap-2 border-b border-line bg-bg-subtle px-4 text-left text-sm lg:px-5"
                   aria-expanded={!isCol}
                 >
                   <ChevronRight className={clsx("h-3.5 w-3.5 text-fg-3 transition-transform", !isCol && "rotate-90")} />
@@ -277,7 +345,8 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                   g.items.map((l) => {
                     rowIndex++;
                     const idx = rowIndex;
-                    const reason = shownReasons(l.reasons)[0];
+                    const reason = shownReasons(l.reasons).find((x) => !["no-site", "broken", "social-only"].includes(x.key)) ?? null;
+                    const siteReason = shownReasons(l.reasons).find((x) => ["no-site", "broken", "social-only"].includes(x.key)) ?? null;
                     return (
                       <div
                         key={l.id}
@@ -290,30 +359,51 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                         }}
                         onMouseMove={() => cursor !== idx && setCursor(idx)}
                         className={clsx(
-                          "group flex h-11 cursor-default items-center gap-3 border-b border-line px-4 text-sm lg:px-5",
+                          "group grid h-14 cursor-default items-center gap-x-3 border-b border-line px-4 text-sm lg:px-5",
+                          peek ? COLS_PEEK : COLS,
                           idx === cursor ? "bg-bg-hover" : "",
                           peek === l.id && "bg-bg-hover shadow-[inset_2px_0_0_rgb(var(--lx-fg))]",
                         )}
                       >
-                        <Priority score={l.score} />
+                        <Priority score={l.score} showNumber />
                         <StatusIcon stage={l.stage} />
-                        <Avatar name={l.name} />
-                        <span className="min-w-0 truncate font-medium text-fg">{l.name}</span>
-                        {l.source === "sajt" && <span className="shrink-0 rounded border border-alert/30 px-1.5 text-[11px] font-medium leading-[18px] text-alert">{t("Sa sajta")}</span>}
-                        <span className="hidden shrink-0 text-fg-3 sm:inline">{l.city}</span>
-                        {reason && !peek && <span className="hidden min-w-0 truncate text-fg-3 xl:inline">· {t(reason.label)}</span>}
-                        <span className="ml-auto flex shrink-0 items-center gap-4">
-                          {l.dealValue && !peek ? <span className="hidden text-xs tabular-nums text-fg-2 md:inline">{km(l.dealValue)}</span> : null}
-                          {l.rating ? (
-                            <span className="hidden w-14 items-center justify-end gap-1 text-xs tabular-nums text-fg-3 md:flex">
-                              <Star className="h-3 w-3" /> {l.rating.toFixed(1)}
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <Avatar name={l.name} size={26} />
+                          <div className="min-w-0">
+                            <div className="flex min-w-0 items-center gap-2">
+                              <span className="truncate font-medium leading-5 text-fg" title={l.name}>{l.name}</span>
+                              {l.source === "sajt" && <span className="shrink-0 rounded border border-alert/30 px-1.5 text-[11px] font-medium leading-[18px] text-alert">{t("Sa sajta")}</span>}
+                            </div>
+                            <p className="truncate text-xs leading-4 text-fg-3">
+                              {l.phone ? <span className="tabular-nums">{l.phone}</span> : <span className="text-fg-4">{t("Nema broja")}</span>}
+                              <span className="md:hidden"> · {l.city}</span>
+                              {siteReason && <span className="lg:hidden"> · {t(siteReason.label)}</span>}
+                              {reason && <span className="hidden md:inline"> · {t(reason.label)}</span>}
+                            </p>
+                          </div>
+                        </div>
+                        {!peek && (
+                          <>
+                            <span className="hidden truncate text-fg-2 md:block" title={l.city}>{l.city}</span>
+                            <span className="hidden min-w-0 lg:block"><SiteCell l={l} /></span>
+                            <span className="hidden items-center gap-1 text-xs tabular-nums md:flex">
+                              {l.rating ? (
+                                <>
+                                  <Star className="h-3 w-3 fill-[#F5B301] text-[#F5B301]" />
+                                  <span className="text-fg">{l.rating.toFixed(1)}</span>
+                                  <span className="text-fg-3">({l.reviews})</span>
+                                </>
+                              ) : (
+                                <span className="text-fg-4">{t("nema")}</span>
+                              )}
                             </span>
-                          ) : (
-                            <span className="hidden w-14 md:block" />
-                          )}
-                          <span className="w-[86px] text-right">
-                            <FollowUp iso={l.stage === "dobijen" || l.stage === "odbio" ? null : l.nextFollowUp} />
-                          </span>
+                            <span className={clsx("hidden text-right tabular-nums lg:block", l.fleetSize ? "text-fg" : "text-fg-4")}>{l.fleetSize ?? "?"}</span>
+                            <span className={clsx("hidden text-right text-xs tabular-nums xl:block", l.dealValue ? "text-fg-2" : "text-fg-4")}>{l.dealValue ? km(l.dealValue) : ""}</span>
+                            <span className="hidden truncate text-xs text-fg-3 xl:block">{l.lastContactAt ? ago(l.lastContactAt) : <span className="text-fg-4">{t("nije")}</span>}</span>
+                          </>
+                        )}
+                        <span className="text-right">
+                          <FollowUp iso={l.stage === "dobijen" || l.stage === "odbio" ? null : l.nextFollowUp} />
                         </span>
                       </div>
                     );
