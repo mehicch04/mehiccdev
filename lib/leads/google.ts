@@ -70,10 +70,13 @@ export async function searchPlaces(query: string, city: string, maxPages = 3): P
   return out;
 }
 
+const fixPoint = (x?: Partial<Period["open"]>) => ({ day: x?.day ?? 0, hour: x?.hour ?? 0, minute: x?.minute ?? 0 });
+const fixPeriod = (x: Period): Period => (x.close ? { open: fixPoint(x.open), close: fixPoint(x.close) } : { open: fixPoint(x.open) });
+
 function toPlace(p: ApiPlace, fallbackCity: string): Place {
   const locality =
-    p.addressComponents?.find((c) => c.types.includes("locality"))?.longText ??
-    p.addressComponents?.find((c) => c.types.includes("postal_town"))?.longText;
+    p.addressComponents?.find((c) => c.types?.includes("locality"))?.longText ??
+    p.addressComponents?.find((c) => c.types?.includes("postal_town"))?.longText;
   return {
     placeId: p.id,
     name: p.displayName?.text ?? "Bez naziva",
@@ -85,6 +88,6 @@ function toPlace(p: ApiPlace, fallbackCity: string): Place {
     rating: p.rating ?? null,
     reviews: p.userRatingCount ?? 0,
     open: (p.businessStatus ?? "OPERATIONAL") === "OPERATIONAL",
-    hours: p.regularOpeningHours?.periods?.length ? p.regularOpeningHours.periods : null,
+    hours: p.regularOpeningHours?.periods?.length ? p.regularOpeningHours.periods.map(fixPeriod) : null,
   };
 }
