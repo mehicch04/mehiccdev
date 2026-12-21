@@ -1,6 +1,7 @@
-import type { Signals } from "./types";
+import type { Place, Signals } from "./types";
 import { isDemo } from "./google";
 import { demoSignals } from "./demo";
+import { CITIES } from "./config";
 
 const SOCIAL = /(^|\.)(facebook\.com|fb\.com|instagram\.com|linktr\.ee|business\.site|tiktok\.com)$/i;
 
@@ -92,6 +93,7 @@ export async function analyzeWebsite(website: string | null, seed = ""): Promise
     if (/href=["'][^"']*\/(en)(\/|["'])|[?&]lang=en|>\s*english\s*</i.test(html)) langs.add("en");
     if (/href=["'][^"']*\/(de)(\/|["'])|[?&]lang=de|>\s*deutsch\s*</i.test(html)) langs.add("de");
     s.languages = Array.from(langs);
+    Object.assign(s, extractExtras(html));
 
     const years = Array.from(lower.matchAll(/(?:©|&copy;|copyright)[^0-9]{0,20}(?:(?:19|20)\d{2}\s*[-–]\s*)?((?:19|20)\d{2})/g))
       .map((m) => Number(m[1]))
@@ -147,4 +149,79 @@ export async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i:
   });
   await Promise.all(workers);
   return out;
+}
+
+const SKIP_MAIL = /(example|sentry|wixpress|domain|email|yourname|ime|test)\.|\.(png|jpe?g|webp|svg|gif)$/i;
+
+export function extractExtras(html: string): { email: string | null; fleetGuess: number | null } {
+  const mails = Array.from(html.matchAll(/(?:mailto:)?([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/gi))
+    .map((m) => m[1].toLowerCase())
+    .filter((m) => !SKIP_MAIL.test(m));
+  const email = mails.find((m) => /^(info|kontakt|contact|office|rent|booking|rezervacij)/.test(m)) ?? mails[0] ?? null;
+  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  let fleetGuess: number | null = null;
+  const m =
+    text.match(/(?:preko|više od|vise od|over|flot[ua] od|vozni park od)\s*(\d{1,3})\s*\+?\s*(?:vozila|automobila|auta|cars|vehicles)/i) ??
+    text.match(/\b(\d{1,3})\s*\+?\s*(?:vozila|automobila|auta|cars|vehicles)\s*(?:u ponudi|u voznom parku|in (?:our )?fleet|na raspolaganju)/i);
+  if (m) {
+    const n = Number(m[1]);
+    if (n >= 3 && n <= 500) fleetGuess = n;
+  }
+  return { email, fleetGuess };
+}
+
+const LEGAL = /\b(d\.?\s?o\.?\s?o\.?|doo|s\.?p\.?|obrt|szr|agencija|agency)\b/gi;
+const GENERIC = new Set(["rent", "a", "car", "rentacar", "cars", "auto", "iznajmljivanje", "vozila", "automobila", "rental", "aerodrom", "airport", "the", "i", "and", "na", "za", "pro"]);
+const ascii = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "dj").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+const digits = (s: string) => s.replace(/\D/g, "");
+
+export function siteCandidates(p: Pick<Place, "name" | "city">): string[] {
+  const city = new Set([...ascii(p.city).split(" "), ...CITIES.flatMap((c) => ascii(c).split(" "))]);
+  const all = ascii(p.name.replace(LEGAL, " ")).split(" ").filter(Boolean);
+  const core = all.filter((w) => !GENERIC.has(w) && !city.has(w) && w.length >= 3);
+  const out = new Set<string>();
+  const add = (slug: string) => {
+    if (slug.length < 4 || slug.length > 40) return;
+    for (const tld of ["ba", "com"]) out.add(`https://${slug}.${tld}`);
+  };
+  if (core.length) {
+    const c0 = core[0];
+    const joined = core.slice(0, 2).join("");
+    add(c0);
+    add(`${c0}rent`);
+    add(`${c0}rentacar`);
+    add(`rentacar${c0}`);
+    if (joined !== c0) add(joined);
+    add(`${c0}cars`);
+    add(`${c0}-rent`);
+  }
+  add(all.join(""));
+  return Array.from(out).slice(0, 16);
+}
+
+export async function findWebsite(p: Pick<Place, "name" | "city" | "phone">): Promise<string | null> {
+  if (isDemo()) return null;
+  const cands = siteCandidates(p);
+  if (!cands.length) return null;
+  const phone = p.phone ? digits(p.phone).slice(-6) : "";
+  const core = ascii(p.name.replace(LEGAL, " ")).split(" ").filter((w) => !GENERIC.has(w) && w.length >= 4);
+  const hits = await mapLimit(cands, 7, async (u) => {
+    try {
+      const res = await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(5000), headers: HEADERS, cache: "no-store" });
+      if (!res.ok) return null;
+      const html = (await res.text()).slice(0, 400_000);
+      const flat = digits(html);
+      const lower = ascii(html.slice(0, 200_000));
+      const title = ascii(html.match(/<title[^>]*>([^<]*)/i)?.[1] ?? "");
+      const phoneHit = phone.length === 6 && flat.includes(phone);
+      const nameHit = core.length > 0 && core.every((w) => title.includes(w) || lower.includes(w));
+      const rentHit = /rent|najam|iznajmlj|vozil|automobil/.test(lower);
+      if (phoneHit || (nameHit && rentHit && core.some((w) => title.includes(w)))) return { url: res.url || u, strong: phoneHit };
+      return null;
+    } catch {
+      return null;
+    }
+  });
+  const ok = hits.filter(Boolean) as { url: string; strong: boolean }[];
+  return (ok.find((h) => h.strong) ?? ok[0])?.url ?? null;
 }

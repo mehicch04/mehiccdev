@@ -49,6 +49,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
   const [callMs, setCallMs] = useState<number | null>(null);
   const [tick, setTick] = useState(0);
   const [fleet, setFleet] = useState<Record<string, string>>({});
+  const [who, setWho] = useState<Record<string, string>>({});
   const [log, setLog] = useState<{ id: string; name: string; type: ActivityType; follow: string | null }[]>([]);
   const hiddenAt = useRef<number | null>(null);
 
@@ -134,6 +135,10 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
       },
     });
     go(index + 1);
+  }
+
+  async function saveWho(id: string, v: string) {
+    await fetch(`/api/admin/leads/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contactName: v.trim() || null }) });
   }
 
   async function saveFleet(id: string, v: string) {
@@ -315,6 +320,17 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
                 ) : (
                   <span className="text-fg-3">{t("Nema ocjena")}</span>
                 )}
+              </Prop>
+              <Prop label={t("Kontakt")}>
+                <input
+                  value={who[lead.id] ?? lead.contactName ?? ""}
+                  onChange={(e) => setWho((f) => ({ ...f, [lead.id]: e.target.value.slice(0, 80) }))}
+                  onBlur={(e) => e.target.value !== (lead.contactName ?? "") && saveWho(lead.id, e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+                  placeholder={t("ime i uloga")}
+                  className="-ml-2 h-7 w-full rounded-md bg-transparent px-2 text-sm text-fg outline-none placeholder:text-fg-4 hover:bg-bg-hover focus:bg-bg-hover"
+                  aria-label={t("Kontakt osoba")}
+                />
               </Prop>
               <Prop label={t("Vozila")}>
                 <input

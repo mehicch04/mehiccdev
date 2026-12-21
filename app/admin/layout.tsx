@@ -33,6 +33,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const counts = {
     all: leads.length,
     queue: callQueue(leads).length,
+    izdvojeni: applyView(leads, "izdvojeni").length,
     vruce: applyView(leads, "vruce").length,
     "bez-sajta": applyView(leads, "bez-sajta").length,
     danas: applyView(leads, "danas").length,

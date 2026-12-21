@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
-import { ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, Loader2, MapPin, Plus, Search, Star, Tag, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Bookmark, ArrowUpRight, Check, ChevronDown, Loader2, MapPin, Plus, Search, Star, Tag, X } from "lucide-react";
 import { CITIES, NICHES, nicheByKey } from "@/lib/leads/config";
 import type { ScoredPlace } from "@/lib/leads/types";
 import { Topbar } from "@/components/leads/Shell";
@@ -150,12 +150,12 @@ export default function Pretraga() {
   const selectable = shown.filter((r) => !r.inList);
   const allSel = selectable.length > 0 && selectable.every((r) => selected.has(r.placeId));
 
-  async function add(ids: string[]) {
+  async function add(ids: string[], stage: "novi" | "izdvojen" = "novi") {
     if (!results || !ids.length) return;
     const places = results.filter((r) => ids.includes(r.placeId) && !r.inList && !adding.current.has(r.placeId));
     if (!places.length) return;
     places.forEach((r) => adding.current.add(r.placeId));
-    const res = await fetch("/api/admin/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ places }) }).catch(() => null);
+    const res = await fetch("/api/admin/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ places, stage }) }).catch(() => null);
     const data = ((await res?.json().catch(() => null)) ?? {}) as { created?: { id: string; website: string | null }[]; error?: string };
     if (!res?.ok) {
       places.forEach((r) => adding.current.delete(r.placeId));
@@ -164,7 +164,7 @@ export default function Pretraga() {
     setResults((rs) => rs!.map((r) => (ids.includes(r.placeId) ? { ...r, inList: true } : r)));
     setSelected(new Set());
     const created = data.created ?? [];
-    toast(lang === "en" ? `${created.length} ${created.length === 1 ? "company" : "companies"} added to calls` : `${p(created.length, ["firma dodana", "firme dodane", "firmi dodano"], ["", ""])} u pozive`);
+    toast(lang === "en" ? `${created.length} ${created.length === 1 ? "company" : "companies"} added to ${stage === "izdvojen" ? "shortlist" : "calls"}` : `${p(created.length, ["firma dodana", "firme dodane", "firmi dodano"], ["", ""])} ${stage === "izdvojen" ? "u izdvojene" : "u pozive"}`);
     router.refresh();
     const withSite = created.filter((c) => c.website);
     let i = 0;
@@ -510,6 +510,9 @@ export default function Pretraga() {
             <span className="mr-2 tabular-nums text-fg-2">
               {t("Odabrano: {n}", { n: selected.size })}
             </span>
+            <button onClick={() => add(Array.from(selected), "izdvojen")} className="btn">
+              <Bookmark /> {t("Izdvoji")}
+            </button>
             <button onClick={() => add(Array.from(selected))} className="btn-solid">
               <Plus /> {t("Dodaj u pozive")}
             </button>

@@ -2,6 +2,7 @@ import type { ActivityType, Stage } from "./types";
 
 export const STAGES: { key: Stage; label: string }[] = [
   { key: "novi", label: "Novi" },
+  { key: "izdvojen", label: "Izdvojen" },
   { key: "kontaktiran", label: "Kontaktiran" },
   { key: "call", label: "Zakazan poziv" },
   { key: "ponuda", label: "Ponuda" },

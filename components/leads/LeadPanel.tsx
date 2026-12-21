@@ -4,7 +4,7 @@ import { useT } from "./I18n";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
-import { ArrowUpRight, Check, Copy, MapPin, MessageCircle, Phone, Star, Trash2, X } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Loader2, Search, MapPin, MessageCircle, Phone, Star, Trash2, X } from "lucide-react";
 import type { Activity, Lead, Stage } from "@/lib/leads/types";
 import { ACTIVITY_LABEL, STAGES, nicheByKey, stageLabel } from "@/lib/leads/config";
 import { atDays, fmtAgo, fmtWhen, fromLocalInput, intlPhone, isDue, isLate, km, toLocalInput, waLink } from "@/lib/leads/format";
@@ -86,6 +86,29 @@ export default function LeadPanel({
   const tel = intlPhone(lead.phone);
   const wa = waLink(lead.phone, msg);
   const realSite = s.hasWebsite && !s.socialOnly;
+
+  const [finding, setFinding] = useState(false);
+  async function refreshSite(): Promise<{ found?: boolean; lead?: Lead } | null> {
+    setFinding(true);
+    const r = await fetch(`/api/admin/leads/${lead.id}/speed`, { method: "POST" }).catch(() => null);
+    setFinding(false);
+    const d = r?.ok ? ((await r.json()) as { found?: boolean; lead?: Lead }) : null;
+    if (d?.lead) {
+      setLead(d.lead);
+      onChange?.(d.lead);
+      router.refresh();
+    }
+    return d;
+  }
+  async function findSite() {
+    const d = await refreshSite();
+    toast(t(d?.lead?.website ? "Sajt pronađen i provjeren." : "Sajt nije pronađen. Ako ga znaš, upiši adresu."));
+  }
+  async function saveSite(v: string) {
+    await patch({ website: v });
+    const d = await refreshSite();
+    if (d?.lead) toast(t("Sajt spremljen i provjeren."));
+  }
 
   async function patch(body: Record<string, unknown>) {
     const res = await fetch(`/api/admin/leads/${lead.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -259,7 +282,12 @@ export default function LeadPanel({
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-fg-3" />
           </a>
         ) : (
-          <span className="text-sm font-medium text-alert">{t("Nema sajta")}</span>
+          <span className="flex min-w-0 items-center gap-1">
+            <InlineInput value="" placeholder={t("Nije na Googleu, upiši adresu")} onSave={(v) => v.trim() && saveSite(v)} />
+            <button onClick={findSite} disabled={finding} className="btn-ghost h-7 shrink-0 px-2 text-xs">
+              {finding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />} {t("Potraži")}
+            </button>
+          </span>
         )}
       </Prop>
       <Prop label={t("Google")}>

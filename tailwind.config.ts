@@ -19,7 +19,7 @@ const config: Config = {
         fg: { DEFAULT: lx("fg"), 2: lx("fg-2"), 3: lx("fg-3"), 4: lx("fg-4") },
         line: { DEFAULT: lx("line"), strong: lx("line-strong") },
         alert: lx("alert"),
-        s: { novi: lx("s-novi"), kontaktiran: lx("s-kontaktiran"), call: lx("s-call"), ponuda: lx("s-ponuda"), dobijen: lx("s-dobijen"), odbio: lx("s-odbio") },
+        s: { novi: lx("s-novi"), izdvojen: lx("s-izdvojen"), kontaktiran: lx("s-kontaktiran"), call: lx("s-call"), ponuda: lx("s-ponuda"), dobijen: lx("s-dobijen"), odbio: lx("s-odbio") },
         brand: {
           50:  "#eff6ff",
           100: "#dbeafe",

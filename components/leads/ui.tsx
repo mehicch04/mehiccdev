@@ -9,6 +9,7 @@ import { openStatus, type Period } from "@/lib/leads/format";
 
 const STAGE_COLOR: Record<Stage, string> = {
   novi: "rgb(var(--lx-s-novi))",
+  izdvojen: "rgb(var(--lx-s-izdvojen))",
   kontaktiran: "rgb(var(--lx-s-kontaktiran))",
   call: "rgb(var(--lx-s-call))",
   ponuda: "rgb(var(--lx-s-ponuda))",
@@ -28,6 +29,12 @@ export function StatusIcon({ stage, size = 14 }: { stage: Stage; size?: number }
   };
   return (
     <svg width={size} height={size} viewBox="0 0 14 14" aria-hidden="true" className="shrink-0">
+      {stage === "izdvojen" && (
+        <>
+          <circle cx="7" cy="7" r={r} fill="none" stroke={c} strokeWidth="1.5" />
+          <circle cx="7" cy="7" r="1.9" fill={c} />
+        </>
+      )}
       {stage === "novi" && <circle cx="7" cy="7" r={r} fill="none" stroke={c} strokeWidth="1.5" strokeDasharray="2.1 1.9" />}
       {(stage === "kontaktiran" || stage === "call" || stage === "ponuda") && (
         <>
@@ -137,11 +144,13 @@ export function Popover({
   children,
   align = "left",
   width = 220,
+  up = false,
 }: {
   trigger: (open: boolean, toggle: () => void) => React.ReactNode;
   children: (close: () => void) => React.ReactNode;
   align?: "left" | "right";
   width?: number;
+  up?: boolean;
 }) {
   const { t, lang, when, ago, p } = useT();
   const [open, setOpen] = useState(false);
@@ -162,7 +171,7 @@ export function Popover({
       {trigger(open, () => setOpen((o) => !o))}
       {open && (
         <div
-          className={clsx("absolute top-full z-50 mt-1 origin-top animate-pop rounded-lg bg-bg-panel p-1 shadow-pop", align === "right" ? "right-0" : "left-0")}
+          className={clsx("absolute z-50 animate-pop rounded-lg bg-bg-panel p-1 shadow-pop", up ? "bottom-full mb-2 origin-bottom" : "top-full mt-1 origin-top", align === "right" ? "right-0" : "left-0")}
           style={{ width }}
         >
           {children(() => setOpen(false))}

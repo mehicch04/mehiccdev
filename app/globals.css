@@ -404,6 +404,7 @@ html[data-most] .most-in { opacity: 0; transform: translateY(14px); transition: 
   --lx-line-strong: 218 218 222;
   --lx-alert: 220 38 38;
   --lx-s-novi: 161 161 170;
+  --lx-s-izdvojen: 13 148 136;
   --lx-s-kontaktiran: 59 130 246;
   --lx-s-call: 139 92 246;
   --lx-s-ponuda: 234 160 20;
@@ -428,6 +429,7 @@ html[data-most] .most-in { opacity: 0; transform: translateY(14px); transition: 
   --lx-line: 38 38 42;
   --lx-line-strong: 52 52 58;
   --lx-s-novi: 113 113 122;
+  --lx-s-izdvojen: 45 212 191;
   --lx-s-odbio: 113 113 122;
   color-scheme: dark;
 }

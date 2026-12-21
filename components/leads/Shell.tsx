@@ -4,7 +4,7 @@ import { Suspense, createContext, useCallback, useContext, useEffect, useMemo, u
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
-import { Building2, CalendarCheck, Languages, Shield, CalendarClock, Download, Flame, Globe2, Inbox, LogOut, Moon, Phone, Search, Sun, Clock3, CornerDownLeft } from "lucide-react";
+import { Bookmark, Building2, CalendarCheck, Languages, Shield, CalendarClock, Download, Flame, Globe2, Inbox, LogOut, Moon, Phone, Search, Sun, Clock3, CornerDownLeft } from "lucide-react";
 import type { Stage } from "@/lib/leads/types";
 import { Avatar, Kbd, StatusIcon, ToastProvider } from "./ui";
 import { setLang, useT } from "./I18n";
@@ -24,6 +24,7 @@ const NAV = [
 
 const VIEWS = [
   { f: "sajt", label: "Sa sajta", icon: Inbox },
+  { f: "izdvojeni", label: "Izdvojeni", icon: Bookmark },
   { f: "vruce", label: "Vruće prilike", icon: Flame },
   { f: "bez-sajta", label: "Bez sajta", icon: Globe2 },
   { f: "danas", label: "Follow up danas", icon: Clock3 },

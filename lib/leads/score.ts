@@ -26,6 +26,7 @@ export function scorePlace(place: Place, signals: Signals, nicheKey: string): Sc
     if (!signals.https) add("no-https", "Nema HTTPS zaštite", 10, "warm");
     if (niche.tourism && !signals.languages.some((l) => l === "en")) add("no-en", "Nema engleske verzije", 8, "warm");
     if (signals.copyrightYear !== null && signals.copyrightYear <= year - 3) add("old", `Zadnji put ažuriran ${signals.copyrightYear}.`, 7, "info");
+    if (signals.siteFound) add("unlinked", "Sajt nije povezan na Googleu", 12, "warm");
     if (signals.builder === "Wix") add("wix", "Pravljen na Wixu", 4, "info");
   }
 

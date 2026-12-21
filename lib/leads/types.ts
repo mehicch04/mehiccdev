@@ -1,6 +1,6 @@
 import type { Period } from "./format";
 
-export type Stage = "novi" | "kontaktiran" | "call" | "ponuda" | "dobijen" | "odbio";
+export type Stage = "novi" | "izdvojen" | "kontaktiran" | "call" | "ponuda" | "dobijen" | "odbio";
 
 export type Signals = {
   hasWebsite: boolean;
@@ -14,6 +14,9 @@ export type Signals = {
   builder: string | null;
   loadMs: number | null;
   speedScore: number | null;
+  email?: string | null;
+  fleetGuess?: number | null;
+  siteFound?: boolean;
 };
 
 export type Reason = {

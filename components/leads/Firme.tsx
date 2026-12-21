@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
-import { ArrowDown, ArrowUp, ArrowUpDown, Building2, ChevronRight, Columns3, List, MapPin, Plus, Search, Star } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Bookmark, Building2, ChevronDown, ChevronRight, Columns3, List, MapPin, Plus, Search, Star, X } from "lucide-react";
 import type { Lead, Stage } from "@/lib/leads/types";
 import { STAGES, stageLabel } from "@/lib/leads/config";
 import { fmtWhen, isDue, isLate, km } from "@/lib/leads/format";
@@ -42,12 +42,12 @@ const F_GET: Record<Exclude<FSort, "follow">, (l: Lead) => number | string> = {
   contact: (l) => (l.lastContactAt ? Date.parse(l.lastContactAt) : 0),
   created: (l) => Date.parse(l.createdAt),
 };
-const COLS = "grid-cols-[64px_20px_minmax(0,1fr)_86px] md:grid-cols-[72px_20px_minmax(0,1fr)_120px_96px_86px] lg:grid-cols-[72px_20px_minmax(0,1fr)_120px_140px_96px_64px_86px] xl:grid-cols-[72px_20px_minmax(0,1fr)_120px_150px_100px_70px_96px_100px_86px]";
-const COLS_PEEK = "grid-cols-[72px_20px_minmax(0,1fr)_86px]";
+const COLS = "grid-cols-[16px_60px_20px_minmax(0,1fr)_80px] md:grid-cols-[16px_72px_20px_minmax(0,1fr)_120px_96px_86px] lg:grid-cols-[16px_72px_20px_minmax(0,1fr)_120px_140px_96px_64px_86px] xl:grid-cols-[16px_72px_20px_minmax(0,1fr)_120px_150px_100px_70px_96px_100px_86px]";
+const COLS_PEEK = "grid-cols-[16px_72px_20px_minmax(0,1fr)_86px]";
 
 const byFollow = (a: Lead, b: Lead) => (a.nextFollowUp ? 0 : 1) - (b.nextFollowUp ? 0 : 1) || (a.nextFollowUp ?? "").localeCompare(b.nextFollowUp ?? "");
 
-const LIST_ORDER: Stage[] = ["ponuda", "call", "kontaktiran", "novi", "dobijen", "odbio"];
+const LIST_ORDER: Stage[] = ["ponuda", "call", "kontaktiran", "izdvojen", "novi", "dobijen", "odbio"];
 
 function SortHead({ k, sort, onSort, children, className }: { k: FSort; sort: { key: FSort; dir: 1 | -1 }; onSort: (k: FSort) => void; children: React.ReactNode; className?: string }) {
   const on = sort.key === k && k !== "follow";
@@ -96,6 +96,8 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
   const [over, setOver] = useState<Stage | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const [sel, setSel] = useState<Set<string>>(new Set());
+  const toggleSel = (id: string) => setSel((x) => { const n = new Set(x); n.has(id) ? n.delete(id) : n.add(id); return n; });
 
   useEffect(() => setLeads(initial), [initial]);
 
@@ -127,6 +129,22 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
   );
   const flat = useMemo(() => groups.flatMap((g) => (collapsed.has(g.stage) ? [] : g.items)), [groups, collapsed]);
 
+  async function bulkMove(stage: Stage) {
+    const ids = Array.from(sel);
+    const res = await Promise.all(
+      ids.map((id) =>
+        fetch(`/api/admin/leads/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ stage }) })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      ),
+    );
+    const ok = res.filter(Boolean).map((r) => (r as { lead: Lead }).lead);
+    setLeads((ls) => ls.map((l) => ok.find((o) => o.id === l.id) ?? l));
+    setSel(new Set());
+    toast(lang === "en" ? `${ok.length} moved to ${t(stageLabel(stage))}` : `${p(ok.length, ["firma prebačena", "firme prebačene", "firmi prebačeno"], ["", ""])}: ${t(stageLabel(stage))}`);
+    router.refresh();
+  }
+
   const onChange = useCallback((l: Lead | null, id: string) => {
     setLeads((ls) => (l ? ls.map((x) => (x.id === id ? l : x)) : ls.filter((x) => x.id !== id)));
     if (!l) setPeek(null);
@@ -142,6 +160,8 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
       } else if (e.key === "k" || e.key === "ArrowUp") {
         e.preventDefault();
         setCursor((c) => Math.max(c - 1, 0));
+      } else if (e.key === "x" && flat[cursor]) {
+        toggleSel(flat[cursor].id);
       } else if (e.key === "Enter" && flat[cursor]) {
         setPeek(flat[cursor].id);
       } else if (e.key === "/") {
@@ -151,7 +171,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [flat, cursor, view]);
+  }, [flat, cursor, view, sel, peek]);
 
   useEffect(() => {
     if (peek) {
@@ -303,6 +323,13 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
           )}
           {groups.length > 0 && (
             <div role="row" className={clsx("sticky top-12 z-20 grid h-8 items-center gap-x-3 border-b border-line bg-bg px-4 text-xs text-fg-3 lg:px-5", peek ? COLS_PEEK : COLS)}>
+              <input
+                type="checkbox"
+                className="h-3.5 w-3.5 accent-[rgb(var(--lx-fg))]"
+                aria-label={t("Označi sve")}
+                checked={flat.length > 0 && flat.every((l) => sel.has(l.id))}
+                onChange={() => setSel(flat.every((l) => sel.has(l.id)) ? new Set() : new Set(flat.map((l) => l.id)))}
+              />
               <SortHead k="score" sort={sort} onSort={sortBy}>{t("Prioritet")}</SortHead>
               <span />
               <SortHead k="name" sort={sort} onSort={sortBy}>{t("Firma")}</SortHead>
@@ -361,10 +388,18 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                         className={clsx(
                           "group grid h-14 cursor-default items-center gap-x-3 border-b border-line px-4 text-sm lg:px-5",
                           peek ? COLS_PEEK : COLS,
-                          idx === cursor ? "bg-bg-hover" : "",
+                          sel.has(l.id) ? "bg-s-izdvojen/[.06]" : idx === cursor ? "bg-bg-hover" : "",
                           peek === l.id && "bg-bg-hover shadow-[inset_2px_0_0_rgb(var(--lx-fg))]",
                         )}
                       >
+                        <input
+                          type="checkbox"
+                          className="h-3.5 w-3.5 accent-[rgb(var(--lx-fg))]"
+                          aria-label={t("Označi {name}", { name: l.name })}
+                          checked={sel.has(l.id)}
+                          onClick={(e) => e.stopPropagation()}
+                          onChange={() => toggleSel(l.id)}
+                        />
                         <Priority score={l.score} showNumber />
                         <StatusIcon stage={l.stage} />
                         <div className="flex min-w-0 items-center gap-2.5">
@@ -412,9 +447,49 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
             );
           })}
         </div>
-      ) : (
+      ) : null}
+      {view === "lista" && sel.size > 0 && (
+        <div className="fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 lg:bottom-6 lg:pl-[232px]">
+          <div className="flex animate-in items-center gap-1 rounded-xl bg-bg-panel p-1.5 pl-4 text-sm shadow-pop">
+            <span className="mr-2 tabular-nums text-fg-2">{t("Odabrano: {n}", { n: sel.size })}</span>
+            <button onClick={() => bulkMove("izdvojen")} className="btn-solid">
+              <Bookmark /> {t("Izdvoji")}
+            </button>
+            <Popover
+              width={190}
+              align="right"
+              up
+              trigger={(_, toggle) => (
+                <button onClick={toggle} className="btn">
+                  {t("Prebaci u")} <ChevronDown className="text-fg-3" />
+                </button>
+              )}
+            >
+              {(close) => (
+                <>
+                  {STAGES.map((st) => (
+                    <MenuItem
+                      key={st.key}
+                      onClick={() => {
+                        close();
+                        bulkMove(st.key);
+                      }}
+                    >
+                      <span className="flex items-center gap-2"><StatusIcon stage={st.key} /> {t(st.label)}</span>
+                    </MenuItem>
+                  ))}
+                </>
+              )}
+            </Popover>
+            <button onClick={() => setSel(new Set())} className="btn-ghost w-8 px-0" aria-label={t("Poništi odabir")}>
+              <X />
+            </button>
+          </div>
+        </div>
+      )}
+      {view === "tabla" && (
         <div className="overflow-x-auto px-4 py-4 lg:px-5">
-          <div className="grid min-w-[1140px] grid-cols-6 gap-3">
+          <div className="grid min-w-[1320px] grid-cols-7 gap-3">
             {STAGES.map((s) => {
               const col = shown.filter((l) => l.stage === s.key).sort(cmp);
               const sum = col.reduce((a, l) => a + (l.dealValue ?? 0), 0);

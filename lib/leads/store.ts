@@ -5,7 +5,7 @@ import { scorePlace } from "./score";
 import { atDays } from "./format";
 
 export type LeadPatch = Partial<
-  Pick<Lead, "stage" | "contactName" | "email" | "phone" | "fleetSize" | "dealValue" | "nextFollowUp" | "lastContactAt" | "attempts" | "signals" | "score" | "reasons">
+  Pick<Lead, "stage" | "contactName" | "email" | "phone" | "website" | "fleetSize" | "dealValue" | "nextFollowUp" | "lastContactAt" | "attempts" | "signals" | "score" | "reasons">
 >;
 
 const URL_ = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
@@ -49,7 +49,7 @@ async function putLead(l: Lead) {
   } else mem().leads.set(l.id, l);
 }
 
-const STAGE_W: Record<string, number> = { dobijen: 5, ponuda: 4, call: 3, kontaktiran: 2, odbio: 1, novi: 0 };
+const STAGE_W: Record<string, number> = { dobijen: 6, ponuda: 5, call: 4, kontaktiran: 3, izdvojen: 2, odbio: 1, novi: 0 };
 const keepScore = (l: Lead) => STAGE_W[l.stage] * 1e6 + l.attempts * 1e3 + (l.lastContactAt ? 100 : 0) + (l.nextFollowUp ? 10 : 0) + (l.fleetSize || l.dealValue || l.email || l.contactName ? 1 : 0);
 
 async function listLeadsRaw(): Promise<Lead[]> {
@@ -99,8 +99,8 @@ function fromPlace(p: ScoredPlace, extra: Partial<Lead> = {}): Lead {
     id: uid(),
     stage: "novi",
     contactName: null,
-    email: null,
-    fleetSize: null,
+    email: p.signals?.email ?? null,
+    fleetSize: p.signals?.fleetGuess ?? null,
     dealValue: null,
     nextFollowUp: null,
     lastContactAt: null,
@@ -113,13 +113,13 @@ function fromPlace(p: ScoredPlace, extra: Partial<Lead> = {}): Lead {
   };
 }
 
-export async function addLeads(places: ScoredPlace[]): Promise<Lead[]> {
+export async function addLeads(places: ScoredPlace[], stage: "novi" | "izdvojen" = "novi"): Promise<Lead[]> {
   const unique = Array.from(new Map(places.map((p) => [p.placeId, p])).values());
   const have = await existingPlaceIds(unique.map((p) => p.placeId));
   const created: Lead[] = [];
   for (const p of unique) {
     if (have.has(p.placeId)) continue;
-    const l = fromPlace(p);
+    const l = fromPlace(p, { stage });
     if (remote) {
       const claimed = await redis<number>(["HSETNX", K_PLACES, l.placeId, l.id]);
       if (!claimed) continue;
@@ -207,7 +207,8 @@ function seed(): { leads: Lead[]; activities: Activity[] } {
     .sort((a, b) => b.score - a.score)
     .slice(0, 22);
   const plan: { stage: Stage; follow?: number; attempts?: number; deal?: number; contact?: string }[] = [
-    ...Array.from({ length: 12 }, () => ({ stage: "novi" as Stage })),
+    ...Array.from({ length: 3 }, () => ({ stage: "izdvojen" as Stage })),
+    ...Array.from({ length: 9 }, () => ({ stage: "novi" as Stage })),
     { stage: "kontaktiran", follow: 0, attempts: 1 },
     { stage: "kontaktiran", follow: 0, attempts: 2 },
     { stage: "kontaktiran", follow: 2, attempts: 1, contact: "Vlasnik" },

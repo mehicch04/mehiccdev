@@ -1,7 +1,7 @@
 import { isAdmin } from "@/lib/adminAuth";
 import { NextResponse } from "next/server";
 import { searchPlaces } from "@/lib/leads/google";
-import { analyzeWebsite, mapLimit } from "@/lib/leads/analyze";
+import { analyzeWebsite, findWebsite, mapLimit } from "@/lib/leads/analyze";
 import { scorePlace } from "@/lib/leads/score";
 import { existingPlaceIds } from "@/lib/leads/store";
 import { CITIES, nicheByKey } from "@/lib/leads/config";
@@ -24,7 +24,19 @@ export async function POST(req: Request) {
     for (const p of lists.flat()) if (p.open && !seen.has(p.placeId)) seen.set(p.placeId, p);
     const places = Array.from(seen.values());
 
-    const scored = await mapLimit(places, 8, async (p) => scorePlace(p, await analyzeWebsite(p.website, p.placeId), niche.key));
+    const scored = await mapLimit(places, 8, async (p) => {
+      let found = false;
+      if (!p.website) {
+        const w = await findWebsite(p).catch(() => null);
+        if (w) {
+          p = { ...p, website: w };
+          found = true;
+        }
+      }
+      const signals = await analyzeWebsite(p.website, p.placeId);
+      if (found) signals.siteFound = true;
+      return scorePlace(p, signals, niche.key);
+    });
     const have = await existingPlaceIds(scored.map((s) => s.placeId));
     const results = scored
       .map((s) => ({ ...s, inList: have.has(s.placeId) }))
