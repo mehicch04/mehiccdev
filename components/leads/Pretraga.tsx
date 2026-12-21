@@ -250,7 +250,7 @@ export default function Pretraga() {
             onChange={(e) => setCustom(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && run()}
             placeholder={t("Precizniji upit, npr. rent a car aerodrom")}
-            className="field min-w-[200px] flex-1"
+            className="field min-w[12.5rem] flex-1"
             aria-label={t("Precizniji upit")}
           />
           <button onClick={run} disabled={busy} className="btn-solid">
@@ -409,7 +409,7 @@ export default function Pretraga() {
                   const on = selected.has(r.placeId);
                   const host = r.website?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
                   return (
-                    <tr key={r.placeId} className={clsx("group h-[60px] animate-fade border-b border-line transition-colors hover:bg-bg-hover", on && "bg-bg-hover")}>
+                    <tr key={r.placeId} className={clsx("group h[3.75rem] animate-fade border-b border-line transition-colors hover:bg-bg-hover", on && "bg-bg-hover")}>
                       <td className="pl-5">
                         <input
                           type="checkbox"
@@ -505,7 +505,7 @@ export default function Pretraga() {
       )}
 
       {selected.size > 0 && (
-        <div className="fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 lg:bottom-6 lg:pl-[232px]">
+        <div className="fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 lg:bottom-6 lg:pl-[14.5rem]">
           <div className="flex animate-in items-center gap-1 rounded-xl bg-bg-panel p-1.5 pl-4 text-sm shadow-pop">
             <span className="mr-2 tabular-nums text-fg-2">
               {t("Odabrano: {n}", { n: selected.size })}

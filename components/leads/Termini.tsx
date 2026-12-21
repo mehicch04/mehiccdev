@@ -310,15 +310,15 @@ export default function Termini() {
         <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-line md:grid-cols-4">
           <button onClick={() => setTab("pending")} className="px-4 py-3.5 text-left transition-colors hover:bg-bg-hover">
             <p className="text-xs text-fg-3">{t("Na čekanju")}</p>
-            <p className={clsx("mt-1 text-[22px] font-semibold leading-7 tabular-nums", lists.pending.length ? "text-alert" : "text-fg")}>{lists.pending.length}</p>
+            <p className={clsx("mt-1 text[1.375rem] font-semibold leading-7 tabular-nums", lists.pending.length ? "text-alert" : "text-fg")}>{lists.pending.length}</p>
           </button>
           <div className="border-l border-line px-4 py-3.5">
             <p className="text-xs text-fg-3">{t("Ove sedmice")}</p>
-            <p className="mt-1 text-[22px] font-semibold leading-7 tabular-nums text-fg">{thisWeek}</p>
+            <p className="mt-1 text[1.375rem] font-semibold leading-7 tabular-nums text-fg">{thisWeek}</p>
           </div>
           <div className="border-t border-line px-4 py-3.5 md:border-l md:border-t-0">
             <p className="text-xs text-fg-3">{t("Predstojeći")}</p>
-            <p className="mt-1 text-[22px] font-semibold leading-7 tabular-nums text-fg">{lists.upcoming.length}</p>
+            <p className="mt-1 text[1.375rem] font-semibold leading-7 tabular-nums text-fg">{lists.upcoming.length}</p>
           </div>
           <button disabled={!next} onClick={() => next && setSel(next.id)} className="border-l border-t border-line px-4 py-3.5 text-left transition-colors hover:bg-bg-hover md:border-t-0">
             <p className="text-xs text-fg-3">{t("Sljedeći poziv")}</p>
@@ -356,7 +356,7 @@ export default function Termini() {
             </div>
           </header>
           <div className="overflow-x-auto">
-            <div className="grid min-w-[560px] grid-cols-[56px_repeat(4,minmax(0,1fr))]">
+            <div className="grid min-w[35rem] grid-cols-[56px_repeat(4,minmax(0,1fr))]">
               <span className="border-b border-line" />
               {days.map((d) => {
                 const isToday = key(d) === today;

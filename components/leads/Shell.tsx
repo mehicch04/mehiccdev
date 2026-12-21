@@ -4,9 +4,9 @@ import { Suspense, createContext, useCallback, useContext, useEffect, useMemo, u
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
-import { Bookmark, Building2, CalendarCheck, Languages, Shield, CalendarClock, Download, Flame, Globe2, Inbox, LogOut, Moon, Phone, Search, Sun, Clock3, CornerDownLeft } from "lucide-react";
+import { Type, Bookmark, Building2, CalendarCheck, Languages, Shield, CalendarClock, Download, Flame, Globe2, Inbox, LogOut, Moon, Phone, Search, Sun, Clock3, CornerDownLeft } from "lucide-react";
 import type { Stage } from "@/lib/leads/types";
-import { Avatar, Kbd, StatusIcon, ToastProvider } from "./ui";
+import { Avatar, Kbd, MenuItem, Popover, StatusIcon, ToastProvider } from "./ui";
 import { setLang, useT } from "./I18n";
 
 export type LeadLite = { id: string; name: string; city: string; stage: Stage; score: number };
@@ -31,7 +31,9 @@ const VIEWS = [
 ];
 
 export const THEME_KEY = "lx-theme";
-export const themeScript = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.getElementById("lx").classList.add("lx-dark")}catch(e){}`;
+export const SIZE_KEY = "lx-size";
+export const SIZES = [90, 100, 106, 113, 120];
+export const themeScript = `try{var z=+localStorage.getItem("${SIZE_KEY}")||106;document.documentElement.style.fontSize=z+"%";}catch(e){}try{var t=localStorage.getItem("${THEME_KEY}");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.getElementById("lx").classList.add("lx-dark")}catch(e){}`;
 
 const isDark = () => document.getElementById("lx")?.classList.contains("lx-dark") ?? false;
 export function setTheme(dark: boolean) {
@@ -39,6 +41,54 @@ export function setTheme(dark: boolean) {
   try {
     localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
   } catch {}
+}
+
+function SizeToggle() {
+  const { t } = useT();
+  const [z, setZ] = useState(106);
+  useEffect(() => {
+    try {
+      setZ(+(localStorage.getItem(SIZE_KEY) ?? "") || 106);
+    } catch {}
+  }, []);
+  const apply = (v: number) => {
+    setZ(v);
+    document.documentElement.style.fontSize = `${v}%`;
+    try {
+      localStorage.setItem(SIZE_KEY, String(v));
+    } catch {}
+  };
+  return (
+    <Popover
+      width={168}
+      up
+      align="right"
+      trigger={(_, toggle) => (
+        <button onClick={toggle} className="btn-ghost h-7 w-7 px-0" aria-label={t("Veličina prikaza")} title={t("Veličina prikaza")}>
+          <Type />
+        </button>
+      )}
+    >
+      {(close) => (
+        <>
+          <p className="px-2 pb-1 pt-1.5 text-xs text-fg-3">{t("Veličina prikaza")}</p>
+          {SIZES.map((v) => (
+            <MenuItem
+              key={v}
+              active={z === v}
+              onClick={() => {
+                apply(v);
+                close();
+              }}
+              hint={v === 106 ? <span className="text-xs text-fg-3">{t("zadano")}</span> : undefined}
+            >
+              {v}%
+            </MenuItem>
+          ))}
+        </>
+      )}
+    </Popover>
+  );
 }
 
 function ThemeToggle() {
@@ -71,13 +121,13 @@ function Sidebar({ counts, demo, onPalette }: { counts: Record<string, number>; 
   const params = useSearchParams();
   const f = params.get("f");
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col border-r border-line bg-bg-subtle lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[14.5rem] flex-col border-r border-line bg-bg-subtle lg:flex">
       <div className="flex h-12 items-center gap-2 px-3.5">
-        <img src="/leads-znak.svg" alt="" className="h-[22px] w-[22px] rounded-[5px]" />
-        <span className="text-[13px] font-semibold tracking-tight">
+        <img src="/leads-znak.svg" alt="" className="h[1.375rem] w-[22px] rounded-[5px]" />
+        <span className="text[0.8125rem] font-semibold tracking-tight">
           mehicc<span className="text-alert">dev</span>
         </span>
-        <span className="rounded bg-bg-muted px-1.5 text-[11px] font-medium leading-[18px] text-fg-3">admin</span>
+        <span className="rounded bg-bg-muted px-1.5 text[0.6875rem] font-medium leading[1.125rem] text-fg-3">admin</span>
       </div>
       <div className="px-2.5">
         <button onClick={onPalette} className="flex h-8 w-full items-center gap-2 rounded-md border border-line bg-bg px-2.5 text-sm text-fg-3 shadow-card transition-colors hover:border-line-strong">
@@ -98,7 +148,7 @@ function Sidebar({ counts, demo, onPalette }: { counts: Record<string, number>; 
               {t(label)}
               {href === "/admin/pozivi" && counts.queue > 0 && <span className="ml-auto tabular-nums text-xs text-fg-3">{counts.queue}</span>}
               {href === "/admin/firme" && <span className="ml-auto tabular-nums text-xs text-fg-3">{counts.all}</span>}
-              {href === "/admin/termini" && counts.pending > 0 && <span className="ml-auto rounded-full bg-alert px-1.5 text-[11px] font-semibold leading-[18px] text-white">{counts.pending}</span>}
+              {href === "/admin/termini" && counts.pending > 0 && <span className="ml-auto rounded-full bg-alert px-1.5 text[0.6875rem] font-semibold leading[1.125rem] text-white">{counts.pending}</span>}
             </Link>
           );
         })}
@@ -124,12 +174,13 @@ function Sidebar({ counts, demo, onPalette }: { counts: Record<string, number>; 
             <Download /> {t("Izvoz CSV")}
           </a>
           <div className="flex items-center">
-            <button onClick={() => setLang(lang === "en" ? "bs" : "en")} className="btn-ghost h-7 px-1.5 text-[11px] font-semibold tracking-wide" aria-label={t("Jezik")} title={t("Jezik")}>
+            <button onClick={() => setLang(lang === "en" ? "bs" : "en")} className="btn-ghost h-7 px-1.5 text[0.6875rem] font-semibold tracking-wide" aria-label={t("Jezik")} title={t("Jezik")}>
               {lang === "en" ? "EN" : "BS"}
             </button>
             <Link href="/admin/sigurnost" className="btn-ghost h-7 w-7 px-0" aria-label={t("Sigurnost")} title={t("Sigurnost")}>
               <Shield />
             </Link>
+            <SizeToggle />
             <ThemeToggle />
             <button onClick={logout} className="btn-ghost h-7 w-7 px-0" aria-label={t("Odjava")} title={t("Odjava")}>
               <LogOut />
@@ -149,7 +200,7 @@ function MobileNav({ queue, pending }: { queue: number; pending: number }) {
       {NAV.map(({ href, label, icon: Icon }) => {
         const active = href === "/admin" ? path === "/admin" : path.startsWith(href);
         return (
-          <Link key={href} href={href} className={clsx("relative flex h-14 flex-col items-center justify-center gap-0.5 text-[11px]", active ? "text-fg" : "text-fg-3")}>
+          <Link key={href} href={href} className={clsx("relative flex h-14 flex-col items-center justify-center gap-0.5 text[0.6875rem]", active ? "text-fg" : "text-fg-3")}>
             <Icon className="h-5 w-5" strokeWidth={active ? 2 : 1.6} />
             {t(label)}
             {href === "/admin/pozivi" && queue > 0 && <span className="absolute right-[28%] top-1.5 h-1.5 w-1.5 rounded-full bg-alert" />}
@@ -265,12 +316,12 @@ function Palette({ open, onClose, leads }: { open: boolean; onClose: () => void;
               } else if (e.key === "Escape") onClose();
             }}
             placeholder={t("Upiši firmu ili akciju...")}
-            className="h-12 flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-3"
+            className="h-12 flex-1 bg-transparent text[0.9375rem] text-fg outline-none placeholder:text-fg-3"
             aria-label={t("Pretraga")}
           />
           <Kbd>Esc</Kbd>
         </div>
-        <div ref={list} className="max-h-[360px] overflow-y-auto p-1.5">
+        <div ref={list} className="max-h[22.5rem] overflow-y-auto p-1.5">
           {items.length === 0 && <p className="px-3 py-6 text-center text-sm text-fg-3">{t("Ništa ne odgovara.")}</p>}
           {items.map((it, idx) => {
             const head = it.group !== lastGroup ? it.group : null;
@@ -336,6 +387,15 @@ export default function Shell({ children, leads, counts, demo }: { children: Rea
     return () => window.removeEventListener("keydown", onKey);
   }, [router]);
 
+  useEffect(() => {
+    try {
+      document.documentElement.style.fontSize = `${+(localStorage.getItem(SIZE_KEY) ?? "") || 106}%`;
+    } catch {}
+    return () => {
+      document.documentElement.style.fontSize = "";
+    };
+  }, []);
+
   return (
     <div id="lx" className="lx min-h-screen bg-bg text-fg" suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -345,7 +405,7 @@ export default function Shell({ children, leads, counts, demo }: { children: Rea
           <Sidebar counts={counts} demo={demo} onPalette={openPalette} />
         </Suspense>
         <MobileNav queue={counts.queue ?? 0} pending={counts.pending ?? 0} />
-        <div className="min-h-screen pb-14 lg:pb-0 lg:pl-[232px]">{children}</div>
+        <div className="min-h-screen pb-14 lg:pb-0 lg:pl-[14.5rem]">{children}</div>
         <Palette open={open} onClose={close} leads={leads} />
       </ToastProvider>
     </PaletteCtx.Provider>

@@ -16,7 +16,7 @@ const inDays = (days: number, hour = 10) => atDays(days, hour).toISOString();
 function Prop({ label, children }: { label: string; children: React.ReactNode }) {
   const { t, lang, when, ago, p } = useT();
   return (
-    <div className="flex min-h-[32px] items-center gap-3">
+    <div className="flex min-h[2rem] items-center gap-3">
       <span className="w-[92px] shrink-0 text-sm text-fg-3">{label}</span>
       <div className="min-w-0 flex-1">{children}</div>
     </div>
@@ -369,8 +369,8 @@ export default function LeadPanel({
         <ol className="relative space-y-4 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-line">
           {acts.map((a) => (
             <li key={a.id} className="relative">
-              <span className="absolute -left-6 top-0.5 grid h-[15px] w-[15px] place-items-center rounded-full bg-bg">
-                <span className={clsx("h-[7px] w-[7px] rounded-full", a.type === "dobijen" ? "bg-s-dobijen" : a.type === "nije_zainteresovan" ? "bg-fg-3" : a.type === "biljeska" ? "bg-fg-4" : "bg-s-kontaktiran")} />
+              <span className="absolute -left-6 top-0.5 grid h[0.9375rem] w-[15px] place-items-center rounded-full bg-bg">
+                <span className={clsx("h[0.4375rem] w-[7px] rounded-full", a.type === "dobijen" ? "bg-s-dobijen" : a.type === "nije_zainteresovan" ? "bg-fg-3" : a.type === "biljeska" ? "bg-fg-4" : "bg-s-kontaktiran")} />
               </span>
               <p className="text-sm">
                 <span className="font-medium text-fg">{t(ACTIVITY_LABEL[a.type])}</span>
@@ -380,8 +380,8 @@ export default function LeadPanel({
             </li>
           ))}
           <li className="relative">
-            <span className="absolute -left-6 top-0.5 grid h-[15px] w-[15px] place-items-center rounded-full bg-bg">
-              <span className="h-[7px] w-[7px] rounded-full border border-fg-4" />
+            <span className="absolute -left-6 top-0.5 grid h[0.9375rem] w-[15px] place-items-center rounded-full bg-bg">
+              <span className="h[0.4375rem] w-[7px] rounded-full border border-fg-4" />
             </span>
             <p className="text-sm text-fg-3">{t(lead.source === "sajt" ? "Dodano sa sajta" : "Dodano iz pretrage")} · {ago(lead.createdAt)}</p>
           </li>

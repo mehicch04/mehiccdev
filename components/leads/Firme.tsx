@@ -42,7 +42,7 @@ const F_GET: Record<Exclude<FSort, "follow">, (l: Lead) => number | string> = {
   contact: (l) => (l.lastContactAt ? Date.parse(l.lastContactAt) : 0),
   created: (l) => Date.parse(l.createdAt),
 };
-const COLS = "grid-cols-[16px_60px_20px_minmax(0,1fr)_80px] md:grid-cols-[16px_72px_20px_minmax(0,1fr)_120px_96px_86px] lg:grid-cols-[16px_72px_20px_minmax(0,1fr)_120px_140px_96px_64px_86px] xl:grid-cols-[16px_72px_20px_minmax(0,1fr)_120px_150px_100px_70px_96px_100px_86px]";
+const COLS = "grid-cols-[16px_60px_20px_minmax(0,1fr)_80px] md:grid-cols-[16px_72px_20px_minmax(0,1fr)_120px_96px_86px] xl:grid-cols-[16px_72px_20px_minmax(0,1fr)_120px_140px_96px_64px_86px] min-[1380px]:grid-cols-[16px_72px_20px_minmax(0,1fr)_120px_150px_100px_70px_96px_100px_86px]";
 const COLS_PEEK = "grid-cols-[16px_72px_20px_minmax(0,1fr)_86px]";
 
 const byFollow = (a: Lead, b: Lead) => (a.nextFollowUp ? 0 : 1) - (b.nextFollowUp ? 0 : 1) || (a.nextFollowUp ?? "").localeCompare(b.nextFollowUp ?? "");
@@ -311,7 +311,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
       </div>
 
       {view === "lista" ? (
-        <div ref={listRef} className={clsx("pb-10 transition-[padding]", peek && "lg:pr-[560px]")}>
+        <div ref={listRef} className={clsx("pb-10 transition-[padding]", peek && "lg:pr-[35rem]")}>
           {groups.length === 0 && (
             <div className="px-5 py-20 text-center">
               <p className="text-sm font-medium text-fg">{t("Nema firmi u ovom pogledu")}</p>
@@ -336,11 +336,11 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
               {!peek && (
                 <>
                   <SortHead k="city" sort={sort} onSort={sortBy} className="hidden md:flex">{t("Grad")}</SortHead>
-                  <SortHead k="site" sort={sort} onSort={sortBy} className="hidden lg:flex">{t("Sajt")}</SortHead>
+                  <SortHead k="site" sort={sort} onSort={sortBy} className="hidden xl:flex">{t("Sajt")}</SortHead>
                   <SortHead k="rating" sort={sort} onSort={sortBy} className="hidden md:flex">Google</SortHead>
-                  <SortHead k="fleet" sort={sort} onSort={sortBy} className="hidden justify-end lg:flex">{t("Vozila")}</SortHead>
-                  <SortHead k="deal" sort={sort} onSort={sortBy} className="hidden justify-end xl:flex">{t("Vrijednost")}</SortHead>
-                  <SortHead k="contact" sort={sort} onSort={sortBy} className="hidden xl:flex">{t("Kontakt")}</SortHead>
+                  <SortHead k="fleet" sort={sort} onSort={sortBy} className="hidden justify-end xl:flex">{t("Vozila")}</SortHead>
+                  <SortHead k="deal" sort={sort} onSort={sortBy} className="hidden justify-end min-[1380px]:flex">{t("Vrijednost")}</SortHead>
+                  <SortHead k="contact" sort={sort} onSort={sortBy} className="hidden min-[1380px]:flex">{t("Kontakt")}</SortHead>
                 </>
               )}
               <SortHead k="follow" sort={sort} onSort={sortBy} className="justify-end">{t("Follow up")}</SortHead>
@@ -407,12 +407,12 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                           <div className="min-w-0">
                             <div className="flex min-w-0 items-center gap-2">
                               <span className="truncate font-medium leading-5 text-fg" title={l.name}>{l.name}</span>
-                              {l.source === "sajt" && <span className="shrink-0 rounded border border-alert/30 px-1.5 text-[11px] font-medium leading-[18px] text-alert">{t("Sa sajta")}</span>}
+                              {l.source === "sajt" && <span className="shrink-0 rounded border border-alert/30 px-1.5 text[0.6875rem] font-medium leading[1.125rem] text-alert">{t("Sa sajta")}</span>}
                             </div>
                             <p className="truncate text-xs leading-4 text-fg-3">
                               {l.phone ? <span className="tabular-nums">{l.phone}</span> : <span className="text-fg-4">{t("Nema broja")}</span>}
                               <span className="md:hidden"> · {l.city}</span>
-                              {siteReason && <span className="lg:hidden"> · {t(siteReason.label)}</span>}
+                              {siteReason && <span className="xl:hidden"> · {t(siteReason.label)}</span>}
                               {reason && <span className="hidden md:inline"> · {t(reason.label)}</span>}
                             </p>
                           </div>
@@ -420,7 +420,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                         {!peek && (
                           <>
                             <span className="hidden truncate text-fg-2 md:block" title={l.city}>{l.city}</span>
-                            <span className="hidden min-w-0 lg:block"><SiteCell l={l} /></span>
+                            <span className="hidden min-w-0 xl:block"><SiteCell l={l} /></span>
                             <span className="hidden items-center gap-1 text-xs tabular-nums md:flex">
                               {l.rating ? (
                                 <>
@@ -432,9 +432,9 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                                 <span className="text-fg-4">{t("nema")}</span>
                               )}
                             </span>
-                            <span className={clsx("hidden text-right tabular-nums lg:block", l.fleetSize ? "text-fg" : "text-fg-4")}>{l.fleetSize ?? "?"}</span>
-                            <span className={clsx("hidden text-right text-xs tabular-nums xl:block", l.dealValue ? "text-fg-2" : "text-fg-4")}>{l.dealValue ? km(l.dealValue) : ""}</span>
-                            <span className="hidden truncate text-xs text-fg-3 xl:block">{l.lastContactAt ? ago(l.lastContactAt) : <span className="text-fg-4">{t("nije")}</span>}</span>
+                            <span className={clsx("hidden text-right tabular-nums xl:block", l.fleetSize ? "text-fg" : "text-fg-4")}>{l.fleetSize ?? "?"}</span>
+                            <span className={clsx("hidden text-right text-xs tabular-nums min-[1380px]:block", l.dealValue ? "text-fg-2" : "text-fg-4")}>{l.dealValue ? km(l.dealValue) : ""}</span>
+                            <span className="hidden truncate text-xs text-fg-3 min-[1380px]:block">{l.lastContactAt ? ago(l.lastContactAt) : <span className="text-fg-4">{t("nije")}</span>}</span>
                           </>
                         )}
                         <span className="text-right">
@@ -449,7 +449,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
         </div>
       ) : null}
       {view === "lista" && sel.size > 0 && (
-        <div className="fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 lg:bottom-6 lg:pl-[232px]">
+        <div className="fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 lg:bottom-6 lg:pl-[14.5rem]">
           <div className="flex animate-in items-center gap-1 rounded-xl bg-bg-panel p-1.5 pl-4 text-sm shadow-pop">
             <span className="mr-2 tabular-nums text-fg-2">{t("Odabrano: {n}", { n: sel.size })}</span>
             <button onClick={() => bulkMove("izdvojen")} className="btn-solid">
@@ -489,7 +489,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
       )}
       {view === "tabla" && (
         <div className="overflow-x-auto px-4 py-4 lg:px-5">
-          <div className="grid min-w-[1320px] grid-cols-7 gap-3">
+          <div className="grid min-w[82.5rem] grid-cols-7 gap-3">
             {STAGES.map((s) => {
               const col = shown.filter((l) => l.stage === s.key).sort(cmp);
               const sum = col.reduce((a, l) => a + (l.dealValue ?? 0), 0);
@@ -535,7 +535,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                         </p>
                         <div className="mt-2.5 flex items-center gap-2">
                           <Priority score={l.score} />
-                          {l.dealValue ? <span className="rounded border border-line px-1.5 text-[11px] leading-[18px] tabular-nums text-fg-2">{km(l.dealValue)}</span> : null}
+                          {l.dealValue ? <span className="rounded border border-line px-1.5 text[0.6875rem] leading[1.125rem] tabular-nums text-fg-2">{km(l.dealValue)}</span> : null}
                           <span className="ml-auto">
                             <FollowUp iso={s.key === "dobijen" || s.key === "odbio" ? null : l.nextFollowUp} />
                           </span>

@@ -39,7 +39,7 @@ export default function Peek({ id, onClose, onChange }: { id: string | null; onC
   return (
     <>
       <div className="fixed inset-0 z-40 bg-black/10 lg:hidden" onClick={onClose} />
-      <aside className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[560px] animate-slide flex-col border-l border-line bg-bg-panel shadow-pop" aria-label={t("Detalji firme")}>
+      <aside className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[35rem] animate-slide flex-col border-l border-line bg-bg-panel shadow-pop" aria-label={t("Detalji firme")}>
         <div className="flex h-12 shrink-0 items-center gap-1 border-b border-line px-3">
           <span className="ml-1 text-sm text-fg-3">{t("Firma")}</span>
           <div className="ml-auto flex items-center gap-1">

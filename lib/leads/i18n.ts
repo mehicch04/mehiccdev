@@ -150,6 +150,8 @@ const EN: Record<string, string> = {
   Faza: "Stage",
   Prioritet: "Priority",
   "Sortiraj": "Sort",
+  "Veličina prikaza": "Display size",
+  zadano: "default",
   "Nije na Googleu, upiši adresu": "Not on Google, enter address",
   "Potraži": "Find",
   "Sajt pronađen i provjeren.": "Website found and checked.",

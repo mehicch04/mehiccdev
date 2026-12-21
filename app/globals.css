@@ -411,8 +411,8 @@ html[data-most] .most-in { opacity: 0; transform: translateY(14px); transition: 
   --lx-s-dobijen: 34 165 94;
   --lx-s-odbio: 161 161 170;
   font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: .8125rem;
+  line-height: 1.25rem;
   font-feature-settings: "cv11", "ss01", "ss03";
   color-scheme: light;
 }
@@ -435,19 +435,19 @@ html[data-most] .most-in { opacity: 0; transform: translateY(14px); transition: 
 }
 .lx ::selection { background: rgb(var(--lx-s-kontaktiran) / .22); color: inherit; }
 .lx, .lx * { scrollbar-width: thin; scrollbar-color: rgb(var(--lx-line-strong)) transparent; }
-.lx .text-xs { font-size: 12px; line-height: 16px; }
-.lx .text-sm { font-size: 13px; line-height: 20px; }
-.lx .text-base { font-size: 14px; line-height: 22px; }
+.lx .text-xs { font-size: .75rem; line-height: 1rem; }
+.lx .text-sm { font-size: .8125rem; line-height: 1.25rem; }
+.lx .text-base { font-size: .875rem; line-height: 1.375rem; }
 
 @layer components {
-  :where(.lx) .field { @apply h-8 w-full rounded-md border border-line bg-bg px-2.5 text-[13px] leading-5 text-fg outline-none transition-colors placeholder:text-fg-3 hover:border-line-strong focus:border-fg-3; }
+  :where(.lx) .field { @apply h-8 w-full rounded-md border border-line bg-bg px-2.5 text-[0.8125rem] leading-5 text-fg outline-none transition-colors placeholder:text-fg-3 hover:border-line-strong focus:border-fg-3; }
   :where(.lx) textarea.field { @apply h-auto py-2 leading-relaxed; }
-  :where(.lx) .btn { @apply inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md border border-line bg-bg px-3 text-[13px] leading-5 font-medium text-fg shadow-card transition-colors hover:bg-bg-hover disabled:pointer-events-none disabled:opacity-50; }
-  :where(.lx) .btn-solid { @apply inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md bg-fg px-3 text-[13px] leading-5 font-medium text-bg transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-50; }
-  :where(.lx) .btn-ghost { @apply inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md px-2.5 text-[13px] leading-5 text-fg-2 transition-colors hover:bg-bg-hover hover:text-fg; }
-  :where(.lx) .btn svg, :where(.lx) .btn-solid svg, :where(.lx) .btn-ghost svg { @apply h-[15px] w-[15px] shrink-0; }
-  :where(.lx) .kbd { @apply inline-grid h-[18px] min-w-[18px] place-items-center rounded border border-line bg-bg-subtle px-1 font-sans text-[11px] font-medium leading-none text-fg-3; }
-  :where(.lx) .eyebrow { @apply text-[12px] leading-4 font-medium text-fg-3; }
+  :where(.lx) .btn { @apply inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md border border-line bg-bg px-3 text-[0.8125rem] leading-5 font-medium text-fg shadow-card transition-colors hover:bg-bg-hover disabled:pointer-events-none disabled:opacity-50; }
+  :where(.lx) .btn-solid { @apply inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md bg-fg px-3 text-[0.8125rem] leading-5 font-medium text-bg transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-50; }
+  :where(.lx) .btn-ghost { @apply inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md px-2.5 text-[0.8125rem] leading-5 text-fg-2 transition-colors hover:bg-bg-hover hover:text-fg; }
+  :where(.lx) .btn svg, :where(.lx) .btn-solid svg, :where(.lx) .btn-ghost svg { @apply h-[0.9375rem] w-[15px] shrink-0; }
+  :where(.lx) .kbd { @apply inline-grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded border border-line bg-bg-subtle px-1 font-sans text-[0.6875rem] font-medium leading-none text-fg-3; }
+  :where(.lx) .eyebrow { @apply text-[0.75rem] leading-4 font-medium text-fg-3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
