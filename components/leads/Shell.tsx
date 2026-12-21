@@ -4,7 +4,7 @@ import { Suspense, createContext, useCallback, useContext, useEffect, useMemo, u
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
-import { Type, Bookmark, Building2, CalendarCheck, Languages, Shield, CalendarClock, Download, Flame, Globe2, Inbox, LogOut, Moon, Phone, Search, Sun, Clock3, CornerDownLeft } from "lucide-react";
+import { Settings, Type, Bookmark, Building2, CalendarCheck, Languages, Shield, CalendarClock, Download, Flame, Globe2, Inbox, LogOut, Moon, Phone, Search, Sun, Clock3, CornerDownLeft } from "lucide-react";
 import type { Stage } from "@/lib/leads/types";
 import { Avatar, Kbd, MenuItem, Popover, StatusIcon, ToastProvider } from "./ui";
 import { setLang, useT } from "./I18n";
@@ -41,6 +41,94 @@ export function setTheme(dark: boolean) {
   try {
     localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
   } catch {}
+}
+
+function Seg<T extends string | number>({ value, options, onChange }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div className="flex rounded-md bg-bg-muted p-0.5">
+      {options.map((o) => (
+        <button
+          key={String(o.v)}
+          onClick={() => onChange(o.v)}
+          className={clsx("h-6 flex-1 rounded px-1 text-xs tabular-nums transition-colors", value === o.v ? "bg-bg font-medium text-fg shadow-card" : "text-fg-3 hover:text-fg")}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function SettingsMenu({ lang }: { lang: "bs" | "en" }) {
+  const { t } = useT();
+  const [dark, setDark] = useState(false);
+  const [z, setZ] = useState(106);
+  useEffect(() => {
+    setDark(isDark());
+    try {
+      setZ(+(localStorage.getItem(SIZE_KEY) ?? "") || 106);
+    } catch {}
+  }, []);
+  const size = (v: number) => {
+    setZ(v);
+    document.documentElement.style.fontSize = `${v}%`;
+    try {
+      localStorage.setItem(SIZE_KEY, String(v));
+    } catch {}
+  };
+  const Row = ({ label, children }: { label: string; children: React.ReactNode }) => (
+    <div className="px-2 py-1.5">
+      <p className="mb-1.5 text-xs text-fg-3">{label}</p>
+      {children}
+    </div>
+  );
+  return (
+    <Popover
+      width={216}
+      up
+      trigger={(open, toggle) => (
+        <button onClick={toggle} className={clsx("flex h-11 w-full items-center gap-2.5 rounded-md px-2 text-left transition-colors hover:bg-bg-hover", open && "bg-bg-hover")}>
+          <Avatar name="Bakir Mehić" size={26} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-medium leading-5 text-fg">Bakir</span>
+            <span className="block truncate text-xs leading-4 text-fg-3">{t("Postavke i odjava")}</span>
+          </span>
+          <Settings className="h-4 w-4 shrink-0 text-fg-3" />
+        </button>
+      )}
+    >
+      {(close) => (
+        <>
+          <Row label={t("Jezik")}>
+            <Seg value={lang} options={[{ v: "bs", label: "Bosanski" }, { v: "en", label: "English" }]} onChange={(v) => setLang(v)} />
+          </Row>
+          <Row label={t("Tema")}>
+            <Seg
+              value={dark ? "d" : "l"}
+              options={[{ v: "l", label: t("Svijetla") }, { v: "d", label: t("Tamna") }]}
+              onChange={(v) => {
+                setTheme(v === "d");
+                setDark(v === "d");
+              }}
+            />
+          </Row>
+          <Row label={`${t("Veličina prikaza")} (%)`}>
+            <Seg value={z} options={SIZES.map((v) => ({ v, label: String(v) }))} onChange={size} />
+          </Row>
+          <div className="my-1 h-px bg-line" />
+          <a href="/api/admin/leads/export" onClick={close} className="flex h-8 items-center gap-2.5 rounded-md px-2 text-sm text-fg-2 hover:bg-bg-hover hover:text-fg">
+            <Download className="h-4 w-4" /> {t("Izvoz CSV")}
+          </a>
+          <Link href="/admin/sigurnost" onClick={close} className="flex h-8 items-center gap-2.5 rounded-md px-2 text-sm text-fg-2 hover:bg-bg-hover hover:text-fg">
+            <Shield className="h-4 w-4" /> {t("Sigurnost")}
+          </Link>
+          <button onClick={logout} className="flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-sm text-fg-2 hover:bg-bg-hover hover:text-alert">
+            <LogOut className="h-4 w-4" /> {t("Odjava")}
+          </button>
+        </>
+      )}
+    </Popover>
+  );
 }
 
 function SizeToggle() {
@@ -167,26 +255,9 @@ function Sidebar({ counts, demo, onPalette }: { counts: Record<string, number>; 
           </Link>
         ))}
       </nav>
-      <div className="mt-auto border-t border-line p-2.5">
+      <div className="mt-auto border-t border-line p-2">
         {demo && <p className="mb-2 rounded-md bg-bg-muted px-2.5 py-2 text-xs leading-relaxed text-fg-2">{t("Demo: izmišljene firme, bez Googlea i baze.")}</p>}
-        <div className="flex items-center justify-between">
-          <a href="/api/admin/leads/export" className="btn-ghost h-7 px-2 text-xs">
-            <Download /> {t("Izvoz CSV")}
-          </a>
-          <div className="flex items-center">
-            <button onClick={() => setLang(lang === "en" ? "bs" : "en")} className="btn-ghost h-7 px-1.5 text[0.6875rem] font-semibold tracking-wide" aria-label={t("Jezik")} title={t("Jezik")}>
-              {lang === "en" ? "EN" : "BS"}
-            </button>
-            <Link href="/admin/sigurnost" className="btn-ghost h-7 w-7 px-0" aria-label={t("Sigurnost")} title={t("Sigurnost")}>
-              <Shield />
-            </Link>
-            <SizeToggle />
-            <ThemeToggle />
-            <button onClick={logout} className="btn-ghost h-7 w-7 px-0" aria-label={t("Odjava")} title={t("Odjava")}>
-              <LogOut />
-            </button>
-          </div>
-        </div>
+        <SettingsMenu lang={lang} />
       </div>
     </aside>
   );
