@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { rateLimit } from "@/lib/rateLimit";
+import { captureInbound } from "@/lib/leads/inbound";
 import { isBot } from "@/lib/spam";
 import { isE164 } from "@/lib/phone";
 import { dbReady, listBookings, newId, saveBooking, type Booking } from "@/lib/db";
@@ -79,6 +80,7 @@ export async function POST(req: Request) {
     console.error("[zakazi] Upis u bazu nije uspio:", err, b);
     return NextResponse.json({ error: "db_error" }, { status: 503 });
   }
+  await captureInbound({ kind: "termin", name, phone, email, website: site || undefined, note: [topic, note].filter(Boolean).join(": "), when: sarajevoToUtc(date, time).toISOString() }).catch((e) => console.error("[zakazi] CRM upis nije uspio:", e));
 
   const m = mailer();
   if (!m) {

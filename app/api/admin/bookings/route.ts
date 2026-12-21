@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 const deny = () => NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
 export async function GET(req: Request) {
-  if (!isAdmin(req)) return deny();
+  if (!(await isAdmin(req))) return deny();
   if (!dbReady()) return NextResponse.json({ error: "db_not_configured" }, { status: 503 });
   try {
     return NextResponse.json(
@@ -25,7 +25,7 @@ export async function GET(req: Request) {
 type Patch = { id?: string; action?: "approve" | "decline" | "cancel"; meet?: string };
 
 export async function PATCH(req: Request) {
-  if (!isAdmin(req)) return deny();
+  if (!(await isAdmin(req))) return deny();
   let body: Patch;
   try {
     body = (await req.json()) as Patch;

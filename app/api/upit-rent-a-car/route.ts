@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { rentACarInquirySchema } from "@/lib/schemas/rentACarInquiry";
 import { rateLimit } from "@/lib/rateLimit";
+import { captureInbound } from "@/lib/leads/inbound";
 
 export const runtime = "nodejs";
 
@@ -38,6 +39,7 @@ export async function POST(req: Request) {
     );
   }
   const d = parsed.data;
+  await captureInbound({ kind: "upit", name: d.fullName, company: d.company, phone: d.phone, email: d.email, website: d.currentSite, note: d.note, fleet: d.fleetSize }).catch((e) => console.error("[upit] CRM upis nije uspio:", e));
 
   const apiKey = process.env.RESEND_API_KEY;
   const to     = process.env.UPIT_EMAIL_TO   ?? "bakir.mehic@mehiccdev.com";

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { rateLimit } from "@/lib/rateLimit";
+import { captureInbound } from "@/lib/leads/inbound";
 import { isBot } from "@/lib/spam";
 import { isE164 } from "@/lib/phone";
 import { ownerMail } from "@/lib/mails";
@@ -41,6 +42,7 @@ export async function POST(req: Request) {
   if (name.length < 2 || !emailOk || !isE164(phone) || message.length < 5) {
     return NextResponse.json({ error: "validation" }, { status: 422 });
   }
+  await captureInbound({ kind: "kontakt", name, phone, email, note: [subject, message].filter(Boolean).join(": ") }).catch((e) => console.error("[kontakt] CRM upis nije uspio:", e));
 
   const apiKey = process.env.RESEND_API_KEY;
   const to     = process.env.UPIT_EMAIL_TO   ?? "bakir.mehic@mehiccdev.com";

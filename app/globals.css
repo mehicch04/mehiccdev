@@ -387,3 +387,67 @@ html[data-most] .most-in { opacity: 0; transform: translateY(14px); transition: 
 @keyframes pf-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .pf-float { animation: none; } }
 
+
+
+/* Admin (mehiccdev leads): sve je zatvoreno unutar .lx da ne dira javni sajt */
+.lx {
+  --lx-bg: 255 255 255;
+  --lx-bg-subtle: 250 250 250;
+  --lx-bg-muted: 244 244 245;
+  --lx-bg-hover: 242 242 243;
+  --lx-bg-panel: 255 255 255;
+  --lx-fg: 23 23 23;
+  --lx-fg-2: 82 82 91;
+  --lx-fg-3: 140 140 148;
+  --lx-fg-4: 188 188 194;
+  --lx-line: 234 234 236;
+  --lx-line-strong: 218 218 222;
+  --lx-alert: 220 38 38;
+  --lx-s-novi: 161 161 170;
+  --lx-s-kontaktiran: 59 130 246;
+  --lx-s-call: 139 92 246;
+  --lx-s-ponuda: 234 160 20;
+  --lx-s-dobijen: 34 165 94;
+  --lx-s-odbio: 161 161 170;
+  font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  color-scheme: light;
+}
+.lx.lx-dark {
+  --lx-bg: 15 15 17;
+  --lx-bg-subtle: 20 20 22;
+  --lx-bg-muted: 28 28 31;
+  --lx-bg-hover: 32 32 36;
+  --lx-bg-panel: 22 22 25;
+  --lx-fg: 237 237 239;
+  --lx-fg-2: 168 168 176;
+  --lx-fg-3: 118 118 126;
+  --lx-fg-4: 78 78 86;
+  --lx-line: 38 38 42;
+  --lx-line-strong: 52 52 58;
+  --lx-s-novi: 113 113 122;
+  --lx-s-odbio: 113 113 122;
+  color-scheme: dark;
+}
+.lx ::selection { background: rgb(var(--lx-s-kontaktiran) / .22); color: inherit; }
+.lx, .lx * { scrollbar-width: thin; scrollbar-color: rgb(var(--lx-line-strong)) transparent; }
+.lx .text-xs { font-size: 12px; line-height: 16px; }
+.lx .text-sm { font-size: 13px; line-height: 20px; }
+.lx .text-base { font-size: 14px; line-height: 22px; }
+
+@layer components {
+  :where(.lx) .field { @apply h-8 w-full rounded-md border border-line bg-bg px-2.5 text-[13px] leading-5 text-fg outline-none transition-colors placeholder:text-fg-3 hover:border-line-strong focus:border-fg-3; }
+  :where(.lx) textarea.field { @apply h-auto py-2 leading-relaxed; }
+  :where(.lx) .btn { @apply inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md border border-line bg-bg px-3 text-[13px] leading-5 font-medium text-fg shadow-card transition-colors hover:bg-bg-hover disabled:pointer-events-none disabled:opacity-50; }
+  :where(.lx) .btn-solid { @apply inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md bg-fg px-3 text-[13px] leading-5 font-medium text-bg transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-50; }
+  :where(.lx) .btn-ghost { @apply inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 rounded-md px-2.5 text-[13px] leading-5 text-fg-2 transition-colors hover:bg-bg-hover hover:text-fg; }
+  :where(.lx) .btn svg, :where(.lx) .btn-solid svg, :where(.lx) .btn-ghost svg { @apply h-[15px] w-[15px] shrink-0; }
+  :where(.lx) .kbd { @apply inline-grid h-[18px] min-w-[18px] place-items-center rounded border border-line bg-bg-subtle px-1 font-sans text-[11px] font-medium leading-none text-fg-3; }
+  :where(.lx) .eyebrow { @apply text-[12px] leading-4 font-medium text-fg-3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx *, .lx *::before, .lx *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
