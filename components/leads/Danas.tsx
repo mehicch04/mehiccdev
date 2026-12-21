@@ -77,8 +77,8 @@ export default function Danas({
         <Link href="/admin/pozivi" className="btn-solid">
           <Phone /> {t("Kreni s pozivima")}
           <span className="ml-1 hidden gap-0.5 opacity-60 sm:flex">
-            <span className="text[0.6875rem]">G</span>
-            <span className="text[0.6875rem]">P</span>
+            <span className="text-[0.6875rem]">G</span>
+            <span className="text-[0.6875rem]">P</span>
           </span>
         </Link>
       </Topbar>
@@ -98,7 +98,7 @@ export default function Danas({
           ].map((s, i) => (
             <div key={t(s.label)} className={clsx("px-4 py-3.5", i % 2 === 1 && "border-l border-line", i >= 2 && "border-t border-line md:border-t-0", i === 2 && "md:border-l")}>
               <p className="text-xs text-fg-3">{t(s.label)}</p>
-              <p className="mt-1 text[1.375rem] font-semibold leading-7 tracking-tight tabular-nums text-fg">{s.value}</p>
+              <p className="mt-1 text-[1.375rem] font-semibold leading-7 tracking-tight tabular-nums text-fg">{s.value}</p>
               {"bar" in s && s.bar !== undefined ? (
                 <div className="mt-1.5 flex items-center gap-2">
                   <div className="h-1 flex-1 overflow-hidden rounded-full bg-bg-muted">

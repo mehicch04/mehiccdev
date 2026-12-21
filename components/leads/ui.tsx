@@ -259,3 +259,10 @@ export function OpenNow({ hours, compact = false }: { hours: Period[] | null | u
     </span>
   );
 }
+
+export function weighted(rating: number | null | undefined, reviews: number): number {
+  if (!rating || !reviews) return 0;
+  const m = 25;
+  const c = 4.3;
+  return (reviews / (reviews + m)) * rating + (m / (reviews + m)) * c + reviews / 1e7;
+}

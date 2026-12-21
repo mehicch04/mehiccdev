@@ -10,7 +10,7 @@ import { CITIES, NICHES, nicheByKey } from "@/lib/leads/config";
 import type { ScoredPlace } from "@/lib/leads/types";
 import { Topbar } from "@/components/leads/Shell";
 import { shownReasons } from "@/lib/leads/score";
-import { Avatar, MenuItem, Popover, Priority, useToast } from "@/components/leads/ui";
+import { Avatar, MenuItem, Popover, Priority, useToast, weighted } from "@/components/leads/ui";
 
 type Result = ScoredPlace & { inList: boolean };
 type Filter = "nove" | "vruce" | "bez-sajta" | "sve";
@@ -25,7 +25,7 @@ const SORTERS: Record<SortKey, (r: ScoredPlace) => number | string> = {
   score: (r) => r.score,
   name: (r) => r.name.toLowerCase(),
   city: (r) => r.city.toLowerCase(),
-  rating: (r) => (r.rating ?? 0) * 100000 + r.reviews,
+  rating: (r) => weighted(r.rating, r.reviews),
   reviews: (r) => r.reviews,
   site: siteRank,
 };
@@ -250,7 +250,7 @@ export default function Pretraga() {
             onChange={(e) => setCustom(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && run()}
             placeholder={t("Precizniji upit, npr. rent a car aerodrom")}
-            className="field min-w[12.5rem] flex-1"
+            className="field min-w-[12.5rem] flex-1"
             aria-label={t("Precizniji upit")}
           />
           <button onClick={run} disabled={busy} className="btn-solid">
@@ -409,7 +409,7 @@ export default function Pretraga() {
                   const on = selected.has(r.placeId);
                   const host = r.website?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
                   return (
-                    <tr key={r.placeId} className={clsx("group h[3.75rem] animate-fade border-b border-line transition-colors hover:bg-bg-hover", on && "bg-bg-hover")}>
+                    <tr key={r.placeId} className={clsx("group h-[3.75rem] animate-fade border-b border-line transition-colors hover:bg-bg-hover", on && "bg-bg-hover")}>
                       <td className="pl-5">
                         <input
                           type="checkbox"

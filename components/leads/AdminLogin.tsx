@@ -53,7 +53,7 @@ export default function AdminLogin({ totp }: { totp: boolean }) {
         {lang === "en" ? "BS" : "EN"}
       </button>
       <form onSubmit={submit} className="w-full max-w-[340px] animate-up rounded-xl bg-bg-panel p-7 shadow-pop" noValidate>
-        <img src="/leads-znak.svg" alt="" className="h-8 w-8 rounded-md" />
+        <img src="/brand/mehiccdev-pecat-mali.svg" alt="" className="h-10 w-10" />
         <h1 className="mt-5 text-base font-semibold text-fg">mehiccdev admin</h1>
         <p className="mt-0.5 text-sm text-fg-3">{t("Pristup samo za vlasnika.")}</p>
 

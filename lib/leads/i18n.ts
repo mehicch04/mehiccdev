@@ -150,6 +150,7 @@ const EN: Record<string, string> = {
   Faza: "Stage",
   Prioritet: "Priority",
   "Sortiraj": "Sort",
+  "Admin panel": "Admin panel",
   "Postavke i odjava": "Settings and sign out",
   "Tema": "Theme",
   "Svijetla": "Light",

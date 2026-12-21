@@ -210,7 +210,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
           {counts.length > 0 && (
             <div className="mt-6 flex flex-wrap divide-x divide-line overflow-hidden rounded-lg border border-line">
               {counts.map((c) => (
-                <div key={c.type} className="min-w[6.875rem] flex-1 px-3.5 py-3">
+                <div key={c.type} className="min-w-[6.875rem] flex-1 px-3.5 py-3">
                   <p className="text-xl font-semibold tabular-nums text-fg">{c.n}</p>
                   <p className="text-xs text-fg-3">{t(c.label)}</p>
                 </div>
@@ -259,7 +259,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
             <div className="flex items-start gap-3">
               <Avatar name={lead.name} size={36} />
               <div className="min-w-0">
-                <Link href={`/admin/firma/${lead.id}`} className="text[1.0625rem] font-semibold leading-6 tracking-tight text-fg hover:underline">
+                <Link href={`/admin/firma/${lead.id}`} className="text-[1.0625rem] font-semibold leading-6 tracking-tight text-fg hover:underline">
                   {lead.name}
                 </Link>
                 <p className="text-sm text-fg-3">{lead.city}</p>
@@ -276,7 +276,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
                   setCallStart(Date.now());
                   setCallMs(null);
                 }}
-                className="flex h-11 w-full items-center justify-center gap-2.5 rounded-lg bg-fg text[0.9375rem] font-semibold tabular-nums tracking-wide text-bg transition hover:opacity-90 active:scale-[.99]"
+                className="flex h-11 w-full items-center justify-center gap-2.5 rounded-lg bg-fg text-[0.9375rem] font-semibold tabular-nums tracking-wide text-bg transition hover:opacity-90 active:scale-[.99]"
               >
                 <Phone className="h-4 w-4" /> {lead.phone}
               </a>
@@ -406,11 +406,11 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
             <article key={lead.id} className="mx-auto max-w-[680px] animate-swap px-5 pb-40 pt-8 lg:px-10 lg:py-10">
               <section>
                 <p className="eyebrow">{t("Uvod")}</p>
-                <p className="mt-2 text[1rem] leading[1.75rem] text-fg">{pitch.opener}</p>
+                <p className="mt-2 text-[1rem] leading-[1.75rem] text-fg">{pitch.opener}</p>
               </section>
               <section className="mt-7">
                 <p className="eyebrow">{t("Zašto zovem baš vas")}</p>
-                <p className="mt-2 text[1rem] leading[1.75rem] text-fg">{pitch.hook}</p>
+                <p className="mt-2 text-[1rem] leading-[1.75rem] text-fg">{pitch.hook}</p>
               </section>
               <section className="mt-7">
                 <p className="eyebrow">{t("Pitanja")}</p>
@@ -430,7 +430,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
                             })
                           }
                         />
-                        <span className={clsx("text[0.9375rem] leading-6", checked.has(i) ? "text-fg-3 line-through decoration-fg-4" : "text-fg-2")}>{q}</span>
+                        <span className={clsx("text-[0.9375rem] leading-6", checked.has(i) ? "text-fg-3 line-through decoration-fg-4" : "text-fg-2")}>{q}</span>
                       </label>
                     </li>
                   ))}
@@ -438,7 +438,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
               </section>
               <section className="mt-7">
                 <p className="eyebrow">{t("Zatvaranje")}</p>
-                <p className="mt-2 border-l-2 border-fg pl-4 text[1rem] leading[1.75rem] text-fg">{pitch.close}</p>
+                <p className="mt-2 border-l-2 border-fg pl-4 text-[1rem] leading-[1.75rem] text-fg">{pitch.close}</p>
               </section>
               <section className="mt-8">
                 <p className="eyebrow">{t("Ako kaže")}</p>
@@ -449,7 +449,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
                         <ChevronDown className={clsx("h-3.5 w-3.5 text-fg-3 transition-transform", openObj !== i && "-rotate-90")} />
                         „{o.q}“
                       </button>
-                      {openObj === i && <p className="px-3.5 pb-3.5 pl-9 text[0.9375rem] leading-6 text-fg-2">{o.a}</p>}
+                      {openObj === i && <p className="px-3.5 pb-3.5 pl-9 text-[0.9375rem] leading-6 text-fg-2">{o.a}</p>}
                     </div>
                   ))}
                 </div>
@@ -475,7 +475,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
                       outcome === o.type ? "border-fg bg-fg text-bg" : "border-line bg-bg text-fg-2 hover:bg-bg-hover hover:text-fg",
                     )}
                   >
-                    <span className={clsx("hidden text[0.6875rem] tabular-nums sm:inline", outcome === o.type ? "text-bg/60" : "text-fg-4")}>{o.key}</span>
+                    <span className={clsx("hidden text-[0.6875rem] tabular-nums sm:inline", outcome === o.type ? "text-bg/60" : "text-fg-4")}>{o.key}</span>
                     {t(o.label)}
                   </button>
                 ))}
@@ -504,7 +504,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
                     )}
                     <button onClick={save} disabled={saving} className="btn-solid ml-auto h-8">
                       {t(saving ? "Spremam..." : "Spremi i sljedeći")}
-                      <span className="text[0.6875rem] opacity-60">↵</span>
+                      <span className="text-[0.6875rem] opacity-60">↵</span>
                     </button>
                   </div>
                 </div>

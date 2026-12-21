@@ -12,7 +12,7 @@ import { fmtWhen, isDue, isLate, km } from "@/lib/leads/format";
 import { Topbar } from "./Shell";
 import { shownReasons } from "@/lib/leads/score";
 import Peek from "./Peek";
-import { Avatar, Kbd, MenuItem, Popover, Priority, StatusIcon, useToast } from "./ui";
+import { Avatar, Kbd, MenuItem, Popover, Priority, StatusIcon, useToast, weighted } from "./ui";
 
 type FSort = "follow" | "score" | "name" | "city" | "site" | "rating" | "reviews" | "fleet" | "deal" | "contact" | "created";
 const F_LABEL: Record<FSort, string> = {
@@ -35,7 +35,7 @@ const F_GET: Record<Exclude<FSort, "follow">, (l: Lead) => number | string> = {
   name: (l) => l.name.toLowerCase(),
   city: (l) => l.city.toLowerCase(),
   site: siteRank,
-  rating: (l) => (l.rating ?? 0) * 100000 + l.reviews,
+  rating: (l) => weighted(l.rating, l.reviews),
   reviews: (l) => l.reviews,
   fleet: (l) => l.fleetSize ?? -1,
   deal: (l) => l.dealValue ?? -1,
@@ -407,7 +407,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                           <div className="min-w-0">
                             <div className="flex min-w-0 items-center gap-2">
                               <span className="truncate font-medium leading-5 text-fg" title={l.name}>{l.name}</span>
-                              {l.source === "sajt" && <span className="shrink-0 rounded border border-alert/30 px-1.5 text[0.6875rem] font-medium leading[1.125rem] text-alert">{t("Sa sajta")}</span>}
+                              {l.source === "sajt" && <span className="shrink-0 rounded border border-alert/30 px-1.5 text-[0.6875rem] font-medium leading-[1.125rem] text-alert">{t("Sa sajta")}</span>}
                             </div>
                             <p className="truncate text-xs leading-4 text-fg-3">
                               {l.phone ? <span className="tabular-nums">{l.phone}</span> : <span className="text-fg-4">{t("Nema broja")}</span>}
@@ -489,7 +489,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
       )}
       {view === "tabla" && (
         <div className="overflow-x-auto px-4 py-4 lg:px-5">
-          <div className="grid min-w[82.5rem] grid-cols-7 gap-3">
+          <div className="grid min-w-[82.5rem] grid-cols-7 gap-3">
             {STAGES.map((s) => {
               const col = shown.filter((l) => l.stage === s.key).sort(cmp);
               const sum = col.reduce((a, l) => a + (l.dealValue ?? 0), 0);
@@ -535,7 +535,7 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                         </p>
                         <div className="mt-2.5 flex items-center gap-2">
                           <Priority score={l.score} />
-                          {l.dealValue ? <span className="rounded border border-line px-1.5 text[0.6875rem] leading[1.125rem] tabular-nums text-fg-2">{km(l.dealValue)}</span> : null}
+                          {l.dealValue ? <span className="rounded border border-line px-1.5 text-[0.6875rem] leading-[1.125rem] tabular-nums text-fg-2">{km(l.dealValue)}</span> : null}
                           <span className="ml-auto">
                             <FollowUp iso={s.key === "dobijen" || s.key === "odbio" ? null : l.nextFollowUp} />
                           </span>

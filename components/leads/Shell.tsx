@@ -210,13 +210,15 @@ function Sidebar({ counts, demo, onPalette }: { counts: Record<string, number>; 
   const f = params.get("f");
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-[14.5rem] flex-col border-r border-line bg-bg-subtle lg:flex">
-      <div className="flex h-12 items-center gap-2 px-3.5">
-        <img src="/leads-znak.svg" alt="" className="h[1.375rem] w-[22px] rounded-[5px]" />
-        <span className="text[0.8125rem] font-semibold tracking-tight">
-          mehicc<span className="text-alert">dev</span>
+      <Link href="/admin" className="flex h-14 items-center gap-2.5 px-3.5">
+        <img src="/brand/mehiccdev-pecat-mali.svg" alt="" className="h-8 w-8 shrink-0" />
+        <span className="min-w-0 leading-none">
+          <span className="block text-[0.9375rem] font-bold tracking-tight text-fg">
+            mehicc<span className="text-alert">dev</span>
+          </span>
+          <span className="mt-1 block text-[0.6875rem] font-medium text-fg-3">{t("Admin panel")}</span>
         </span>
-        <span className="rounded bg-bg-muted px-1.5 text[0.6875rem] font-medium leading[1.125rem] text-fg-3">admin</span>
-      </div>
+      </Link>
       <div className="px-2.5">
         <button onClick={onPalette} className="flex h-8 w-full items-center gap-2 rounded-md border border-line bg-bg px-2.5 text-sm text-fg-3 shadow-card transition-colors hover:border-line-strong">
           <Search className="h-3.5 w-3.5" />
@@ -236,7 +238,7 @@ function Sidebar({ counts, demo, onPalette }: { counts: Record<string, number>; 
               {t(label)}
               {href === "/admin/pozivi" && counts.queue > 0 && <span className="ml-auto tabular-nums text-xs text-fg-3">{counts.queue}</span>}
               {href === "/admin/firme" && <span className="ml-auto tabular-nums text-xs text-fg-3">{counts.all}</span>}
-              {href === "/admin/termini" && counts.pending > 0 && <span className="ml-auto rounded-full bg-alert px-1.5 text[0.6875rem] font-semibold leading[1.125rem] text-white">{counts.pending}</span>}
+              {href === "/admin/termini" && counts.pending > 0 && <span className="ml-auto rounded-full bg-alert px-1.5 text-[0.6875rem] font-semibold leading-[1.125rem] text-white">{counts.pending}</span>}
             </Link>
           );
         })}
@@ -271,7 +273,7 @@ function MobileNav({ queue, pending }: { queue: number; pending: number }) {
       {NAV.map(({ href, label, icon: Icon }) => {
         const active = href === "/admin" ? path === "/admin" : path.startsWith(href);
         return (
-          <Link key={href} href={href} className={clsx("relative flex h-14 flex-col items-center justify-center gap-0.5 text[0.6875rem]", active ? "text-fg" : "text-fg-3")}>
+          <Link key={href} href={href} className={clsx("relative flex h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem]", active ? "text-fg" : "text-fg-3")}>
             <Icon className="h-5 w-5" strokeWidth={active ? 2 : 1.6} />
             {t(label)}
             {href === "/admin/pozivi" && queue > 0 && <span className="absolute right-[28%] top-1.5 h-1.5 w-1.5 rounded-full bg-alert" />}
@@ -387,12 +389,12 @@ function Palette({ open, onClose, leads }: { open: boolean; onClose: () => void;
               } else if (e.key === "Escape") onClose();
             }}
             placeholder={t("Upiši firmu ili akciju...")}
-            className="h-12 flex-1 bg-transparent text[0.9375rem] text-fg outline-none placeholder:text-fg-3"
+            className="h-12 flex-1 bg-transparent text-[0.9375rem] text-fg outline-none placeholder:text-fg-3"
             aria-label={t("Pretraga")}
           />
           <Kbd>Esc</Kbd>
         </div>
-        <div ref={list} className="max-h[22.5rem] overflow-y-auto p-1.5">
+        <div ref={list} className="max-h-[22.5rem] overflow-y-auto p-1.5">
           {items.length === 0 && <p className="px-3 py-6 text-center text-sm text-fg-3">{t("Ništa ne odgovara.")}</p>}
           {items.map((it, idx) => {
             const head = it.group !== lastGroup ? it.group : null;
@@ -489,7 +491,7 @@ export function Topbar({ crumbs, children }: { crumbs: { label: string; href?: s
   const openPalette = useOpenPalette();
   return (
     <header className="sticky top-0 z-30 flex h-12 items-center gap-3 border-b border-line bg-bg/90 px-4 backdrop-blur lg:px-5">
-      <img src="/leads-znak.svg" alt="" className="h-5 w-5 rounded lg:hidden" />
+      <img src="/brand/mehiccdev-pecat-mali.svg" alt="" className="h-6 w-6 lg:hidden" />
       <nav className="flex min-w-0 items-center gap-1.5 text-sm" aria-label={t("Putanja")}>
         {crumbs.map((c, i) => (
           <span key={i} className="flex min-w-0 items-center gap-1.5">
