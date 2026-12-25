@@ -5,7 +5,6 @@ import { Offer } from "@/components/home/Offer";
 import { Schedule } from "@/components/home/Schedule";
 import { People } from "@/components/home/People";
 import { Questions } from "@/components/home/Questions";
-import { Closing } from "@/components/home/Closing";
 import { Booking } from "@/components/sections/Booking";
 import { Footer } from "@/components/sections/Footer";
 import "./home.css";
@@ -21,7 +20,6 @@ export default function HomePage() {
       <People />
       <Questions />
       <Booking bare />
-      <Closing />
       <Footer />
     </main>
   );

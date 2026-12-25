@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
     accent: "#EA580C", id: "fast-furious", cat: "app", status: "live",
     desk: "/portfolio/ff-hero.webp", mob: "/portfolio/ff-kalendar-mob-svijetla.webp",
     url: "ff-rentacar.com", live: "https://ff-rentacar.com", caseHref: "/fast-furious",
-    title: "Fast & Furious Rent a Car",
+    title: "Fast & Furious",
     industry: { bs: "Rent a car", en: "Car rental" },
     type: { bs: "Web aplikacija", en: "Web app" },
     desc: {
@@ -127,11 +127,11 @@ export const PROJECTS: Project[] = [
     desk: "/portfolio/roobet.webp", mob: "/portfolio/roobet-mob.webp", mobBar: "dark", mobBarColor: "#191939",
     url: "roobet.com", live: "https://roobet.com/",
     title: "Roobet Rewards",
-    industry: { bs: "Gaming", en: "Gaming" },
+    industry: { bs: "Online casino", en: "Online casino" },
     type: { bs: "UI/UX dizajn", en: "UI/UX design" },
     desc: {
-      bs: "Dizajn sistema nagrada za gaming platformu, s nivoima i napretkom koji igrača vodi naprijed.",
-      en: "Rewards system design for a gaming platform, with tiers and progression that pull players forward.",
+      bs: "Dizajn programa nagrada za Roobet, online casino i sportsku kladionicu s kojom sarađuju UFC i Chelsea. Igrač odmah vidi svoj nivo, napredak i nagrade koje može preuzeti.",
+      en: "Rewards program design for Roobet, the online casino and sportsbook that partners with UFC and Chelsea. Players see their level, their progress and the rewards they can claim right away.",
     },
     deliver: [
       { i: "trophy", t: { bs: "Sistem nivoa nagrada", en: "Reward tier system" } },

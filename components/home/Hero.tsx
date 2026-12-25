@@ -56,10 +56,10 @@ const T = {
 };
 
 const EVERY = 5200;
-/* sirok kadar kad je ekran sirok ili nizak; mjere prate --u iz home.css */
 const WIDE = "(min-width: 2161px), (min-width: 1000px) and (min-aspect-ratio: 178/100)";
 const WIDE_SIZE = "max(min(133vw, 231vh, 2880px), 101vw)";
 const SMALL_SIZE = "(max-width: 699px) 72vw, 101vw";
+const LAP_SIZE = "(max-width: 699px) 75vw, (max-width: 999px) 57vw, 53vw";
 
 export function Hero() {
   const { lang } = useLanguage();
@@ -151,8 +151,15 @@ export function Hero() {
           <div key={k} className={k ? "hr-scr hr-ph" : "hr-scr hr-lap"}>
             {TRADES.map((x, i) => seen.includes(i) && (
               <img key={`${x.id}${l}`} src={pics[x.id][k].src} width={pics[x.id][k].width} height={pics[x.id][k].height}
+                srcSet={k ? undefined : `${pics[x.id][2].src} 900w, ${pics[x.id][0].src} 1500w`} sizes={k ? undefined : LAP_SIZE}
                 alt={i === on && !k ? x[l].alt : ""} data-on={i === on || undefined} loading="lazy" decoding="async" draggable={false} />
             ))}
+            {k === 1 && (
+              <div className="hr-msg" key={on} aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 6H21V18H3ZM3 6.5L12 13L21 6.5" /></svg>
+                <b>{TRADES[on][l].msg[0]}<span>{TRADES[on][l].msg[1]}</span></b>
+              </div>
+            )}
           </div>
         ))}
         <picture>

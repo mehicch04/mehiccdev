@@ -4,7 +4,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 
 const PAGE_URL = "https://mehiccdev.com/portfolio";
-const DESC = "Projekti mehiccdev tima: web aplikacije, sajtovi i UI/UX dizajn za klijente iz rent a car, medicine, fitnessa i gaminga.";
+const DESC = "Projekti mehiccdev tima: web aplikacije, sajtovi i UI/UX dizajn za rent a car, medicinu, fitnes i online casino.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mehiccdev.com"),

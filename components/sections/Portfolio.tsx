@@ -40,7 +40,7 @@ const T: Record<"bs" | "en", Content> = {
     open: "Otvori",
     minis: [
       { title: "OxyBaric Mostar", cat: "Web sajt · Medicina", desc: "Medicinski sajt koji dovodi pacijente iz Google pretrage.", live: false },
-      { title: "Roobet Rewards", cat: "UI/UX dizajn · Gaming", desc: "Sistem nagrada za gaming platformu, s nivoima i napretkom koji igrača vodi naprijed.", live: true },
+      { title: "Roobet Rewards", cat: "UI/UX dizajn · Online casino", desc: "Program nagrada za online casino, s nivoima i napretkom koje igrač vidi na prvi pogled.", live: true },
       { title: "Adnan Gosto · IFBB Pro", cat: "Web aplikacija · Coaching", desc: "Platforma za IFBB Pro trenera, s prijavama klijenata i admin panelom za saradnje.", live: false },
     ],
   },
@@ -67,7 +67,7 @@ const T: Record<"bs" | "en", Content> = {
     open: "Open",
     minis: [
       { title: "OxyBaric Mostar", cat: "Website · Medicine", desc: "A medical site that brings patients in from Google search.", live: false },
-      { title: "Roobet Rewards", cat: "UI/UX design · Gaming", desc: "A rewards system for a gaming platform, with tiers and progression that pull players forward.", live: true },
+      { title: "Roobet Rewards", cat: "UI/UX design · Online casino", desc: "A rewards program for an online casino, with levels and progress that players see at a glance.", live: true },
       { title: "Adnan Gosto · IFBB Pro", cat: "Web app · Coaching", desc: "A platform for an IFBB Pro coach, with client sign-ups and an admin panel for coaching.", live: false },
     ],
   },
