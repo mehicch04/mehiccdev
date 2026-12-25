@@ -9,7 +9,7 @@ import { Logo } from "@/components/ui/Logo";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 
 const LABELS = {
-  bs: { services: "Usluge", portfolio: "Portfolio", about: "O nama", saas: "Rent a car", pricing: "Cjenovnik", contact: "Kontakt", book: "Zakaži poziv", call: "Nazovite +387 62 784 029", solutions: "Rješenja", portfolioAll: "Sve reference" },
+  bs: { services: "Usluge", portfolio: "Portfolio", about: "O nama", saas: "Rent a car", pricing: "Cjenovnik", contact: "Kontakt", book: "Zakažite poziv", call: "Nazovite +387 62 784 029", solutions: "Rješenja", portfolioAll: "Sve reference" },
   en: { services: "Services", portfolio: "Portfolio", about: "About", saas: "Car rental", pricing: "Pricing", contact: "Contact", book: "Book a call", call: "Call +387 62 784 029", solutions: "Solutions", portfolioAll: "All references" },
 };
 
@@ -47,9 +47,11 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
     : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)]";
 
   const NAV_LINKS = [
-    { label: L.services,  href: "/#usluge"    },
-    { label: L.about,     href: "/o-nama"     },
-    { label: L.pricing,   href: "/cjenovnik"  },
+    { label: L.services,  href: "/#usluge"             },
+    { label: L.portfolio, href: "/portfolio"           },
+    { label: L.pricing,   href: "/cjenovnik"           },
+    { label: L.saas,      href: "/rjesenja/rent-a-car" },
+    { label: L.about,     href: "/o-nama"              },
   ];
 
   return (
@@ -73,20 +75,6 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
           </a>
 
           <ul className="hidden lg:flex items-center gap-1">
-            <li>
-              <a href="/rjesenja/rent-a-car"
-                 className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${item}`}>
-                {L.saas}
-              </a>
-            </li>
-
-            <li>
-              <a href="/portfolio"
-                 className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${item}`}>
-                {L.portfolio}
-              </a>
-            </li>
-
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
@@ -152,20 +140,6 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
                        bg-[var(--bg)] shadow-2xl shadow-black/20 overflow-hidden"
           >
             <nav className="px-5 py-4 flex flex-col">
-              <a href="/rjesenja/rent-a-car" onClick={() => setMobileOpen(false)}
-                 className="flex items-center justify-between text-[15px] font-semibold text-[var(--text)] py-3.5
-                            border-b border-[var(--border)]">
-                {L.saas}
-                <ArrowUpRight size={14} className="text-[var(--text-muted)]" />
-              </a>
-
-              <a href="/portfolio" onClick={() => setMobileOpen(false)}
-                 className="flex items-center justify-between text-[15px] font-semibold text-[var(--text)] py-3.5
-                            border-b border-[var(--border)]">
-                {L.portfolio}
-                <ArrowUpRight size={14} className="text-[var(--text-muted)]" />
-              </a>
-
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}

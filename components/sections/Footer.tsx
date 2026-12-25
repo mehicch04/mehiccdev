@@ -28,7 +28,7 @@ const T = {
       { label: "Portfolio", href: "/portfolio" },
       { label: "Cjenovnik", href: "/cjenovnik" },
       { label: "Flagship", href: "/flagship" },
-      { label: "Zakaži poziv", href: "/zakazi" },
+      { label: "Zakažite poziv", href: "/zakazi" },
       { label: "Kontakt", href: "/kontakt" },
     ],
     solutions: [

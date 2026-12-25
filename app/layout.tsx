@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { ThemeProvider }    from "@/components/ui/ThemeProvider";
 import { LanguageProvider } from "@/components/ui/LanguageProvider";
-import "@fontsource-variable/inter";
+import { mona, monaExt } from "@/components/home/font";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { ScrollTopButton } from "@/components/ui/ScrollTopButton";
 import "./globals.css";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { absolute: "Izrada web aplikacija i sajtova u Mostaru | mehiccdev" },
   applicationName: "mehiccdev",
   description:
-    "Gradimo web aplikacije za rezervacije i najam, sajtove koje sami uređujete i marketing koji dovodi upite. Iz Mostara za cijeli region.",
+    "Sajtovi, web aplikacije i marketing za ordinacije, salone, restorane, apartmane, prodavnice i rent a car. Plaćate jednom, a cijenu znate unaprijed.",
   keywords: [
     "mehiccdev",
     "izrada web aplikacija Mostar",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Izrada web aplikacija i sajtova u Mostaru | mehiccdev",
     description:
-      "Sistem za rezervacije i najam, sajt koji sami uređujete i marketing koji dovodi upite. Studio iz Mostara.",
+      "Sajtovi, web aplikacije i marketing za firme koje žele više upita i manje ručnog posla. Studio iz Mostara.",
     url: "https://mehiccdev.com",
     siteName: "mehiccdev",
     locale: "bs_BA",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Izrada web aplikacija i sajtova u Mostaru | mehiccdev",
-    description: "Sistem za rezervacije i najam, sajt koji sami uređujete i marketing koji dovodi upite.",
+    description: "Sajtovi, web aplikacije i marketing za firme koje žele više upita i manje ručnog posla.",
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
@@ -72,7 +72,7 @@ const JSON_LD = {
       image: OG,
       email: "bakir.mehic@mehiccdev.com",
       telephone: "+387 62 784 029",
-      description: "Web studio iz Mostara. Gradimo web aplikacije za rezervacije i najam, sajtove i digitalni marketing.",
+      description: "Web studio iz Mostara. Gradimo sajtove, web aplikacije i sisteme za rezervacije, uz digitalni marketing.",
       address: { "@type": "PostalAddress", addressLocality: "Mostar", addressCountry: "BA" },
       areaServed: ["Bosnia and Herzegovina", "Croatia", "Serbia", "Montenegro"],
       knowsLanguage: ["bs", "en"],
@@ -111,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       </head>
-      <body className="antialiased">
+      <body className={`antialiased ${mona.variable} ${monaExt.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false}>
           <LanguageProvider>
             {children}

@@ -22,7 +22,7 @@ export const UI = {
     cta: "Zatražite ponudu", wa: "Pitajte na WhatsAppu",
     waText: (p: string, w: string) => `Pozdrav, zanima me paket ${p} (${w}).`,
     promo: "Novogodišnje cijene do 31. januara 2027.",
-    always: ["Bez provizije po rezervaciji", "Bez mjesečne pretplate", "Kod i podaci su vaši", "90+ na Google mjerenju brzine", "50% na početku, 50% po predaji"],
+    always: ["Bez provizije po rezervaciji", "Bez mjesečne pretplate", "Podaci su vaši", "90+ na Google mjerenju brzine", "50% na početku, 50% po predaji"],
   },
   en: {
     once: "one time", approx: "about", popular: "Most chosen",
@@ -30,7 +30,7 @@ export const UI = {
     cta: "Request an offer", wa: "Ask on WhatsApp",
     waText: (p: string, w: string) => `Hi, I'm interested in the ${p} package (${w}).`,
     promo: "New Year prices until 31 January 2027.",
-    always: ["No fee per booking", "No monthly subscription", "Your code and your data", "90+ on Google's speed test", "50% upfront, 50% on delivery"],
+    always: ["No fee per booking", "No monthly subscription", "Your data is yours", "90+ on Google's speed test", "50% upfront, 50% on delivery"],
   },
 };
 export const ALWAYS_ICONS = [Receipt, Wallet, KeyRound, Gauge, Handshake];

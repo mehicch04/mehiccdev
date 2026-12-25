@@ -114,7 +114,7 @@ function plural(n: number, l: Lang) {
 
 type Status = "off" | "full" | "few" | "open";
 
-export function Booking({ id = "zakazi" }: { id?: string }) {
+export function Booking({ id = "zakazi", bare = false }: { id?: string; bare?: boolean }) {
   const { lang } = useLanguage();
   const l: Lang = lang === "en" ? "en" : "bs";
   const d = T[l];
@@ -240,8 +240,8 @@ export function Booking({ id = "zakazi" }: { id?: string }) {
   return (
     <section id={id} className="relative scroll-mt-16 py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">{d.eyebrow}</p>
+        <div className={bare ? "bk-head" : "mx-auto max-w-2xl text-center"}>
+          {!bare && <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">{d.eyebrow}</p>}
           <h2 className="mt-4 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0F172A] sm:text-[46px]">{d.h}</h2>
           <p className="mx-auto mt-4 max-w-md text-[16px] leading-relaxed text-[#475569]">{d.sub}</p>
         </div>
@@ -310,7 +310,7 @@ export function Booking({ id = "zakazi" }: { id?: string }) {
                 <p className="mt-5 min-h-[24px] text-[16px] font-semibold text-[#0F172A]">{when}</p>
                 <p className="mt-0.5 text-[12.5px] text-[#64748B]">{d.tz}</p>
                 {err === "taken" && <p className="mt-2 text-[12.5px] font-medium text-[#DC2626]">{d.errTaken}</p>}
-                <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
+                <div className="mt-4 grid grid-cols-2 gap-2 lg:mb-5 lg:grid-cols-1">
                   {SLOTS.map((t) => {
                     if (!ready) return <span key={t} className="h-[48px] rounded-xl bg-[#F8FAFC]" />;
                     const on = slot === t;

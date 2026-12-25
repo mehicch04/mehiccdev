@@ -1,26 +1,27 @@
-import { Navbar }     from "@/components/sections/Navbar";
-import { HeroMost }   from "@/components/sections/HeroMost";
-import { Clients }    from "@/components/sections/Clients";
-import { HomeWork }   from "@/components/sections/HomeWork";
-import { HomeServices } from "@/components/sections/HomeServices";
-import { Process }    from "@/components/sections/Process";
-import { HomePlans } from "@/components/sections/HomePlans";
-import { Faq }        from "@/components/sections/Faq";
-import { Booking }    from "@/components/sections/Booking";
-import { Footer }     from "@/components/sections/Footer";
+import { Navbar } from "@/components/sections/Navbar";
+import { Hero } from "@/components/home/Hero";
+import { Work } from "@/components/home/Work";
+import { Offer } from "@/components/home/Offer";
+import { Schedule } from "@/components/home/Schedule";
+import { People } from "@/components/home/People";
+import { Questions } from "@/components/home/Questions";
+import { Closing } from "@/components/home/Closing";
+import { Booking } from "@/components/sections/Booking";
+import { Footer } from "@/components/sections/Footer";
+import "./home.css";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <Navbar overDark />
-      <HeroMost />
-      <Clients />
-      <HomeWork />
-      <HomeServices />
-      <Process />
-      <HomePlans />
-      <Faq />
-      <Booking />
+    <main className="hm min-h-screen">
+      <Navbar />
+      <Hero />
+      <Work />
+      <Offer />
+      <Schedule />
+      <People />
+      <Questions />
+      <Booking bare />
+      <Closing />
       <Footer />
     </main>
   );

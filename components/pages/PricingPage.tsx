@@ -41,12 +41,12 @@ const CARDS = {
     { k: "web", tag: "Za firme", t: "Sajt", p: "690 KM", d: "Gotovo za 7 dana do 4 sedmice", href: "#cjenovnik" },
     { k: "rc", tag: "Najtraženije", t: "Rent a car sistem", p: "1.290 KM", d: "Sajt, kalendar flote i panel za vas", href: "/rjesenja/rent-a-car#paketi" },
     { k: "app", tag: "Rezervacije i termini", t: "Web aplikacija", p: "990 KM", d: "Gotovo za 2 do 8 sedmica", href: "#cjenovnik" },
-  ], trust: ["50% na početku, 50% po predaji", "Bez provizije po rezervaciji", "Kod i podaci su vaši"] },
+  ], trust: ["50% na početku, 50% po predaji", "Bez provizije po rezervaciji", "Podaci su vaši"] },
   en: { sub: "Clear prices for a website, a web app and a car rental system. No commission and no monthly subscription to us.", from: "from", go: "See the packages", items: [
     { k: "web", tag: "For companies", t: "Website", p: "€350", d: "Ready in 7 days to 4 weeks", href: "#cjenovnik" },
     { k: "rc", tag: "Most requested", t: "Car rental system", p: "€660", d: "Website, fleet calendar and your panel", href: "/rjesenja/rent-a-car#paketi" },
     { k: "app", tag: "Bookings and appointments", t: "Web app", p: "€505", d: "Ready in 2 to 8 weeks", href: "#cjenovnik" },
-  ], trust: ["50% upfront, 50% on delivery", "No fee per booking", "Your code and your data"] },
+  ], trust: ["50% upfront, 50% on delivery", "No fee per booking", "Your data is yours"] },
 };
 
 function PricingHero() {

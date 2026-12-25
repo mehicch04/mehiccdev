@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter";
 import Shell from "@/components/leads/Shell";
 import AdminLogin from "@/components/leads/AdminLogin";
 import { isAdminSession } from "@/lib/adminSession";
