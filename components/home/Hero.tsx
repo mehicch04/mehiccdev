@@ -3,15 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 import { PROMO_END, plansFor, type Lang } from "@/components/sections/PlanCards";
+import { Btn } from "./Btn";
 import { money } from "./money";
 import { SCREENS } from "./screens";
 import { TRADES } from "./trades";
-import m1a from "./img/most-1480.avif";
-import m2a from "./img/most-2160.avif";
-import m3a from "./img/most-2960.avif";
-import m1 from "./img/most-1480.webp";
-import m2 from "./img/most-2160.webp";
-import m3 from "./img/most-2960.webp";
 import w1a from "./img/most-w-1920.avif";
 import w2a from "./img/most-w-2880.avif";
 import w3a from "./img/most-w-3840.avif";
@@ -24,10 +19,6 @@ import s3a from "./img/most-m-2000.avif";
 import s1 from "./img/most-m-900.webp";
 import s2 from "./img/most-m-1400.webp";
 import s3 from "./img/most-m-2000.webp";
-import n1a from "./img/nebo-1920.avif";
-import n1 from "./img/nebo-1920.webp";
-import n2a from "./img/nebo-m-1000.avif";
-import n2 from "./img/nebo-m-1000.webp";
 import duo from "./img/duo.webp";
 import duo2 from "./img/duo-2x.webp";
 import tel from "./img/tel.webp";
@@ -56,9 +47,8 @@ const T = {
 };
 
 const EVERY = 5200;
-const WIDE = "(min-width: 2161px), (min-width: 1000px) and (min-aspect-ratio: 178/100)";
-const WIDE_SIZE = "max(min(133vw, 231vh, 2880px), 101vw)";
-const SMALL_SIZE = "(max-width: 699px) 72vw, 101vw";
+const WIDE_SIZE = "(max-width: 999px) max(96vw, min(152vh, 148vw)), max(84vw, min(160vh, 126vw))";
+const SMALL_SIZE = "(max-width: 430px) 69vw, 90vw";
 const LAP_SIZE = "(max-width: 699px) 75vw, (max-width: 999px) 57vw, 53vw";
 
 export function Hero() {
@@ -121,27 +111,21 @@ export function Hero() {
   return (
     <section className="hr strip" aria-labelledby="hr-h">
       <div className="hr-top">
-        <picture aria-hidden="true">
-          <source media="(min-width: 1000px)" type="image/avif" srcSet={n1a.src} />
-          <source media="(min-width: 1000px)" type="image/webp" srcSet={n1.src} />
-          <source type="image/avif" srcSet={n2a.src} />
-          <img className="hr-sky" src={n2.src} alt="" decoding="async" draggable={false} />
-        </picture>
         <picture className="hr-pic">
-          <source media={WIDE} type="image/avif" srcSet={`${w1a.src} 1920w, ${w2a.src} 2880w, ${w3a.src} 3840w`} sizes={WIDE_SIZE} />
-          <source media={WIDE} type="image/webp" srcSet={`${w1.src} 1920w, ${w2.src} 2880w, ${w3.src} 3840w`} sizes={WIDE_SIZE} />
-          <source media="(min-width: 1000px)" type="image/avif" srcSet={`${m1a.src} 1480w, ${m2a.src} 2160w, ${m3a.src} 2960w`} sizes="103vw" />
-          <source media="(min-width: 1000px)" type="image/webp" srcSet={`${m1.src} 1480w, ${m2.src} 2160w, ${m3.src} 2960w`} sizes="103vw" />
+          <source media="(min-width: 700px)" type="image/avif" srcSet={`${w1a.src} 1920w, ${w2a.src} 2880w, ${w3a.src} 3840w`} sizes={WIDE_SIZE} />
+          <source media="(min-width: 700px)" type="image/webp" srcSet={`${w1.src} 1920w, ${w2.src} 2880w, ${w3.src} 3840w`} sizes={WIDE_SIZE} />
           <source type="image/avif" srcSet={`${s1a.src} 900w, ${s2a.src} 1400w, ${s3a.src} 2000w`} sizes={SMALL_SIZE} />
-          <img className="hr-most" src={s1.src} srcSet={`${s1.src} 900w, ${s2.src} 1400w, ${s3.src} 2000w`} sizes={SMALL_SIZE} width={s3.width} height={s3.height} alt={d.most} fetchPriority="high" decoding="async" />
+          <img src={s1.src} srcSet={`${s1.src} 900w, ${s2.src} 1400w, ${s3.src} 2000w`} sizes={SMALL_SIZE} alt={d.most} fetchPriority="high" decoding="async" draggable={false} />
         </picture>
 
         <div className="hr-copy">
           <h1 id="hr-h"><span>{d.h[0]}</span> <span>{d.h[1]}</span></h1>
-          <p>{d.p}</p>
-          <div className="hr-act">
-            <a href="#zakazi" className="hm-btn">{d.a}</a>
-            <a href="#portfolio" className="hm-btn white">{d.b}</a>
+          <div>
+            <p>{d.p}</p>
+            <div className="hr-act">
+              <Btn href="#zakazi">{d.a}</Btn>
+              <Btn href="#portfolio" tone="white">{d.b}</Btn>
+            </div>
           </div>
         </div>
       </div>
@@ -164,7 +148,7 @@ export function Hero() {
         ))}
         <picture>
           <source media="(max-width: 699px)" srcSet={tel.src} />
-          <img className="hr-frame" src={duo.src} srcSet={`${duo.src} 1240w, ${duo2.src} 2480w`} sizes="(max-width: 999px) 96vw, 86vw" alt="" width={duo2.width} height={duo2.height} decoding="async" draggable={false} />
+          <img className="hr-frame" loading="lazy" src={duo.src} srcSet={`${duo.src} 1240w, ${duo2.src} 2480w`} sizes="(max-width: 999px) 96vw, 86vw" alt="" width={duo2.width} height={duo2.height} decoding="async" draggable={false} />
         </picture>
       </div>
 

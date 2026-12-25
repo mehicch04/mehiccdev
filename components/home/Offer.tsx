@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 import { PROMO_END, UI, plansFor, type Kind, type Lang, type Plan } from "@/components/sections/PlanCards";
+import { Btn } from "./Btn";
 import { money } from "./money";
 
 type Key = Kind | "mk";
@@ -80,7 +81,7 @@ export function Offer() {
                 <div className="of-body" id={`of-${k}`} role="region" aria-label={r.n} inert={on ? undefined : ("" as unknown as boolean)}>
                   <div>
                     {k === "mk" ? (
-                      <div className="of-mk"><p>{d.mk}</p><a href="#zakazi" className="hm-btn navy">{d.mkCta}</a></div>
+                      <div className="of-mk"><p>{d.mk}</p><Btn href="#zakazi" tone="navy">{d.mkCta}</Btn></div>
                     ) : (
                       <>
                         {k === "rc" && rcPromo && <p className="of-promo">{UI[l].promo}</p>}
@@ -96,7 +97,7 @@ export function Offer() {
                                 {i > 0 && <li className="of-base">{d.base}</li>}
                                 {p.top.map((x) => <li key={x}>{x}</li>)}
                               </ul>
-                              <a href={k === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"} className={i === 1 ? "hm-btn" : "hm-link"}>{d.ask}</a>
+                              {i === 1 ? <Btn href={k === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"}>{d.ask}</Btn> : <a href={k === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"} className="hm-link">{d.ask}</a>}
                             </div>
                           ))}
                         </div>
