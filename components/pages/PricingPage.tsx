@@ -1,102 +1,230 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Minus } from "lucide-react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
-import { Pricing } from "@/components/sections/Pricing";
-import { PricingBuilder } from "@/components/sections/PricingBuilder";
+import { Head } from "@/components/ui/kit";
 import { Faq } from "@/components/sections/Faq";
 import { Booking } from "@/components/sections/Booking";
+import { KIND_LABEL, KIND_SHORT, PROMO_END, PlanCard, UI, plansFor, type Kind, type Lang } from "@/components/sections/PlanCards";
+import { money } from "@/components/home/money";
 
+const KINDS: Kind[] = ["web", "app", "rc"];
+const CALC: Record<Kind, { v: number; vmax: number; n: number; nmax: number }> = {
+  web: { v: 150, vmax: 600, n: 3, nmax: 20 },
+  app: { v: 60, vmax: 300, n: 5, nmax: 60 },
+  rc: { v: 180, vmax: 600, n: 6, nmax: 30 },
+};
 
 const T = {
   bs: {
-    eyebrow: "Cjenovnik", h1: "Platite jednom.", h1b: "Ne svaki mjesec.",
+    h: "Platite jednom, ne svaki mjesec.",
     sub: "Gotove platforme naplaćuju pretplatu dok god ih koristite. Kod nas je sistem vaš, a mjesečno plaćate samo hosting.",
-    primary: "Pogledajte cijene", secondary: "Zakažite poziv",
-    trust: ["Plaćanje 50% na početku, 50% po predaji", "Bez naše mjesečne pretplate", "Bez provizije po rezervaciji"],
-    chart: "Ukupan trošak kroz 3 godine", month: "mjesec", cross: (n: number) => `${n}. mjesec`,
-    subL: "Pretplata", subPer: "/mj", once: "mehiccdev, s hostingom",
-    note: "Poređenje s tipičnom pretplatom za sistem rezervacija. Zelena linija uključuje i hosting od oko 40 KM mjesečno. Primjer, ne tačna cijena konkurencije.",
-    rate: 120, total: 1790, host: 40, money: (n: number) => `${n.toLocaleString("de-DE")} KM`,
+    from: "od",
+    rows: { web: "Gotov za 7 dana do 4 sedmice", app: "Gotova za 2 do 8 sedmica", rc: "Sajt, kalendar flote i panel za vas" },
+    pick: "Izaberite paket", pickSub: "Cijene su početne. Tačnu potvrdimo na besplatnom pozivu, kad čujemo šta vam treba.",
+    tabs: "Vrsta usluge", rcMore: "Sve o rent a car sistemu",
+    how: "Kako ide saradnja",
+    steps: [
+      { t: "Besplatan poziv", d: "Pokažemo vam sistem uživo i potvrdimo cijenu." },
+      { t: "Platite pola i krećemo", d: "Dobijete link na kojem svake sedmice vidite dokle smo stigli." },
+      { t: "Testirate, pa platite ostatak", d: "Drugu polovinu plaćate tek kad ste zadovoljni." },
+    ],
+    calc: "Kad se paket isplati?",
+    calcV: { web: "Jedan posao vam donosi", app: "Jedan termin vam donosi", rc: "Jedan najam vam donosi" },
+    calcN: { web: "Novih poslova mjesečno", app: "Novih termina mjesečno", rc: "Novih najmova mjesečno" },
+    out: (n: number) => <>vrati se za <b>{n} {n % 10 === 1 && n % 100 !== 11 ? "dan" : "dana"}</b>.</>,
+    pkg: "Paket",
+    calcNote: "Računica je okvirna: cijena paketa podijeljena s onim što vam novi poslovi donesu dnevno.",
+    care: "Mjesečno održavanje nije obavezno",
+    careSub: "Sistem radi i bez nas. Podršku uzmite ako vam zatreba, a otkažite je kad god želite.",
+    boxes: [
+      { l: "Bez održavanja", p: "0 KM", per: "mjesečno", d: "Sistem radi sam i nama mjesečno ne plaćate ništa." },
+      { l: "Mjesečna podrška", p: "100 KM", per: "mjesečno", d: "Oko 50 €. Dobijate 3 sata mjesečno za izmjene i pomoć kad nešto zapne, a vaši zahtjevi idu prvi na red. Kod većih sistema cijena zavisi od obima posla." },
+      { l: "Po potrebi", p: "50 KM", per: "po satu", d: "Oko 25 €. Plaćate samo utrošeno vrijeme, kad vam nešto zatreba." },
+    ],
+    host: "Hosting plaćate direktno Vercelu, oko 40 KM (20 $) mjesečno, a nalog glasi na vas. Baza podataka, ako je potrebna, radi na besplatnom planu.",
+    mk: "Marketing, mjesec po mjesec",
+    mkSub: "Uz svaku aplikaciju prvi mjesec je besplatan. Poslije nastavljate samo ako želite, bez ugovorne obaveze.",
+    mkH: "Šta dobijate", mo: "mjesečno",
+    mkN: [["Start", "od 60 KM"], ["Rast", "od 150 KM"], ["Plus", "od 250 KM"]],
+    mkR: [
+      ["Društvene mreže", "jedna", "Instagram i Facebook", "Instagram i Facebook"],
+      ["Objava mjesečno", "8", "16", "do 30"],
+      ["Mjesečni izvještaj", "osnovni", "detaljan", "detaljan"],
+      ["Google Business profil", true, true, true],
+      ["Stories i Reels", false, true, true],
+      ["Plan objava za cijeli mjesec", false, true, true],
+      ["Oglasi", false, "jedna kampanja", "više kampanja"],
+      ["Snimanje Reels videa", false, false, true],
+      ["Odgovaranje na komentare i poruke", false, false, true],
+    ],
+    mkNote: "Budžet za oglase plaćate posebno, direktno Meti i Googleu.",
+    yes: "da", no: "ne",
   },
   en: {
-    eyebrow: "Pricing", h1: "Pay once.", h1b: "Not every month.",
-    sub: "Off the shelf platforms charge a subscription for as long as you use them. With us the system is yours, and monthly you pay only for hosting.",
-    primary: "See the prices", secondary: "Book a call",
-    trust: ["50% upfront, 50% on delivery", "No monthly subscription to us", "No fee per booking"],
-    chart: "Total cost over 3 years", month: "month", cross: (n: number) => `month ${n}`,
-    subL: "Subscription", subPer: "/mo", once: "mehiccdev, with hosting",
-    note: "Compared with a typical booking system subscription. The green line includes about €20 a month of hosting. An example, not a specific competitor's price.",
-    rate: 60, total: 915, host: 20, money: (n: number) => `€${n.toLocaleString("en-US")}`,
+    h: "Pay once, not every month.",
+    sub: "Ready made platforms charge a subscription for as long as you use them. With us the system is yours, and monthly you pay only for hosting.",
+    from: "from",
+    rows: { web: "Ready in 7 days to 4 weeks", app: "Ready in 2 to 8 weeks", rc: "Website, fleet calendar and your panel" },
+    pick: "Choose a package", pickSub: "These are starting prices. We confirm the exact one on a free call, once we hear what you need.",
+    tabs: "Type of service", rcMore: "All about the car rental system",
+    how: "How it works",
+    steps: [
+      { t: "Free call", d: "We show you the system live and confirm the price." },
+      { t: "You pay half and we start", d: "You get a link where you can see our progress every week." },
+      { t: "You test, then pay the rest", d: "You pay the second half only when you are happy." },
+    ],
+    calc: "When does it pay off?",
+    calcV: { web: "One job brings you", app: "One appointment brings you", rc: "One rental brings you" },
+    calcN: { web: "New jobs a month", app: "New appointments a month", rc: "New rentals a month" },
+    out: (n: number) => <>pays for itself in <b>{n} {n === 1 ? "day" : "days"}</b>.</>,
+    pkg: "The package",
+    calcNote: "A rough estimate: the package price divided by what the new work brings you per day.",
+    care: "Monthly maintenance is optional",
+    careSub: "The system runs without us. Take support if you need it and cancel it whenever you want.",
+    boxes: [
+      { l: "No maintenance", p: "€0", per: "a month", d: "The system runs on its own and you pay us nothing monthly." },
+      { l: "Monthly support", p: "€50", per: "a month", d: "About 100 KM. You get 3 hours a month for changes and help when something goes wrong, and your requests go first. For larger systems the price depends on the scope of work." },
+      { l: "As needed", p: "€25", per: "an hour", d: "About 50 KM. You pay only for the time spent, when you need something." },
+    ],
+    host: "You pay for hosting directly to Vercel, about €20 a month, and the account is in your name. The database, if needed, runs on the free plan.",
+    mk: "Marketing, month by month",
+    mkSub: "With every app the first month is free. After that you continue only if you want to, with no contract commitment.",
+    mkH: "What you get", mo: "a month",
+    mkN: [["Start", "from €30"], ["Growth", "from €75"], ["Plus", "from €125"]],
+    mkR: [
+      ["Social networks", "one", "Instagram and Facebook", "Instagram and Facebook"],
+      ["Posts a month", "8", "16", "up to 30"],
+      ["Monthly report", "basic", "detailed", "detailed"],
+      ["Google Business profile", true, true, true],
+      ["Stories and Reels", false, true, true],
+      ["Posting plan for the whole month", false, true, true],
+      ["Ads", false, "one campaign", "several campaigns"],
+      ["Filming Reels", false, false, true],
+      ["Replying to comments and messages", false, false, true],
+    ],
+    mkNote: "You pay the ad budget separately, directly to Meta and Google.",
+    yes: "yes", no: "no",
   },
 };
 
-const STARS = Array.from({ length: 70 }, (_, i) => {
-  const x = ((i * 37.3) % 100).toFixed(1), y = ((i * 53.7) % 62).toFixed(1), o = (0.15 + ((i * 13) % 10) / 22).toFixed(2);
-  return `radial-gradient(1.2px 1.2px at ${x}% ${y}%, rgba(255,255,255,${o}), transparent)`;
-}).join(",");
-
-const CARDS = {
-  bs: { sub: "Jasne cijene za sajt, aplikaciju i rent a car sistem. Bez provizije i bez naše mjesečne pretplate.", from: "od", go: "Pogledajte pakete", items: [
-    { k: "web", tag: "Za firme", t: "Sajt", p: "690 KM", d: "Gotovo za 7 dana do 4 sedmice", href: "#cjenovnik" },
-    { k: "rc", tag: "Najtraženije", t: "Rent a car sistem", p: "1.290 KM", d: "Sajt, kalendar flote i panel za vas", href: "/rjesenja/rent-a-car#paketi" },
-    { k: "app", tag: "Rezervacije i termini", t: "Web aplikacija", p: "990 KM", d: "Gotovo za 2 do 8 sedmica", href: "#cjenovnik" },
-  ], trust: ["50% na početku, 50% po predaji", "Bez provizije po rezervaciji", "Podaci su vaši"] },
-  en: { sub: "Clear prices for a website, a web app and a car rental system. No commission and no monthly subscription to us.", from: "from", go: "See the packages", items: [
-    { k: "web", tag: "For companies", t: "Website", p: "€350", d: "Ready in 7 days to 4 weeks", href: "#cjenovnik" },
-    { k: "rc", tag: "Most requested", t: "Car rental system", p: "€660", d: "Website, fleet calendar and your panel", href: "/rjesenja/rent-a-car#paketi" },
-    { k: "app", tag: "Bookings and appointments", t: "Web app", p: "€505", d: "Ready in 2 to 8 weeks", href: "#cjenovnik" },
-  ], trust: ["50% upfront, 50% on delivery", "No fee per booking", "Your data is yours"] },
-};
-
-function PricingHero() {
-  const { lang } = useLanguage();
-  const l = lang === "en" ? "en" : "bs";
-  const d = T[l];
-  const c = CARDS[l];
+function Range({ label, value, min, max, step, shown, onValue }: { label: string; value: number; min: number; max: number; step: number; shown: string; onValue: (v: number) => void }) {
   return (
-    <section data-hero data-dark className="hero-light relative overflow-hidden text-white" style={{ background: "linear-gradient(180deg,#0A1122 0%,#0F1A33 55%,#1A1C38 100%)" }}>
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: STARS }} />
-      <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-32 sm:pt-36 lg:px-8 lg:pb-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#94A3B8]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />{d.eyebrow}
-          </span>
-          <h1 className="mt-5 text-[42px] font-semibold leading-[1.03] tracking-[-0.042em] sm:text-[60px]">
-            {d.h1}<span className="block text-[#94A3B8]">{d.h1b}</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-lg text-[16.5px] leading-relaxed text-[#CBD5E1] sm:text-[17.5px]">{c.sub}</p>
-        </div>
-        <div className="mt-12 grid gap-4 sm:mt-14 md:grid-cols-3 md:gap-5">
-          {c.items.map((x) => {
-            const on = x.k === "rc";
-            return (
-              <a key={x.k} href={x.href}
-                 onClick={() => { if (x.href.startsWith("#")) window.dispatchEvent(new CustomEvent("pricing:pick", { detail: x.k })); }}
-                 className={`group flex flex-col rounded-[18px] border p-6 transition-colors sm:p-7 ${on ? "border-white bg-white text-[#0F172A]" : "border-white/10 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.07]"} ${on ? "md:order-2" : x.k === "web" ? "md:order-1" : "md:order-3"}`}>
-                <span className={`text-[13px] ${on ? "text-[#64748B]" : "text-[#94A3B8]"}`}>{x.tag}</span>
-                <span className="mt-1 text-[22px] font-semibold tracking-tight">{x.t}</span>
-                <span className={`mt-5 text-[15px] ${on ? "text-[#475569]" : "text-[#CBD5E1]"}`}>{c.from} <span className={`text-[30px] font-semibold tracking-[-0.03em] ${on ? "text-[#0F172A]" : "text-white"}`}>{x.p}</span></span>
-                <span className={`mt-1.5 text-[13.5px] ${on ? "text-[#64748B]" : "text-[#94A3B8]"}`}>{x.d}</span>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold">{c.go} <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" /></span>
-              </a>
-            );
-          })}
-        </div>
-        <ul className="mt-10 flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-7">
-          {c.trust.map((t) => <li key={t} className="flex items-center gap-2 text-[13.5px] text-[#94A3B8]"><span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />{t}</li>)}
-        </ul>
-      </div>
-    </section>
+    <label className="rng">
+      <span>{label}<output>{shown}</output></span>
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onValue(+e.target.value)} style={{ "--p": `${((value - min) / (max - min)) * 100}%` } as React.CSSProperties} />
+    </label>
   );
 }
 
 export function PricingPage() {
+  const { lang } = useLanguage();
+  const l: Lang = lang === "en" ? "en" : "bs";
+  const d = T[l];
+  const u = UI[l];
+  const [kind, setKind] = useState<Kind>("web");
+  const [val, setVal] = useState(CALC.web.v);
+  const [num, setNum] = useState(CALC.web.n);
+  const [tier, setTier] = useState(1);
+  const [promo, setPromo] = useState(true);
+  useEffect(() => { setPromo(Date.now() < PROMO_END); }, []);
+
+  const choose = (k: Kind) => { setKind(k); setVal(CALC[k].v); setNum(CALC[k].n); setTier(1); };
+  const plans = plansFor(kind, l);
+  const cost = (k: Kind, i: number) => { const p = plansFor(k, l)[i]; return k === "rc" && !promo && p.old ? p.old : p.price; };
+  const days = Math.max(1, Math.ceil(cost(kind, tier) / ((val * num) / 30)));
+
   return (
-    <main className="relative bg-white">
-      <PricingHero />
-      <PricingBuilder />
-      <Pricing extras />
+    <main>
+      <section className="ph">
+        <div className="wrap ph-split">
+          <div>
+            <h1>{d.h}</h1>
+            <p className="lead">{d.sub}</p>
+          </div>
+          <ul className="quick">
+            {KINDS.map((k) => (
+              <li key={k}>
+                <a href="#cjenovnik" onClick={() => choose(k)}>
+                  <b>{KIND_LABEL[l][k]}</b>
+                  <span>{d.from} {money(cost(k, 0), l)}</span>
+                  <small>{d.rows[k]}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="cjenovnik" className="scroll-mt-16">
+        <div className="wrap">
+          <Head h={d.pick} sub={d.pickSub} />
+          <div className="tabs" role="group" aria-label={d.tabs}>
+            {KINDS.map((k) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => choose(k)}><span className="lg">{KIND_LABEL[l][k]}</span><span className="sm">{KIND_SHORT[l][k]}</span></button>)}
+          </div>
+          {kind === "rc" && promo && <p className="promo">{u.promo}</p>}
+          <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+            {plans.map((p, i) => <PlanCard key={kind + p.name} p={p} i={i} lang={l} promo={kind !== "rc" || promo} href={kind === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"} />)}
+          </div>
+          <ul className="inc">{u.always.map((a) => <li key={a}>{a}</li>)}</ul>
+          {kind === "rc" && <p className="mt-6"><a href="/rjesenja/rent-a-car" className="hm-link">{d.rcMore}</a></p>}
+        </div>
+      </section>
+
+      <section className="sky">
+        <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-24">
+          <div>
+            <h2 className="h2">{d.how}</h2>
+            <ol className="stp">{d.steps.map((s) => <li key={s.t}><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
+          </div>
+          <div>
+            <h2 className="h2">{d.calc}</h2>
+            <div className="calc">
+              <div className="calc-t" role="group" aria-label={d.pick}>
+                {plans.map((p, i) => <button key={p.name} type="button" aria-pressed={tier === i} onClick={() => setTier(i)}>{p.name}</button>)}
+              </div>
+              <Range label={d.calcV[kind]} value={val} min={10} max={CALC[kind].vmax} step={10} shown={money(val, l)} onValue={setVal} />
+              <Range label={d.calcN[kind]} value={num} min={1} max={CALC[kind].nmax} step={1} shown={String(num)} onValue={setNum} />
+              <p className="calc-o" aria-live="polite">{d.pkg} {plans[tier].name} ({money(cost(kind, tier), l)}) {d.out(days)}</p>
+            </div>
+            <p className="fine">{d.calcNote}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="odrzavanje" className="scroll-mt-16">
+        <div className="wrap">
+          <Head h={d.care} sub={d.careSub} />
+          <ul className="svc">
+            {d.boxes.map((b) => <li key={b.l}><h3>{b.l}</h3><p className="svc-c"><b>{b.p}</b> {b.per}</p><p>{b.d}</p></li>)}
+          </ul>
+          <p className="fine">{d.host}</p>
+        </div>
+      </section>
+
+      <section id="marketing" className="sky scroll-mt-16">
+        <div className="wrap">
+          <Head h={d.mk} sub={d.mkSub} />
+          <table className="mkt">
+            <thead>
+              <tr><th scope="col">{d.mkH}</th>{d.mkN.map(([n, p]) => <th key={n} scope="col"><b>{n}</b>{p}<small>{d.mo}</small></th>)}</tr>
+            </thead>
+            <tbody>
+              {d.mkR.map(([label, ...v]) => (
+                <tr key={String(label)}>
+                  <th scope="row">{label}</th>
+                  {v.map((x, i) => (
+                    <td key={i}>{x === true ? <><Check size={19} strokeWidth={2.6} aria-hidden /><i>{d.yes}</i></> : x === false ? <><Minus size={18} aria-hidden /><i>{d.no}</i></> : x}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="fine">{d.mkNote}</p>
+        </div>
+      </section>
+
       <Faq />
       <Booking />
     </main>

@@ -9,11 +9,11 @@ import { Logo } from "@/components/ui/Logo";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 
 const LABELS = {
-  bs: { services: "Usluge", portfolio: "Portfolio", about: "O nama", saas: "Rent a car", pricing: "Cjenovnik", contact: "Kontakt", book: "Zakažite poziv", call: "Nazovite +387 62 784 029", solutions: "Rješenja", portfolioAll: "Sve reference" },
-  en: { services: "Services", portfolio: "Portfolio", about: "About", saas: "Car rental", pricing: "Pricing", contact: "Contact", book: "Book a call", call: "Call +387 62 784 029", solutions: "Solutions", portfolioAll: "All references" },
+  bs: { services: "Usluge", portfolio: "Portfolio", about: "O nama", saas: "Rent a car", pricing: "Cjenovnik", contact: "Kontakt", book: "Zakažite poziv", call: "Nazovite 062 784 029", menu: "Otvorite meni", close: "Zatvorite meni", language: "Jezik", home: "mehiccdev, naslovna" },
+  en: { services: "Services", portfolio: "Portfolio", about: "About", saas: "Car rental", pricing: "Pricing", contact: "Contact", book: "Book a call", call: "Call +387 62 784 029", menu: "Open menu", close: "Close menu", language: "Language", home: "mehiccdev, home" },
 };
 
-const BOOKING_PAGES = ["/", "/rjesenja/rent-a-car", "/maximum", "/portfolio", "/zakazi", "/cjenovnik", "/o-nama"];
+const BOOKING_PAGES = ["/", "/rjesenja/rent-a-car", "/maximum", "/fast-furious", "/portfolio", "/zakazi", "/cjenovnik", "/o-nama"];
 
 
 export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
@@ -23,6 +23,7 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
   const { lang, setLang }           = useLanguage();
   const L = LABELS[(lang as "bs" | "en")] ?? LABELS.bs;
   const pathname = usePathname();
+  const here = (h: string) => pathname === h || (h === "/portfolio" && ["/maximum", "/fast-furious"].includes(pathname ?? ""));
   const bookHref = BOOKING_PAGES.includes(pathname ?? "") ? "#zakazi" : "/zakazi";
 
   useEffect(() => {
@@ -56,14 +57,14 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
 
   return (
     <>
-      <header className={cn(
+      <header data-dark={dark || undefined} className={cn(
         "fixed top-0 inset-x-0 z-50 border-b transition-[background-color,border-color] duration-300",
         dark
-          ? (scrolled ? "bg-[#0B1733]/80 border-white/[0.08]" : "bg-transparent border-transparent")
+          ? (scrolled ? "bg-[#0F172A] border-white/10" : "bg-transparent border-transparent")
           : (scrolled ? "bg-white border-[#E5E7EB]" : "bg-transparent border-transparent")
-      )} style={dark && scrolled ? { backdropFilter: "blur(14px) saturate(140%)", WebkitBackdropFilter: "blur(14px) saturate(140%)" } : undefined}>
+      )}>
         <nav className="max-w-7xl mx-auto h-16 px-6 lg:px-8 flex items-center justify-between">
-          <a href="/" className="flex items-center" aria-label="mehiccdev, naslovna"
+          <a href="/" className="flex items-center" aria-label={L.home}
              onClick={(e) => {
                if (window.location.pathname !== "/") return;
                e.preventDefault();
@@ -79,7 +80,8 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className={`relative px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${item}`}
+                  aria-current={here(link.href) ? "page" : undefined}
+                  className={`relative px-3 py-2 rounded-xl text-[15px] font-medium transition-colors duration-200 ${item} aria-[current=page]:font-semibold ${dark ? "aria-[current=page]:text-white" : "aria-[current=page]:!text-[#0F172A]"}`}
                 >
                   {link.label}
                 </a>
@@ -89,18 +91,18 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
 
           <div className="flex items-center gap-1.5">
             <div className={`relative flex items-center rounded-full border p-0.5 transition-colors duration-300 ${dark ? "border-white/15 bg-white/[0.06]" : "border-[var(--border)] bg-[var(--surface)]"}`}
-                 role="group" aria-label="Language">
+                 role="group" aria-label={L.language}>
               <span aria-hidden
                     className={`absolute top-0.5 bottom-0.5 left-0.5 w-8 rounded-full border
                                 transition-transform duration-300 ease-out
                                 ${dark ? "bg-white/15 border-white/25" : "bg-brand-600/15 border-brand-600/35"}
                                 ${lang === "en" ? "translate-x-8" : ""}`} />
-              <button onClick={() => setLang("bs")} aria-label="Bosanski"
+              <button onClick={() => setLang("bs")} aria-label="Bosanski" aria-pressed={lang === "bs"}
                       className={`relative z-10 w-8 h-7 flex items-center justify-center rounded-full
                                   transition-opacity duration-200 ${lang === "en" ? "opacity-45 hover:opacity-80" : ""}`}>
                 <FlagBA />
               </button>
-              <button onClick={() => setLang("en")} aria-label="English"
+              <button onClick={() => setLang("en")} aria-label="English" aria-pressed={lang === "en"}
                       className={`relative z-10 w-8 h-7 flex items-center justify-center rounded-full
                                   transition-opacity duration-200 ${lang === "bs" ? "opacity-45 hover:opacity-80" : ""}`}>
                 <FlagGB />
@@ -120,7 +122,7 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className={`lg:hidden p-2 rounded-xl transition-colors duration-200 ${dark ? "text-white hover:bg-white/10" : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)]"}`}
-              aria-label="Toggle menu"
+              aria-label={mobileOpen ? L.close : L.menu} aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>

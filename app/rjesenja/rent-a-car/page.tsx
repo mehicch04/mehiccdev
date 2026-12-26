@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 const SERVICE_LD = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Rezervacioni sistem za rent-a-car firme",
+  name: "Rezervacijski sistem za rent a car firme",
   serviceType: "Web aplikacija za iznajmljivanje vozila",
   description: COPY.bs.meta.description,
   url: PAGE_URL,
@@ -56,11 +56,7 @@ const SERVICE_LD = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Paketi",
-    itemListElement: COPY.bs.packages.items.map((p) => ({
-      "@type": "Offer",
-      name: p.name,
-      description: p.size,
-    })),
+    itemListElement: [["Start", "3 do 9 vozila"], ["Pro", "10 do 20 vozila"], ["Premium", "20+ vozila, više lokacija"]].map(([name, description]) => ({ "@type": "Offer", name, description })),
   },
 };
 
@@ -76,7 +72,7 @@ const FAQ_LD = {
 
 export default function RentACarPage() {
   return (
-    <>
+    <div className="hm">
       <script type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICE_LD) }} />
       <script type="application/ld+json"
@@ -84,6 +80,6 @@ export default function RentACarPage() {
       <Navbar overDark />
       <RentACarSections />
       <Footer />
-    </>
+    </div>
   );
 }

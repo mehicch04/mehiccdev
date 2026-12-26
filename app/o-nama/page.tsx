@@ -4,8 +4,8 @@ import { Footer } from "@/components/sections/Footer";
 import { AboutPage } from "@/components/pages/AboutPage";
 
 const PAGE_URL = "https://mehiccdev.com/o-nama";
-const TITLE = "O nama | mehiccdev";
-const DESC = "mehiccdev je web studio iz Mostara. Radite direktno sa ljudima koji prave vaš sajt ili web aplikaciju.";
+const TITLE = "O nama: web studio iz Mostara | mehiccdev";
+const DESC = "Bakir pravi sajtove i aplikacije, Nedim vodi marketing. Studio iz Mostara u kojem razgovarate direktno s ljudima koji rade na vašem projektu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mehiccdev.com"),
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <Navbar overDark />
+    <div className="hm">
+      <Navbar />
       <AboutPage />
       <Footer />
-    </>
+    </div>
   );
 }

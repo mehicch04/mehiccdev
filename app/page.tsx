@@ -19,7 +19,7 @@ export default function HomePage() {
       <Schedule />
       <People />
       <Questions />
-      <Booking bare />
+      <Booking />
       <Footer />
     </main>
   );

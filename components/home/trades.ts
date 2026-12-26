@@ -7,12 +7,12 @@ export type Trade = { id: TradeId; kind: Kind; plan: number; bs: Text; en: Text 
 export const TRADES: Trade[] = [
   {
     id: "rac", kind: "rc", plan: 0,
-    bs: { tab: "Rent a car", h: "Cijela flota na jednom ekranu.", p: "Gost izabere auto i datume i odmah vidi ukupnu cijenu, a vi rezervacije, ugovore i kazne vodite iz jednog kalendara.", get: ["Upiti stižu i kad je sve zauzeto", "Vozila i cijene mijenjate sami", "Mail vama i potvrda gostu odmah"], alt: "Rezervacija automobila na sajtu Fast & Furious i kalendar flote na telefonu, sa testnim unosima", msg: ["Novi upit", "Audi A6, 600 KM"] },
+    bs: { tab: "Rent a car", h: "Cijela flota na jednom ekranu.", p: "Gost izabere auto i datume i odmah vidi ukupnu cijenu, a vi rezervacije, ugovore i kazne vodite iz jednog kalendara.", get: ["Upiti stižu i kad je sve zauzeto", "Vozila i cijene mijenjate sami", "Email vama i potvrda gostu odmah"], alt: "Rezervacija automobila na sajtu Fast & Furious i kalendar flote na telefonu, sa testnim unosima", msg: ["Novi upit", "Audi A6, 600 KM"] },
     en: { tab: "Car rental", h: "The whole fleet on one screen.", p: "Guests pick a car and dates and see the total right away, and you run bookings, contracts and fines from one calendar.", get: ["Requests arrive even when every car is booked", "You change cars and prices yourself", "Email to you and confirmation to the guest, instantly"], alt: "Booking a car on the Fast & Furious site and the fleet calendar on a phone, with test entries", msg: ["New request", "Audi A6, €300"] },
   },
   {
     id: "ord", kind: "app", plan: 1,
-    bs: { tab: "Ordinacija", h: "Pacijenti zakazuju sami.", p: "Izaberu termin i označe zub koji ih boli, i dok je ordinacija zatvorena. Vi sve vidite na telefonu i potvrdite jednim klikom.", get: ["Nikad dupli termin", "Potvrda na mail i WhatsApp", "Posebne uloge za doktora i osoblje"], alt: "Primjer sajta stomatološke ordinacije s izborom zuba i termina, i zahtjev pacijenta na telefonu", msg: ["Novi zahtjev", "Utorak, 9. marta u 10:30"] },
+    bs: { tab: "Ordinacija", h: "Pacijenti zakazuju sami.", p: "Izaberu termin i označe zub koji ih boli, i dok je ordinacija zatvorena. Vi sve vidite na telefonu i potvrdite jednim klikom.", get: ["Nikad dupli termin", "Potvrda na email i WhatsApp", "Posebne uloge za doktora i osoblje"], alt: "Primjer sajta stomatološke ordinacije s izborom zuba i termina, i zahtjev pacijenta na telefonu", msg: ["Novi zahtjev", "Utorak, 9. marta u 10:30"] },
     en: { tab: "Clinic", h: "Patients book on their own.", p: "They pick a time and mark the tooth that hurts, even when the clinic is closed. You see it all on your phone and confirm in one click.", get: ["No double bookings", "Confirmation by email and WhatsApp", "Separate roles for doctor and staff"], alt: "Example of a dental clinic website with tooth and time selection, and the patient request on a phone", msg: ["New request", "Tuesday, 9 March at 10:30"] },
   },
   {

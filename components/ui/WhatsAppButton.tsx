@@ -1,21 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 import { waLink } from "@/lib/contact";
+import { useFloat } from "@/components/ui/useFloat";
 
 export function WhatsAppButton() {
   const { lang } = useLanguage();
-  const [show, setShow] = useState(false);
+  const show = useFloat(500, "#zakazi, #kontakt, #upit, #prijava, footer");
   const admin = usePathname()?.startsWith("/admin");
-
-  useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 500);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const href = waLink(lang);
   if (!href || admin) return null;
@@ -23,11 +16,13 @@ export function WhatsAppButton() {
   const label = lang === "en" ? "Write to us on WhatsApp" : "Pišite nam na WhatsApp";
 
   return (
+    <aside aria-label="WhatsApp">
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
+      tabIndex={show ? undefined : -1}
       className={`fixed bottom-5 right-5 z-40 flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-2xl
                   bg-[#25D366] text-[#0B3D24] font-bold text-sm
                   shadow-lg shadow-[#25D366]/25
@@ -41,5 +36,6 @@ export function WhatsAppButton() {
       </svg>
       WhatsApp
     </a>
+    </aside>
   );
 }

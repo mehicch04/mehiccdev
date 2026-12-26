@@ -126,7 +126,7 @@ export function Questions() {
                   <div key={s.i} className="qs-pair" data-new={live || undefined}>
                     <p className="out">{d.items[s.i].q}<small suppressHydrationWarning>{s.at}<svg viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6.2L4.2 9.4L11.6 1.6M7.6 8.6L8.4 9.4L16.4 1.6" /></svg></small></p>
                     {busy
-                      ? <p className="in dots" aria-label={d.typing}><i /><i /><i /></p>
+                      ? <p className="in dots" role="img" aria-label={d.typing}><i /><i /><i /></p>
                       : <p className="in">{d.items[s.i].a}<small suppressHydrationWarning>{s.at}</small></p>}
                   </div>
                 );

@@ -54,13 +54,13 @@ const T: Record<Lang, Content> = {
     ],
     notes: ["Nazvati Marka za Golf!!", "Ko ima ključ od Octavie?", "Vratiti kauciju Ivani"],
     chat: ["Dobar dan, ima li slobodno auto od petka?", "Provjerim pa javim", "Jeste li provjerili?", "Halo?"],
-    cal: "Kalendar vozila · jul", legend: ["Potvrđeno", "Novo", "Servis"],
-    fleet: FLEET({ svc: "Servis", nw: "Amar H. · novo" }),
+    cal: "Kalendar vozila, jul", legend: ["Potvrđeno", "Novo", "Servis"],
+    fleet: FLEET({ svc: "Servis", nw: "Amar H." }),
     list: "Rezervacije", tabs: ["Na čekanju 0", "Potvrđene 12"],
     bookings: [
-      { car: "VW Golf 8", who: "Amar H. · 14. do 17. 7.", price: "380 KM", fresh: true },
-      { car: "Škoda Octavia", who: "Lejla K. · 15. do 19. 7.", price: "450 KM" },
-      { car: "Toyota RAV4", who: "Sara M. · 18. do 21. 7.", price: "420 KM" },
+      { car: "VW Golf 8", who: "Amar H., 14. do 17. 7.", price: "380 KM", fresh: true },
+      { car: "Škoda Octavia", who: "Lejla K., 15. do 19. 7.", price: "450 KM" },
+      { car: "Toyota RAV4", who: "Sara M., 18. do 21. 7.", price: "420 KM" },
     ],
     confirmed: "Potvrđeno", fresh: "Novo",
     okT: "Rezervacija potvrđena", okS: "Gost je dobio email i WhatsApp", chip: "Nema duplih termina",
@@ -88,13 +88,13 @@ const T: Record<Lang, Content> = {
     ],
     notes: ["Call Marko about the Golf!!", "Who has the Octavia key?", "Return Ivana's deposit"],
     chat: ["Hi, is there a car free from Friday?", "Let me check and get back to you", "Did you check?", "Hello?"],
-    cal: "Vehicle calendar · July", legend: ["Confirmed", "New", "Service"],
-    fleet: FLEET({ svc: "Service", nw: "Amar H. · new" }),
+    cal: "Vehicle calendar, July", legend: ["Confirmed", "New", "Service"],
+    fleet: FLEET({ svc: "Service", nw: "Amar H." }),
     list: "Bookings", tabs: ["Pending 0", "Confirmed 12"],
     bookings: [
-      { car: "VW Golf 8", who: "Amar H. · July 14 to 17", price: "€195", fresh: true },
-      { car: "Škoda Octavia", who: "Lejla K. · July 15 to 19", price: "€230" },
-      { car: "Toyota RAV4", who: "Sara M. · July 18 to 21", price: "€215" },
+      { car: "VW Golf 8", who: "Amar H., July 14 to 17", price: "€195", fresh: true },
+      { car: "Škoda Octavia", who: "Lejla K., July 15 to 19", price: "€230" },
+      { car: "Toyota RAV4", who: "Sara M., July 18 to 21", price: "€215" },
     ],
     confirmed: "Confirmed", fresh: "New",
     okT: "Booking confirmed", okS: "The guest got an email and WhatsApp", chip: "No double bookings",
@@ -175,14 +175,14 @@ function Sheet({ d, b }: { d: Content; b: Box }) {
         <tbody>
           <tr>{["", "A", "B", "C", "D", "E", "F"].map((h, i) => <th key={i} className="whitespace-nowrap border border-[#E5E8EC] bg-[#F7F8FA] px-[7px] py-[5px] text-left text-[10px] font-semibold text-[#64748B]">{h}</th>)}</tr>
           <tr>
-            <td className="w-[22px] border border-[#E5E8EC] bg-[#F7F8FA] text-center text-[10px] text-[#94A3B8]">1</td>
+            <td className="w-[22px] border border-[#E5E8EC] bg-[#F7F8FA] text-center text-[10px] text-[#64748B]">1</td>
             {d.cols.map((c) => <td key={c} className="whitespace-nowrap border border-[#E5E8EC] bg-[#F7F8FA] px-[7px] py-[6px] text-[10.5px] font-semibold text-[#64748B]">{c}</td>)}
           </tr>
           {d.rows.map((r, i) => (
             <tr key={i}>
-              <td className="border border-[#E5E8EC] bg-[#F7F8FA] text-center text-[10px] text-[#94A3B8]">{i + 2}</td>
+              <td className="border border-[#E5E8EC] bg-[#F7F8FA] text-center text-[10px] text-[#64748B]">{i + 2}</td>
               {r.c.map((c, k) => (
-                <td key={k} className={`whitespace-nowrap border border-[#E5E8EC] px-[7px] py-[6px] ${r.mark === "r" && k < 4 ? "bg-[#FEE2E2] font-semibold text-[#B91C1C]" : r.mark === "y" && k < 2 ? "bg-[#FEF9C3] text-[#334155]" : c.includes("?") ? "text-[#94A3B8]" : "text-[#334155]"}`}>{c}</td>
+                <td key={k} className={`whitespace-nowrap border border-[#E5E8EC] px-[7px] py-[6px] ${r.mark === "r" && k < 4 ? "bg-[#FEE2E2] font-semibold text-[#B91C1C]" : r.mark === "y" && k < 2 ? "bg-[#FEF9C3] text-[#334155]" : c.includes("?") ? "text-[#64748B]" : "text-[#334155]"}`}>{c}</td>
               ))}
             </tr>
           ))}
@@ -220,7 +220,7 @@ function Inbox({ d, b, show, tick }: { d: Content; b: Box; show: number; tick: n
               className="flex items-start gap-2.5 rounded-[14px] border border-[#E7E5E0] bg-white/95 px-[11px] py-[9px]">
               <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-[7px] text-white" style={{ background: a.bg }}><a.I size={14} /></span>
               <span className="min-w-0 flex-1">
-                <span className="flex justify-between gap-2 text-[11.5px] font-semibold text-[#0F172A]">{it.t}<em className="not-italic font-medium text-[10.5px] text-[#94A3B8]">{it.w}</em></span>
+                <span className="flex justify-between gap-2 text-[11.5px] font-semibold text-[#0F172A]">{it.t}<em className="not-italic font-medium text-[10.5px] text-[#64748B]">{it.w}</em></span>
                 <span className="mt-px block truncate text-[11px] text-[#475569]">{it.m}</span>
               </span>
             </motion.div>
@@ -259,7 +259,7 @@ function Gantt({ d, b, compact, grow }: { d: Content; b: Box; compact: boolean; 
       </div>
       <div className="grid text-[10.5px] tabular-nums" style={{ gridTemplateColumns: `${col}px repeat(${DAYS.length}, minmax(0, 1fr))` }}>
         <span className="border-b border-[#EEF2F6]" />
-        {DAYS.map((x) => <span key={x} className={`border-b border-[#EEF2F6] py-[7px] text-center ${x === TODAY ? "font-bold text-[#DC2626]" : "text-[#94A3B8]"}`}>{x}</span>)}
+        {DAYS.map((x) => <span key={x} className={`border-b border-[#EEF2F6] py-[7px] text-center ${x === TODAY ? "font-bold text-[#DC2626]" : "text-[#64748B]"}`}>{x}</span>)}
         {d.fleet.map((v) => (
           <Row key={v.name} name={v.name} bars={v.bars} compact={compact} grow={grow} />
         ))}
@@ -334,7 +334,7 @@ function Toast({ d, b, show }: { d: Content; b: Box; show: boolean }) {
           <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[10px] bg-[#16A34A]"><Check size={16} strokeWidth={3} /></span>
           <span className="min-w-0">
             <span className="block text-[13px] font-semibold">{d.okT}</span>
-            <span className="mt-px block text-[11px] leading-snug text-[#94A3B8]">{d.okS}</span>
+            <span className="mt-px block text-[11px] leading-snug text-[#A9B7CA]">{d.okS}</span>
           </span>
         </motion.div>
       )}

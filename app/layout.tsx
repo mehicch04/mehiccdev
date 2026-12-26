@@ -6,6 +6,7 @@ import { mona, monaExt } from "@/components/home/font";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { ScrollTopButton } from "@/components/ui/ScrollTopButton";
 import "./globals.css";
+import "./osnova.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mehiccdev.com"),

@@ -65,7 +65,7 @@ export async function POST(req: Request) {
   ];
 
   const html = `
-    <h2 style="font-family:system-ui,sans-serif">Novi upit: rent-a-car sistem</h2>
+    <h2 style="font-family:system-ui,sans-serif">Novi upit: rent a car sistem</h2>
     <table style="font-family:system-ui,sans-serif;font-size:14px;border-collapse:collapse">
       ${rows
         .map(
@@ -78,13 +78,14 @@ export async function POST(req: Request) {
 
   try {
     const resend = new Resend(apiKey);
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from,
       to,
       replyTo: d.email,
-      subject: `Upit rent-a-car sistem: ${d.company || d.fullName} (${d.fleetSize} vozila)`,
+      subject: `Upit za rent a car sistem: ${d.company || d.fullName} (${d.fleetSize} vozila)`,
       html,
     });
+    if (error) throw error;
   } catch (err) {
     console.error("[upit-rent-a-car] Slanje nije uspjelo:", err, "Upit:", d);
     return NextResponse.json({ error: "send_failed" }, { status: 502 });

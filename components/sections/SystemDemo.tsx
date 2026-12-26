@@ -1,39 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, RotateCcw } from "lucide-react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
+import { Head } from "@/components/ui/kit";
 
 const SRC = "/demo/rent-a-car.html";
 
 const T = {
   bs: {
-    label: "Naš sistem za rent a car",
-    h1: "Cijeli sistem za iznajmljivanje vozila,",
-    accent: "na jednoj stranici",
-    sub: "Sajt, kalendar dostupnosti i admin panel rade zajedno. Gost rezerviše sam, vi potvrđujete jednim klikom, a vozilo se zaključa za te datume.",
-    cta: "Pogledajte sistem i cijene",
-    priceTag: "Plaćate jednom, sistem ostaje vaš",
-    ctaSub: "Paketi od 1.290 KM, bez mjesečne pretplate",
-    frameTitle: "Prikaz rezervacijskog sistema za rent a car",
-    pause: "Pauza", play: "Pokreni", replay: "Ispočetka",
-    ctaPage: "Pogledajte pakete",
+    h: "Pogledajte kako sistem radi",
+    sub: "Gost rezerviše na sajtu, vi potvrdite u panelu, a kalendar se sam ažurira. Demo traje oko dvije minute.",
+    title: "Demo rezervacijskog sistema za rent a car",
+    pause: "Pauza", play: "Pokreni", replay: "Ispočetka", cta: "Pogledajte pakete",
   },
   en: {
-    label: "Our car rental system",
-    h1: "A complete car rental system,",
-    accent: "on one page",
-    sub: "The website, availability calendar and admin panel work together. The guest books on their own, you confirm in one click, and the vehicle locks for those dates.",
-    cta: "See the system and pricing",
-    priceTag: "Pay once, the system stays yours",
-    ctaSub: "Packages from €660, no monthly subscription",
-    frameTitle: "Walkthrough of the car rental booking system",
-    pause: "Pause", play: "Play", replay: "Replay",
-    ctaPage: "See the packages",
+    h: "See how the system works",
+    sub: "The guest books on the site, you confirm in the panel and the calendar updates itself. The demo takes about two minutes.",
+    title: "Demo of the car rental booking system",
+    pause: "Pause", play: "Play", replay: "Start over", cta: "See the packages",
   },
 } as const;
 
-export function SystemDemo({ onPage = false }: { onPage?: boolean }) {
+export function SystemDemo() {
   const { lang } = useLanguage();
   const l = (lang === "en" ? "en" : "bs") as "bs" | "en";
   const d = T[l];
@@ -135,41 +124,24 @@ export function SystemDemo({ onPage = false }: { onPage?: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (!onPage || window.location.hash !== "#kako-radi") return;
+    if (window.location.hash !== "#kako-radi") return;
     const t = window.setTimeout(() => window.dispatchEvent(new CustomEvent("demo:watch")), 500);
     return () => window.clearTimeout(t);
-  }, [onPage]);
+  }, []);
 
   useEffect(() => { send({ type: "lang", lang: l }); }, [l]);
 
   return (
-    <section id={onPage ? "kako-radi" : "rent-a-car"} className="relative bg-white scroll-mt-24">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
-            {d.label}
-          </p>
-          <h2 className="mt-4 text-[32px] leading-[1.12] sm:text-5xl font-semibold tracking-[-0.03em] text-[#0F172A]"
-              style={{ textWrap: "balance" }}>
-            {d.h1} <span className="text-[#0F3554]">{d.accent}</span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-[#475569]">
-            {d.sub}
-          </p>
-        </div>
-
-        <div
-          ref={wrapRef}
-          className="mt-14 sm:mt-16 -mx-6 sm:mx-0 overflow-hidden bg-white sm:rounded-[20px] border-y sm:border border-[#E5E7EB]"
-          style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 24px 48px -24px rgba(15,23,42,0.18)" }}
-        >
+    <section id="kako-radi" className="sky scroll-mt-16">
+      <div className="wrap">
+        <Head h={d.h} sub={d.sub} />
+        <div ref={wrapRef} className="demo">
           <div ref={sceneRef} className="relative aspect-video bg-[#0F3554]">
             {load && (
               <iframe
                 ref={frameRef}
                 src={`${SRC}?embed&lang=${l}`}
-                title={d.frameTitle}
+                title={d.title}
                 scrolling="no"
                 onLoad={() => {
                   frameReady.current = true;
@@ -181,48 +153,12 @@ export function SystemDemo({ onPage = false }: { onPage?: boolean }) {
               />
             )}
           </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 px-5 sm:px-6 py-4 sm:py-5 border-t border-[#F3F4F6]">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => send({ type: "toggle" })}
-                  aria-label={playing ? d.pause : d.play}
-                  title={playing ? d.pause : d.play}
-                  className="grid h-10 w-10 place-items-center rounded-full bg-[#0F172A] text-white
-                             transition-colors duration-200 hover:bg-[#1E293B]"
-                >
-                  {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => send({ type: "replay" })}
-                  aria-label={d.replay}
-                  title={d.replay}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-[#E5E7EB] text-[#475569]
-                             transition-colors duration-200 hover:bg-[#F9FAFB] hover:text-[#0F172A]"
-                >
-                  <RotateCcw size={16} />
-                </button>
-              </div>
-
-              <span className="h-8 w-px bg-[#E5E7EB]" aria-hidden />
-
-              <div className="min-w-0 text-left">
-                <p className="text-[15px] font-semibold leading-tight text-[#0F172A]">{d.priceTag}</p>
-                <p className="mt-0.5 text-[13px] leading-tight text-[#64748B]">{d.ctaSub}</p>
-              </div>
-            </div>
-
-            <a
-              href={onPage ? "#paketi" : "/rjesenja/rent-a-car"}
-              className="sm:ml-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 py-3
-                         text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-[#1E293B]"
-            >
-              {onPage ? d.ctaPage : d.cta}
-              <ArrowRight size={16} />
-            </a>
+          <div className="demo-b">
+            <button type="button" onClick={() => send({ type: "toggle" })}>
+              {playing ? <Pause size={17} fill="currentColor" aria-hidden /> : <Play size={17} fill="currentColor" aria-hidden />}{playing ? d.pause : d.play}
+            </button>
+            <button type="button" onClick={() => send({ type: "replay" })}><RotateCcw size={17} aria-hidden />{d.replay}</button>
+            <a href="#paketi" className="hm-link">{d.cta}</a>
           </div>
         </div>
       </div>

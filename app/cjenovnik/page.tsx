@@ -4,8 +4,8 @@ import { Footer } from "@/components/sections/Footer";
 import { PricingPage } from "@/components/pages/PricingPage";
 
 const PAGE_URL = "https://mehiccdev.com/cjenovnik";
-const TITLE = "Cjenovnik | mehiccdev";
-const DESC = "Cijene web aplikacija, sajtova i marketinga. Aplikaciju plaćate jednom, bez mjesečne pretplate. Uporedite pakete i izračunajte isplativost.";
+const TITLE = "Cijene sajtova i web aplikacija | mehiccdev";
+const DESC = "Sajtovi od 690 KM, web aplikacije od 990 KM i rent a car sistem od 1.290 KM. Plaćate jednom, a tačnu cijenu potvrdimo na besplatnom pozivu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mehiccdev.com"),
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <Navbar overDark />
+    <div className="hm">
+      <Navbar />
       <PricingPage />
       <Footer />
-    </>
+    </div>
   );
 }

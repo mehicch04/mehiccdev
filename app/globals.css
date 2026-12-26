@@ -162,10 +162,6 @@ html.light .section-progress > div { background: #0F172A !important; }
   .tech-marquee { -webkit-mask-image: none; mask-image: none; }
 }
 
-html.light main > section:not(.hero-light):not(.strip) {
-  padding-top: clamp(5.5rem, 8vw, 8rem) !important;
-  padding-bottom: clamp(5.5rem, 8vw, 8rem) !important;
-}
 html.light [style*="radial-gradient"] { display: none !important; }
 
 html.light .section-rail.rail-dark button > span:first-child { background-color: rgba(255,255,255,0.3) !important; }
@@ -233,22 +229,14 @@ html.light :is(input, textarea) { text-wrap: wrap; }
   .race-score:hover { transform: none; }
 }
 
-#usluge, #o-nama, #isplati, #razlika, #pitanja, #zakazi {
-  background: linear-gradient(180deg, #FFFFFF 0, #F4F7FB 140px, #F4F7FB calc(100% - 140px), #FFFFFF 100%);
-}
-#kontakt, #upit {
-  background: linear-gradient(180deg, #FFFFFF 0, #F4F7FB 160px, #F4F7FB 100%);
-}
-#rezultati, #paketi {
-  background: linear-gradient(180deg, #FFFFFF 0, #EAF0F7 160px, #EAF0F7 calc(100% - 160px), #FFFFFF 100%);
-}
+#zakazi, #upit, #kontakt, #paketi { background: #E8EEF6; }
+#razlika, #pitanja, #o-nama, #poredjenje { background: #FFFFFF; }
 .horizon {
   --sky: #FFFFFF;
   position: relative;
   height: clamp(150px, 17vw, 250px);
   background: var(--sky);
 }
-:is(#kontakt, #upit) + footer .horizon { --sky: #F4F7FB; }
 .horizon svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .river-flow { animation: river-flow 46s linear infinite; }
 .river-slow { animation-duration: 74s; }

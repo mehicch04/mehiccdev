@@ -40,7 +40,7 @@ const T = {
     ],
     call: { h: "Razgovor s Bakirom", t: "30 minuta", web: ["Meni koji sami mijenjamo", "Rezervacija stola s telefona", "Bosanski, engleski i njemački"], app: ["Meni koji sami mijenjamo", "Rezervacija stola s telefona", "Pregled svih rezervacija i stolova"] },
     offer: { h: "Ponuda", s: { web: "Sajt za restoran", app: "Web aplikacija za restoran" }, r: ["Cijena", "Rok", "Plaćanje", "Garancija"], pay: "50% na početku, 50% po predaji", war: "12 mjeseci", ok: "Dogovoreno" },
-    test: { h: "Provjera prije predaje", r: ["Radi na telefonu i laptopu", "Rezervacija stiže na mail", "Stranica se brzo otvara", "Google je može pronaći"], g: "Uputstvo za korištenje" },
+    test: { h: "Provjera prije predaje", r: ["Radi na telefonu i laptopu", "Rezervacija stiže na email", "Stranica se brzo otvara", "Google je može pronaći"], g: "Uputstvo za korištenje" },
     live: "Uživo", ask: "Japrak je od danas 15 KM.", ans: "Promijenjeno.", mail: "Nova rezervacija", mailp: "petak u 20:00, 4 osobe",
   },
   en: {

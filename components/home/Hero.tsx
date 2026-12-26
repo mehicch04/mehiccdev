@@ -5,6 +5,8 @@ import { useLanguage } from "@/components/ui/LanguageProvider";
 import { PROMO_END, plansFor, type Lang } from "@/components/sections/PlanCards";
 import { Btn } from "./Btn";
 import { money } from "./money";
+import { Pic } from "./Pic";
+import { ROOMS } from "./rooms";
 import { SCREENS } from "./screens";
 import { TRADES } from "./trades";
 import w1a from "./img/most-w-1920.avif";
@@ -19,9 +21,6 @@ import s3a from "./img/most-m-2000.avif";
 import s1 from "./img/most-m-900.webp";
 import s2 from "./img/most-m-1400.webp";
 import s3 from "./img/most-m-2000.webp";
-import duo from "./img/duo.webp";
-import duo2 from "./img/duo-2x.webp";
-import tel from "./img/tel.webp";
 
 const T = {
   bs: {
@@ -49,7 +48,8 @@ const T = {
 const EVERY = 5200;
 const WIDE_SIZE = "(max-width: 999px) max(96vw, min(152vh, 148vw)), max(84vw, min(160vh, 126vw))";
 const SMALL_SIZE = "(max-width: 430px) 69vw, 90vw";
-const LAP_SIZE = "(max-width: 699px) 75vw, (max-width: 999px) 57vw, 53vw";
+const LAP_SIZE = "(max-width: 699px) 76vw, (max-width: 999px) 50vw, 422px";
+const ROOM_SIZE = "(max-width: 999px) 94vw, 800px";
 
 export function Hero() {
   const { lang } = useLanguage();
@@ -130,30 +130,8 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="hr-dev" ref={dev} onPointerDown={stop}>
-        {([0, 1] as const).map((k) => (
-          <div key={k} className={k ? "hr-scr hr-ph" : "hr-scr hr-lap"}>
-            {TRADES.map((x, i) => seen.includes(i) && (
-              <img key={`${x.id}${l}`} src={pics[x.id][k].src} width={pics[x.id][k].width} height={pics[x.id][k].height}
-                srcSet={k ? undefined : `${pics[x.id][2].src} 900w, ${pics[x.id][0].src} 1500w`} sizes={k ? undefined : LAP_SIZE}
-                alt={i === on && !k ? x[l].alt : ""} data-on={i === on || undefined} loading="lazy" decoding="async" draggable={false} />
-            ))}
-            {k === 1 && (
-              <div className="hr-msg" key={on} aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M3 6H21V18H3ZM3 6.5L12 13L21 6.5" /></svg>
-                <b>{TRADES[on][l].msg[0]}<span>{TRADES[on][l].msg[1]}</span></b>
-              </div>
-            )}
-          </div>
-        ))}
-        <picture>
-          <source media="(max-width: 699px)" srcSet={tel.src} />
-          <img className="hr-frame" loading="lazy" src={duo.src} srcSet={`${duo.src} 1240w, ${duo2.src} 2480w`} sizes="(max-width: 999px) 96vw, 86vw" alt="" width={duo2.width} height={duo2.height} decoding="async" draggable={false} />
-        </picture>
-      </div>
-
       <div className="wrap hr-pick">
-        <h2>{d.pick}</h2>
+        <h2 className="big">{d.pick}</h2>
         <div className="hr-tabs" role="tablist" aria-label={d.pick} ref={tabs} onKeyDown={onKey} onPointerEnter={() => setSeen(TRADES.map((_, i) => i))}>
           {TRADES.map((x, i) => (
             <button key={x.id} type="button" role="tab" id={`t-${x.id}`} aria-selected={i === on} aria-controls={`p-${x.id}`} tabIndex={i === on ? 0 : -1}
@@ -162,30 +140,50 @@ export function Hero() {
             </button>
           ))}
         </div>
-        <div className="hr-all">
-          {TRADES.map((x, i) => {
-            const t = x[l];
-            const plan = plansFor(x.kind, l)[x.plan];
-            const cost = x.kind === "rc" && !promo && plan.old ? plan.old : plan.price;
-            const rc = x.id === "rac";
-            return (
-              <div key={x.id} className="hr-info" id={`p-${x.id}`} role="tabpanel" aria-labelledby={`t-${x.id}`} data-on={i === on || undefined}>
-                <div className="hr-say">
-                  <h3>{t.h}</h3>
-                  <p>{t.p}</p>
-                </div>
-                <ul aria-label={d.get}>{t.get.map((g) => <li key={g}>{g}</li>)}</ul>
-                <dl>
-                  <div><dt>{d.price}</dt><dd>{d.from} {money(cost, l)}</dd><dd className="s">{d.once}</dd></div>
-                  <div><dt>{d.time}</dt><dd>{plan.time}</dd></div>
-                </dl>
-                <p className="hr-note">
-                  <span>{rc ? d.real : d.sample}</span>
-                  <a href={rc ? "/rjesenja/rent-a-car" : "#usluge"} className="hm-link">{rc ? d.rc : d.more}</a>
-                </p>
+        <div className="hr-see">
+          <div className="hr-dev" ref={dev} onPointerDown={stop}>
+            {([0, 1] as const).map((k) => (
+              <div key={k} className={k ? "hr-scr hr-ph" : "hr-scr hr-lap"}>
+                {TRADES.map((x, i) => seen.includes(i) && (
+                  <img key={`${x.id}${l}`} src={pics[x.id][k].src} width={pics[x.id][k].width} height={pics[x.id][k].height}
+                    srcSet={k ? undefined : `${pics[x.id][2].src} 900w, ${pics[x.id][0].src} 1500w`} sizes={k ? undefined : LAP_SIZE}
+                    alt={i === on && !k ? x[l].alt : ""} data-on={i === on || undefined} loading="lazy" decoding="async" draggable={false} />
+                ))}
+                {k === 1 && (
+                  <div className="hr-msg" key={on} aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 6H21V18H3ZM3 6.5L12 13L21 6.5" /></svg>
+                    <b>{TRADES[on][l].msg[0]}<span>{TRADES[on][l].msg[1]}</span></b>
+                  </div>
+                )}
               </div>
-            );
-          })}
+            ))}
+            <Pic room={ROOMS.sto} alt="" sizes={ROOM_SIZE} c="hr-room" />
+          </div>
+          <div className="hr-all">
+            {TRADES.map((x, i) => {
+              const t = x[l];
+              const plan = plansFor(x.kind, l)[x.plan];
+              const cost = x.kind === "rc" && !promo && plan.old ? plan.old : plan.price;
+              const rc = x.id === "rac";
+              return (
+                <div key={x.id} className="hr-info" id={`p-${x.id}`} role="tabpanel" aria-labelledby={`t-${x.id}`} data-on={i === on || undefined}>
+                  <div className="hr-say">
+                    <h3>{t.h}</h3>
+                    <p>{t.p}</p>
+                  </div>
+                  <ul aria-label={d.get}>{t.get.map((g) => <li key={g}>{g}</li>)}</ul>
+                  <dl>
+                    <div><dt>{d.price}</dt><dd>{d.from} {money(cost, l)}</dd><dd className="s">{d.once}</dd></div>
+                    <div><dt>{d.time}</dt><dd>{plan.time}</dd></div>
+                  </dl>
+                  <p className="hr-note">
+                    <span>{rc ? d.real : d.sample}</span>
+                    <a href={rc ? "/rjesenja/rent-a-car" : "#usluge"} className="hm-link">{rc ? d.rc : d.more}</a>
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

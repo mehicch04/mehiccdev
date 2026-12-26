@@ -1,53 +1,37 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { translations, type Language, type Translation } from "@/lib/i18n";
+import type { Language } from "@/lib/i18n";
 
 interface LanguageContextValue {
   lang: Language;
-  t: Translation;
   setLang: (lang: Language) => void;
-  toggleLang: () => void;
 }
 
+const KEY = "mehiccdev-lang";
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>("bs");
 
   useEffect(() => {
-    const saved = localStorage.getItem("mehiccdev-lang") as Language | null;
-    if (saved === "bs" || saved === "en") {
-      setLangState(saved);
-    }
+    try {
+      if (localStorage.getItem(KEY) === "en") setLangState("en");
+    } catch {}
   }, []);
+
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   const setLang = (next: Language) => {
     setLangState(next);
-    localStorage.setItem("mehiccdev-lang", next);
-    document.documentElement.lang = next;
+    try { localStorage.setItem(KEY, next); } catch {}
   };
 
-  const toggleLang = () => setLang(lang === "bs" ? "en" : "bs");
-
-  const value: LanguageContextValue = {
-    lang,
-    t: translations[lang] as Translation,
-    setLang,
-    toggleLang,
-  };
-
-  return (
-    <LanguageContext.Provider value={value}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={{ lang, setLang }}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {
   const ctx = useContext(LanguageContext);
-  if (!ctx) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
-  }
+  if (!ctx) throw new Error("useLanguage must be used within a LanguageProvider");
   return ctx;
 }

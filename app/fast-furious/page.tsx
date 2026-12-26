@@ -4,9 +4,9 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 
 const PAGE_URL = "https://mehiccdev.com/fast-furious";
-const TITLE = "Fast & Furious Rent a Car: case study | mehiccdev";
+const TITLE = "Fast & Furious Rent a Car: sajt i kalendar flote | mehiccdev";
 const DESC =
-  "Sistem za rent a car kod aerodroma Banja Luka s 35 automobila: online upiti na tri jezika, kalendar cijele flote, pretraga kazni po tablicama i nalozi za radnike.";
+  "Sistem za rent a car kod aerodroma Banja Luka s 35 automobila: sajt na tri jezika, kalendar cijele flote, pretraga kazni i nalozi za radnike.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mehiccdev.com"),
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   keywords: [
     "fast and furious rent a car",
     "rent a car banja luka",
-    "case study rent a car sistem",
     "kalendar flote rent a car",
     "rezervacioni sistem rent a car",
     "web aplikacija za iznajmljivanje vozila",
@@ -42,7 +41,7 @@ const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   name: "Fast & Furious Rent a Car",
-  headline: "Fast & Furious Rent a Car: case study",
+  headline: "Fast & Furious Rent a Car: sajt i kalendar flote",
   description: DESC,
   url: PAGE_URL,
   image: "https://mehiccdev.com/portfolio/ff-hero.webp",
@@ -53,14 +52,14 @@ const JSON_LD = {
 
 export default function FastFuriousCaseStudyPage() {
   return (
-    <>
+    <div className="hm">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
-      <Navbar />
+      <Navbar overDark />
       <FastFuriousCaseStudy />
       <Footer />
-    </>
+    </div>
   );
 }

@@ -4,8 +4,8 @@ import { Footer } from "@/components/sections/Footer";
 import { FlagshipPage } from "@/components/pages/FlagshipPage";
 
 const PAGE_URL = "https://mehiccdev.com/flagship";
-const TITLE = "Platforma za nekretnine | mehiccdev";
-const DESC = "Flagship produkt mehiccdev tima: platforma za oglašavanje nekretnina sa AI opisima, XML uvozom i kalkulatorom kredita.";
+const TITLE = "Platforma za nekretnine i agencije | mehiccdev";
+const DESC = "Platforma za agencije i vlasnike nekretnina iz regiona: pomoć pri pisanju oglasa, prenos postojećih oglasa i kreditni kalkulator. Izlazi u oktobru 2027.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mehiccdev.com"),
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
+    <div className="hm">
       <Navbar />
       <FlagshipPage />
       <Footer />
-    </>
+    </div>
   );
 }

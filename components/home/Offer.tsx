@@ -17,7 +17,7 @@ const T = {
     incl: ["Bez provizije po rezervaciji", "Bez obavezne pretplate", "Podaci su vaši", "12 mjeseci garancije", "50% na početku, 50% po predaji"],
     rows: {
       rc: { n: "Rent a car sistem", p: "Gotov sistem za flotu: sajt za goste, kalendar, ugovori i kazne.", more: "Sve o rent a car sistemu", href: "/rjesenja/rent-a-car" },
-      app: { n: "Web aplikacije", p: "Termini, rezervacije, prodaja i evidencija, napravljeni oko vašeg posla.", more: "Cijeli cjenovnik", href: "/cjenovnik" },
+      app: { n: "Web aplikacije", p: "Termini, rezervacije, prodaja i evidencija, onako kako vi radite.", more: "Cijeli cjenovnik", href: "/cjenovnik" },
       web: { n: "Sajtovi", p: "Za obrt, ordinaciju, restoran ili firmu. Brz, jasan i vidljiv na Googleu.", more: "Cijeli cjenovnik", href: "/cjenovnik" },
       mk: { n: "Marketing", p: "Instagram, Facebook i oglasi koji dovode kupce na vaš novi sajt.", more: "", href: "" },
     },
@@ -32,7 +32,7 @@ const T = {
     incl: ["No fee per booking", "No required subscription", "Your data is yours", "12 month warranty", "50% upfront, 50% on delivery"],
     rows: {
       rc: { n: "Car rental system", p: "A ready system for a fleet: guest site, calendar, contracts and fines.", more: "All about the car rental system", href: "/rjesenja/rent-a-car" },
-      app: { n: "Web apps", p: "Appointments, bookings, sales and records, built around the way you work.", more: "Full price list", href: "/cjenovnik" },
+      app: { n: "Web apps", p: "Appointments, bookings, sales and records, set up the way you work.", more: "Full price list", href: "/cjenovnik" },
       web: { n: "Websites", p: "For a trade, clinic, restaurant or company. Fast, clear and visible on Google.", more: "Full price list", href: "/cjenovnik" },
       mk: { n: "Marketing", p: "Instagram, Facebook and ads that bring customers to your new site.", more: "", href: "" },
     },

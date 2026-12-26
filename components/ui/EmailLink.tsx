@@ -6,7 +6,7 @@ import { Check, Copy, ExternalLink, Mail } from "lucide-react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 
 const T = {
-  bs: { copied: "Adresa je kopirana", copy: "Kopiraj adresu", gmail: "Piši preko Gmaila", outlook: "Piši preko Outlooka", app: "Otvori mail aplikaciju" },
+  bs: { copied: "Adresa je kopirana", copy: "Kopirajte adresu", gmail: "Pišite preko Gmaila", outlook: "Pišite preko Outlooka", app: "Otvorite email aplikaciju" },
   en: { copied: "Address copied", copy: "Copy address", gmail: "Write in Gmail", outlook: "Write in Outlook", app: "Open mail app" },
 };
 
@@ -90,20 +90,20 @@ export function EmailLink({ email, className = "", wrapClassName = "", children 
               className="fixed z-[90] block w-[260px] max-w-[calc(100vw-2rem)] rounded-2xl border border-[#E5E7EB] bg-white p-1.5 text-left"
               style={{ ...pos, boxShadow: "0 1px 2px rgba(15,23,42,0.06), 0 24px 48px -16px rgba(15,23,42,0.35)" }}>
           <button type="button" role="menuitem" onClick={recopy}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium text-[#0F172A] hover:bg-[#F1F5F9]">
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-medium text-[#0F172A] hover:bg-[#F1F5F9]">
             <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${copied ? "bg-[#DCFCE7] text-[#15803D]" : "bg-[#EEF3F8] text-[#0F3554]"}`}>
               {copied ? <Check size={13} strokeWidth={3} /> : <Copy size={12} />}
             </span>
             <span className="min-w-0">
               <span className="block">{copied ? d.copied : d.copy}</span>
-              <span className="block truncate text-[11.5px] font-normal text-[#64748B]">{email}</span>
+              <span className="block truncate text-[12.5px] font-normal text-[#64748B]">{email}</span>
             </span>
           </button>
           <span className="my-1 block h-px bg-[#F1F5F9]" />
           {items.map((it) => (
             <a key={it.label} role="menuitem" href={it.href} onClick={() => setOpen(false)}
                {...(it.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-               className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A]">
+               className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A]">
               {it.ext ? <ExternalLink size={14} className="shrink-0 text-[#64748B]" /> : <Mail size={14} className="shrink-0 text-[#64748B]" />}
               {it.label}
             </a>

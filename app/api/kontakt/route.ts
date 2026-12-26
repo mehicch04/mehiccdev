@@ -9,7 +9,7 @@ import { ownerMail } from "@/lib/mails";
 export const runtime = "nodejs";
 
 type Body = {
-  name?: string; email?: string; subject?: string; message?: string; website?: string; phone?: string; t?: number;
+  name?: string; email?: string; subject?: string; message?: string; website?: string; phone?: string; t?: number; early?: boolean;
 };
 
 export async function POST(req: Request) {
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   const phone   = (body.phone ?? "").trim();
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  if (name.length < 2 || !emailOk || !isE164(phone) || message.length < 5) {
+  if (name.length < 2 || !emailOk || (body.early ? phone !== "" : !isE164(phone)) || message.length < 5) {
     return NextResponse.json({ error: "validation" }, { status: 422 });
   }
   await captureInbound({ kind: "kontakt", name, phone, email, note: [subject, message].filter(Boolean).join(": ") }).catch((e) => console.error("[kontakt] CRM upis nije uspio:", e));
@@ -56,13 +56,14 @@ export async function POST(req: Request) {
 
   try {
     const resend = new Resend(apiKey);
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from,
       to,
       replyTo: email,
       subject: `Novi upit: ${subject || "bez teme"}, ${name}`,
       html: ownerMail({ tag: "Novi upit", title: subject || "Upit sa sajta", name, email, phone, note: message, noteLabel: "Poruka" }),
     });
+    if (error) throw error;
   } catch (err) {
     console.error("[kontakt] Slanje nije uspjelo:", err, { name, email });
     return NextResponse.json({ error: "send_failed" }, { status: 502 });
