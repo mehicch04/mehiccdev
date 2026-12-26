@@ -175,7 +175,7 @@ export function Work() {
         </div>
         <div className="wk-grid">
           <Tile c="ox" href="/portfolio#oxybaric" n={d.ox.n} p={d.ox.p} s={d.build} room={ROOMS.ox} alt={d.ox.a} sizes={SMALL} />
-          <Tile c="go w" href="/portfolio#adnan-gosto" n={d.go.n} p={d.go.p} s={d.build} room={ROOMS.go} alt={d.go.a} sizes={BIG} />
+          <Tile c="go w" href="/portfolio#adnan-gosto" n={d.go.n} p={d.go.p} s={d.live} room={ROOMS.go} alt={d.go.a} sizes={BIG} />
           <Tile c="ff w" href="/fast-furious" n={d.ff.n} p={d.ff.p} s={d.live} room={ROOMS.ff} alt={d.ff.a} sizes={BIG} />
           <Tile c="rb" href="/portfolio#roobet" n={d.rb.n} p={d.rb.p} s={d.live} room={ROOMS.rb} alt={d.rb.a} sizes={SMALL} />
 

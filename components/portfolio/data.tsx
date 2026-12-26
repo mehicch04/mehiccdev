@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "adnan-gosto", live: false, room: ROOMS.go, shape: "wide",
+    id: "adnan-gosto", live: true, room: ROOMS.go, shape: "wide", site: "https://adnangosto.com", url: "adnangosto.com",
     alt: { bs: "Naslovna stranica na laptopu i panel na telefonu", en: "Home page on a laptop and the panel on a phone" },
     name: { bs: "Adnan Gosto", en: "Adnan Gosto" },
     kind: { bs: "Web aplikacija za trenera", en: "Web app for a coach" },
