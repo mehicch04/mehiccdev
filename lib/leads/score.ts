@@ -5,7 +5,7 @@ const FRANCHISE = /\b(sixt|europcar|hertz|avis|budget|enterprise|alamo|thrifty|g
 
 const rec = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? "recenzija" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "recenzije" : "recenzija");
 
-export const shownReasons = (r: Reason[]) => r.filter((x) => x.points > 0 || x.key === "franchise" || x.key === "no-phone");
+export const shownReasons = (r: Reason[]) => r.filter((x) => x.points > 0 || x.key === "franchise" || x.key === "no-phone" || x.key === "stale");
 
 export function scorePlace(place: Place, signals: Signals, nicheKey: string): ScoredPlace {
   const niche = nicheByKey(nicheKey);
@@ -33,6 +33,11 @@ export function scorePlace(place: Place, signals: Signals, nicheKey: string): Sc
   if (place.reviews >= 100) add("big", `${place.reviews} ${rec(place.reviews)}, jaka firma`, 12, "info");
   else if (place.reviews >= 30) add("mid", `${place.reviews} ${rec(place.reviews)}`, 5, "info");
   if (place.rating !== null && place.rating >= 4.5 && place.reviews >= 10) add("rated", `Ocjena ${place.rating.toFixed(1)}`, 3, "info");
+  if (place.lastReview && place.reviews > 0) {
+    const days = (Date.now() - Date.parse(place.lastReview)) / 86400000;
+    if (days <= 90) add("active", "Nove recenzije", 4, "info");
+    else if (days > 730) add("stale", `Bez novih recenzija od ${new Date(place.lastReview).getFullYear()}.`, -6, "info");
+  }
   if (!place.phone) add("no-phone", "Nema broja na Googleu", -25, "info");
   if (FRANCHISE.test(place.name)) add("franchise", "Međunarodna franšiza, sajt rade centralno", -80, "info");
 

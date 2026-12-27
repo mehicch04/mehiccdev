@@ -5,12 +5,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
-import { ArrowDown, ArrowUp, Bookmark, ArrowUpRight, Check, ChevronDown, Loader2, MapPin, Plus, Search, Star, Tag, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Bookmark, ArrowUpRight, Check, ChevronDown, Loader2, MapPin, Plus, Search, Star, Tag, X } from "lucide-react";
 import { CITIES, NICHES, nicheByKey } from "@/lib/leads/config";
 import type { ScoredPlace } from "@/lib/leads/types";
 import { Topbar } from "@/components/leads/Shell";
 import { shownReasons } from "@/lib/leads/score";
-import { Avatar, MenuItem, Popover, Priority, useToast, weighted } from "@/components/leads/ui";
+import { Avatar, MenuItem, Popover, Priority, ReviewWhen, useToast, weighted } from "@/components/leads/ui";
 
 type Result = ScoredPlace & { inList: boolean };
 type Filter = "nove" | "vruce" | "bez-sajta" | "sve";
@@ -18,8 +18,9 @@ const KEY = "leads:search:v2";
 
 const SITE_KEYS = new Set(["no-site", "broken"]);
 
-type SortKey = "score" | "name" | "city" | "rating" | "reviews" | "site";
-const FIRST_DIR: Record<SortKey, 1 | -1> = { score: -1, name: 1, city: 1, rating: -1, reviews: -1, site: 1 };
+type SortKey = "score" | "name" | "city" | "rating" | "reviews" | "last" | "site";
+const FIRST_DIR: Record<SortKey, 1 | -1> = { score: -1, name: 1, city: 1, rating: -1, reviews: -1, last: -1, site: 1 };
+const SORT_LABEL: Record<SortKey, string> = { score: "Prioritet", name: "Naziv", city: "Grad", rating: "Google ocjena", reviews: "Broj recenzija", last: "Zadnja recenzija", site: "Sajt" };
 const siteRank = (r: ScoredPlace) => (!r.website ? 0 : r.signals.socialOnly ? 1 : r.reasons.some((x) => x.key === "broken") ? 2 : 3);
 const SORTERS: Record<SortKey, (r: ScoredPlace) => number | string> = {
   score: (r) => r.score,
@@ -27,6 +28,7 @@ const SORTERS: Record<SortKey, (r: ScoredPlace) => number | string> = {
   city: (r) => r.city.toLowerCase(),
   rating: (r) => weighted(r.rating, r.reviews),
   reviews: (r) => r.reviews,
+  last: (r) => (r.lastReview ? Date.parse(r.lastReview) : 0),
   site: siteRank,
 };
 
@@ -309,7 +311,8 @@ export default function Pretraga() {
 
       {results && (results.length > 0 || !busy) && (
         <>
-          <div className="flex h-11 items-center gap-1 border-b border-line px-4 lg:px-5">
+          <div className="flex h-11 items-center gap-2 border-b border-line px-3 sm:px-4 lg:px-5">
+            <div className="-my-2 flex min-w-0 items-center gap-0.5 overflow-x-auto py-2 [scrollbar-width:none] sm:gap-1">
             {(
               [
                 ["nove", "Nove"],
@@ -321,11 +324,42 @@ export default function Pretraga() {
               <button
                 key={k}
                 onClick={() => setFilter(k)}
-                className={clsx("flex h-7 items-center gap-1.5 rounded-md px-2.5 text-sm transition-colors", filter === k ? "bg-bg-hover font-medium text-fg" : "text-fg-3 hover:text-fg")}
+                className={clsx("flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-sm transition-colors sm:px-2.5", filter === k ? "bg-bg-hover font-medium text-fg" : "text-fg-3 hover:text-fg")}
               >
                 {t(label)} <span className="tabular-nums text-fg-3">{counts[k]}</span>
               </button>
             ))}
+            </div>
+            <span className="ml-auto shrink-0">
+              <Popover
+                width={210}
+                align="right"
+                trigger={(_, toggle) => (
+                  <button onClick={toggle} aria-label={t("Sortiraj")} className={clsx("flex h-7 items-center gap-1.5 rounded-md border border-dashed px-2 text-xs transition-colors", sort ? "border-line bg-bg-hover text-fg" : "border-line-strong text-fg-3 hover:text-fg")}>
+                    {!sort ? <ArrowUpDown className="h-3.5 w-3.5" /> : sort.dir === 1 ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />}
+                    <span className="hidden sm:inline">{sort ? t(SORT_LABEL[sort.key]) : t("Sortiraj")}</span>
+                  </button>
+                )}
+              >
+                {(close) => (
+                  <>
+                    {(Object.keys(SORT_LABEL) as SortKey[]).map((k) => (
+                      <MenuItem
+                        key={k}
+                        active={sort?.key === k}
+                        onClick={() => {
+                          setSort((c) => (c?.key === k ? { key: k, dir: (c.dir * -1) as 1 | -1 } : { key: k, dir: FIRST_DIR[k] }));
+                          close();
+                        }}
+                        hint={sort?.key === k ? <span className="text-xs text-fg-3">{sort.dir === 1 ? "↑" : "↓"}</span> : undefined}
+                      >
+                        {t(SORT_LABEL[k])}
+                      </MenuItem>
+                    ))}
+                  </>
+                )}
+              </Popover>
+            </span>
           </div>
 
           <ul className="md:hidden">
@@ -356,6 +390,12 @@ export default function Pretraga() {
                     <p className="mt-0.5 text-xs text-fg-3">
                       {r.city}
                       {r.rating ? ` · ${r.rating.toFixed(1)} (${r.reviews})` : ""}
+                      {r.lastReview && r.reviews > 0 && (
+                        <>
+                          {" · "}
+                          {t("zadnja")} <ReviewWhen iso={r.lastReview} />
+                        </>
+                      )}
                     </p>
                     {why && <p className="mt-1 truncate text-xs text-fg-2">{why}</p>}
                   </div>
@@ -457,7 +497,10 @@ export default function Pretraga() {
                           <span className="text-fg-4">{t("nema")}</span>
                         )}
                       </td>
-                      <td className="hidden tabular-nums text-fg-2 lg:table-cell">{r.reviews || <span className="text-fg-4">0</span>}</td>
+                      <td className="hidden pr-3 lg:table-cell">
+                        <span className="block tabular-nums leading-5 text-fg-2">{r.reviews || <span className="text-fg-4">0</span>}</span>
+                        {r.reviews > 0 && <ReviewWhen iso={r.lastReview} className="block text-xs leading-4" />}
+                      </td>
                       <td className="hidden pr-4 xl:table-cell">
                         {!r.website ? (
                           <Pill hot>{t("Nema sajta")}</Pill>

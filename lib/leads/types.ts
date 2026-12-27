@@ -36,6 +36,7 @@ export type Place = {
   mapsUrl: string;
   rating: number | null;
   reviews: number;
+  lastReview?: string | null;
   open: boolean;
   hours: Period[] | null;
 };

@@ -15,6 +15,7 @@ const FIELDS = [
   "places.userRatingCount",
   "places.businessStatus",
   "places.regularOpeningHours",
+  "places.reviews",
   "nextPageToken",
 ].join(",");
 
@@ -31,6 +32,7 @@ type ApiPlace = {
   userRatingCount?: number;
   businessStatus?: string;
   regularOpeningHours?: { periods?: Period[] };
+  reviews?: { publishTime?: string }[];
 };
 
 export const isDemo = () => process.env.DEMO_MODE === "1" || (!process.env.GOOGLE_MAPS_API_KEY && process.env.NODE_ENV !== "production");
@@ -73,6 +75,11 @@ export async function searchPlaces(query: string, city: string, maxPages = 3): P
 const fixPoint = (x?: Partial<Period["open"]>) => ({ day: x?.day ?? 0, hour: x?.hour ?? 0, minute: x?.minute ?? 0 });
 const fixPeriod = (x: Period): Period => (x.close ? { open: fixPoint(x.open), close: fixPoint(x.close) } : { open: fixPoint(x.open) });
 
+function newest(list?: { publishTime?: string }[]) {
+  const t = (list ?? []).map((r) => Date.parse(r.publishTime ?? "")).filter((x) => Number.isFinite(x));
+  return t.length ? new Date(Math.max(...t)).toISOString() : null;
+}
+
 function toPlace(p: ApiPlace, fallbackCity: string): Place {
   const locality =
     p.addressComponents?.find((c) => c.types?.includes("locality"))?.longText ??
@@ -87,6 +94,7 @@ function toPlace(p: ApiPlace, fallbackCity: string): Place {
     mapsUrl: p.googleMapsUri ?? `https://www.google.com/maps/place/?q=place_id:${p.id}`,
     rating: p.rating ?? null,
     reviews: p.userRatingCount ?? 0,
+    lastReview: newest(p.reviews),
     open: (p.businessStatus ?? "OPERATIONAL") === "OPERATIONAL",
     hours: p.regularOpeningHours?.periods?.length ? p.regularOpeningHours.periods.map(fixPeriod) : null,
   };

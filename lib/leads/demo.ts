@@ -62,6 +62,7 @@ export function demoPlaces(query: string, city: string): Place[] {
       mapsUrl: `https://www.google.com/maps/search/${encodeURIComponent(name + " " + city)}`,
       rating: reviews > 3 ? Math.round((3.9 + r() * 1.1) * 10) / 10 : null,
       reviews,
+      lastReview: reviews ? new Date(Date.now() - Math.floor(Math.pow(rng(name + city + "r")(), 2.4) * 1500 + 1) * 86400000).toISOString() : null,
       open: true,
       hours: demoHours(r),
     };

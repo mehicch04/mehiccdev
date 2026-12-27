@@ -12,9 +12,9 @@ import { fmtWhen, isDue, isLate, km } from "@/lib/leads/format";
 import { Topbar } from "./Shell";
 import { shownReasons } from "@/lib/leads/score";
 import Peek from "./Peek";
-import { Avatar, Kbd, MenuItem, Popover, Priority, StatusIcon, useToast, weighted } from "./ui";
+import { Avatar, Kbd, MenuItem, Popover, Priority, ReviewWhen, StatusIcon, useToast, weighted } from "./ui";
 
-type FSort = "follow" | "score" | "name" | "city" | "site" | "rating" | "reviews" | "fleet" | "deal" | "contact" | "created";
+type FSort = "follow" | "score" | "name" | "city" | "site" | "rating" | "reviews" | "last" | "fleet" | "deal" | "contact" | "created";
 const F_LABEL: Record<FSort, string> = {
   follow: "Po follow upu",
   score: "Prioritet",
@@ -23,12 +23,13 @@ const F_LABEL: Record<FSort, string> = {
   site: "Sajt",
   rating: "Google ocjena",
   reviews: "Broj recenzija",
+  last: "Zadnja recenzija",
   fleet: "Broj vozila",
   deal: "Vrijednost",
   contact: "Zadnji kontakt",
   created: "Datum dodavanja",
 };
-const F_DIR: Record<FSort, 1 | -1> = { follow: 1, score: -1, name: 1, city: 1, site: 1, rating: -1, reviews: -1, fleet: -1, deal: -1, contact: -1, created: -1 };
+const F_DIR: Record<FSort, 1 | -1> = { follow: 1, score: -1, name: 1, city: 1, site: 1, rating: -1, reviews: -1, last: -1, fleet: -1, deal: -1, contact: -1, created: -1 };
 const siteRank = (l: Lead) => (!l.website ? 0 : l.signals?.socialOnly ? 1 : l.reasons.some((x) => x.key === "broken") ? 2 : 3);
 const F_GET: Record<Exclude<FSort, "follow">, (l: Lead) => number | string> = {
   score: (l) => l.score,
@@ -37,6 +38,7 @@ const F_GET: Record<Exclude<FSort, "follow">, (l: Lead) => number | string> = {
   site: siteRank,
   rating: (l) => weighted(l.rating, l.reviews),
   reviews: (l) => l.reviews,
+  last: (l) => (l.lastReview ? Date.parse(l.lastReview) : 0),
   fleet: (l) => l.fleetSize ?? -1,
   deal: (l) => l.dealValue ?? -1,
   contact: (l) => (l.lastContactAt ? Date.parse(l.lastContactAt) : 0),
@@ -421,16 +423,17 @@ export default function Firme({ initial, title, view, filterKey }: { initial: Le
                           <>
                             <span className="hidden truncate text-fg-2 md:block" title={l.city}>{l.city}</span>
                             <span className="hidden min-w-0 xl:block"><SiteCell l={l} /></span>
-                            <span className="hidden items-center gap-1 text-xs tabular-nums md:flex">
+                            <span className="hidden min-w-0 flex-col justify-center text-xs tabular-nums md:flex">
                               {l.rating ? (
-                                <>
+                                <span className="flex items-center gap-1 leading-5">
                                   <Star className="h-3 w-3 fill-[#F5B301] text-[#F5B301]" />
                                   <span className="text-fg">{l.rating.toFixed(1)}</span>
                                   <span className="text-fg-3">({l.reviews})</span>
-                                </>
+                                </span>
                               ) : (
                                 <span className="text-fg-4">{t("nema")}</span>
                               )}
+                              {l.reviews > 0 && <ReviewWhen iso={l.lastReview} className="block leading-4" />}
                             </span>
                             <span className={clsx("hidden text-right tabular-nums xl:block", l.fleetSize ? "text-fg" : "text-fg-4")}>{l.fleetSize ?? "?"}</span>
                             <span className={clsx("hidden text-right text-xs tabular-nums min-[1380px]:block", l.dealValue ? "text-fg-2" : "text-fg-4")}>{l.dealValue ? km(l.dealValue) : ""}</span>

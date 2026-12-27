@@ -8,7 +8,7 @@ import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Globe, Map
 import type { Activity, ActivityType, Lead } from "@/lib/leads/types";
 import type { Pitch } from "@/lib/leads/pitch";
 import { ACTIVITY_LABEL, OUTCOMES, stageLabel } from "@/lib/leads/config";
-import { atDays, fmtAgo, fmtDuration, fmtWhen, fromLocalInput, intlPhone, toLocalInput, waLink } from "@/lib/leads/format";
+import { atDays, fmtAge, fmtAgo, fmtDuration, fmtWhen, fromLocalInput, intlPhone, toLocalInput, waLink } from "@/lib/leads/format";
 import { Topbar } from "./Shell";
 import { shownReasons } from "@/lib/leads/score";
 import { Avatar, Kbd, OpenNow, Priority, StatusIcon, priorityLabel, useToast } from "./ui";
@@ -315,7 +315,7 @@ export default function CallMode({ queue: initialQueue }: { queue: Item[] }) {
               <Prop label={t("Google")}>
                 {lead.rating ? (
                   <span className="flex items-center gap-1">
-                    <Star className="h-3.5 w-3.5 fill-[#F5B301] text-[#F5B301]" /> {lead.rating.toFixed(1)} <span className="text-fg-3">· {lead.reviews}</span>
+                    <Star className="h-3.5 w-3.5 fill-[#F5B301] text-[#F5B301]" /> {lead.rating.toFixed(1)} <span className="text-fg-3">· {lead.reviews}{lead.lastReview ? ` · ${t("zadnja")} ${fmtAge(lead.lastReview, lang, true)}` : ""}</span>
                   </span>
                 ) : (
                   <span className="text-fg-3">{t("Nema ocjena")}</span>

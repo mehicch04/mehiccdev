@@ -80,6 +80,34 @@ export function fmtAgo(iso: string, lang: L = "bs") {
   return en ? `${MON_EN[p.m - 1]} ${p.d}, ${hm(p)}` : `${p.d}. ${p.m}. ${hm(p)}`;
 }
 
+const pl = (n: number, f: [string, string, string]) => {
+  const a = n % 100, b = n % 10;
+  return b === 1 && a !== 11 ? f[0] : b >= 2 && b <= 4 && (a < 12 || a > 14) ? f[1] : f[2];
+};
+const AGE_BS: Record<string, [string, string, string]> = { d: ["dan", "dana", "dana"], w: ["sedmicu", "sedmice", "sedmica"], m: ["mjesec", "mjeseca", "mjeseci"], y: ["godinu", "godine", "godina"] };
+const AGE_SHORT_BS: Record<string, string> = { d: "dana", w: "sed.", m: "mj.", y: "god." };
+const AGE_EN: Record<string, [string, string]> = { d: ["day", "days"], w: ["week", "weeks"], m: ["month", "months"], y: ["year", "years"] };
+const AGE_SHORT_EN: Record<string, string> = { d: "d", w: "w", m: "mo", y: "y" };
+
+export function ageDays(iso: string) {
+  return Math.max(0, -daysFromToday(iso));
+}
+
+export function fmtAge(iso: string, lang: L = "bs", short = false) {
+  const d = ageDays(iso);
+  const en = lang === "en";
+  if (d === 0) return en ? "today" : "danas";
+  if (d === 1) return en ? "yesterday" : "jučer";
+  const [n, u] = d < 14 ? [d, "d"] : d < 60 ? [Math.round(d / 7), "w"] : d < 548 ? [Math.round(d / 30.44), "m"] : [Math.round(d / 365.25), "y"];
+  if (en) return short ? `${n}${AGE_SHORT_EN[u]} ago` : `${n} ${AGE_EN[u][n === 1 ? 0 : 1]} ago`;
+  return `prije ${n} ${short ? AGE_SHORT_BS[u] : pl(n, AGE_BS[u])}`;
+}
+
+export function fmtDay(iso: string, lang: L = "bs") {
+  const p = parts(iso);
+  return lang === "en" ? `${MON_EN[p.m - 1]} ${p.d}, ${p.y}` : `${p.d}. ${p.m}. ${p.y}.`;
+}
+
 export const isDue = (iso: string | null) => !!iso && daysFromToday(iso) <= 0;
 export const isLate = (iso: string | null) => !!iso && daysFromToday(iso) < 0;
 

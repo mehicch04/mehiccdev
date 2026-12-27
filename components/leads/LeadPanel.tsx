@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { ArrowUpRight, Check, Copy, Loader2, Search, MapPin, MessageCircle, Phone, Star, Trash2, X } from "lucide-react";
 import type { Activity, Lead, Stage } from "@/lib/leads/types";
 import { ACTIVITY_LABEL, STAGES, nicheByKey, stageLabel } from "@/lib/leads/config";
-import { atDays, fmtAgo, fmtWhen, fromLocalInput, intlPhone, isDue, isLate, km, toLocalInput, waLink } from "@/lib/leads/format";
+import { atDays, fmtAge, fmtAgo, fmtDay, fmtWhen, fromLocalInput, intlPhone, isDue, isLate, km, toLocalInput, waLink } from "@/lib/leads/format";
 import { shownReasons } from "@/lib/leads/score";
 import { Avatar, MenuItem, OpenNow, Popover, Priority, Status, StatusIcon, priorityLabel, useToast } from "./ui";
 
@@ -299,6 +299,13 @@ export default function LeadPanel({
           <span className="text-sm text-fg-3">{t("Nema ocjena")}</span>
         )}
       </Prop>
+      {lead.lastReview && lead.reviews > 0 && (
+        <Prop label={t("Zadnja recenzija")}>
+          <span className="text-sm text-fg">
+            {fmtAge(lead.lastReview, lang)} <span className="text-fg-3">· {fmtDay(lead.lastReview, lang)}</span>
+          </span>
+        </Prop>
+      )}
       <Prop label={t("Grad")}>
         <span className="text-sm text-fg">{lead.city}</span>
       </Prop>

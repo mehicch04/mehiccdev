@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import clsx from "clsx";
 import type { Stage } from "@/lib/leads/types";
 import { stageLabel } from "@/lib/leads/config";
-import { openStatus, type Period } from "@/lib/leads/format";
+import { ageDays, fmtAge, fmtDay, openStatus, type Period } from "@/lib/leads/format";
 
 const STAGE_COLOR: Record<Stage, string> = {
   novi: "rgb(var(--lx-s-novi))",
@@ -178,6 +178,17 @@ export function Popover({
         </div>
       )}
     </div>
+  );
+}
+
+export function ReviewWhen({ iso, short = true, className }: { iso?: string | null; short?: boolean; className?: string }) {
+  const { t, lang } = useT();
+  if (!iso) return null;
+  const d = ageDays(iso);
+  return (
+    <span className={clsx("truncate", d <= 90 ? "text-fg-2" : d <= 365 ? "text-fg-3" : "text-fg-4", className)} title={`${t("Zadnja recenzija")}: ${fmtDay(iso, lang)}`}>
+      {fmtAge(iso, lang, short)}
+    </span>
   );
 }
 
