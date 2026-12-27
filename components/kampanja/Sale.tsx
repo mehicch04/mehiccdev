@@ -12,7 +12,7 @@ const NAMES: Record<Lang, Record<Kind, [string, string]>> = {
   bs: { web: ["Sajt", "Sajt"], app: ["Business aplikacija", "Aplikacija"], rc: ["Rent a car Pro", "Rent a car"] },
   en: { web: ["Website", "Website"], app: ["Business app", "App"], rc: ["Car rental Pro", "Car rental"] },
 };
-const TILT = [[0.5], [-0.8, 0.7], [-1, 0.4, 0.9]];
+const TILT = [[0.4], [-0.6, 0.5], [-0.7, 0.3, 0.6]];
 const HALF = [142, 208, 332];
 const STEP = 124;
 const rise = (x: number) => (34 * x * x) / 693889;
@@ -36,7 +36,7 @@ export function Sale({ k, l }: { k: Active; l: Lang }) {
           {list.map((x, i) => {
             const p = plansFor(x, l, k)[1];
             return (
-              <li key={x} style={{ "--t": `${TILT[n][i]}deg`, "--d": `${-1.7 * i}s` } as CSSProperties}>
+              <li key={x} style={{ "--t": `${TILT[n][i]}deg` } as CSSProperties}>
                 {i > 0 && <img className="sale-b" src={bulb.src} width={14} height={31} alt="" draggable={false} />}
                 <a href="#cjenovnik" onClick={() => window.dispatchEvent(new CustomEvent("mdv:ponuda", { detail: x }))}>
                   <img src={peg.src} width={8} height={20} alt="" draggable={false} />

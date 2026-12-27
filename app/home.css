@@ -22,16 +22,17 @@ html.light .hm .hr-copy p { margin-top: 16px; max-width: 22em; font-size: clamp(
 @media (max-width: 699px) { .hr-top[data-sale] { --h: max(700px, 100vh); --h: max(700px, 100svh); } }
 @media (min-width: 1000px) { .hr-top[data-sale] { --lift: 44; } }
 .hr-top[data-sale] .hr-copy { position: relative; z-index: 1; }
-.sale { position: absolute; pointer-events: none; left: 0; right: 0; bottom: 0; padding: 60px 0 74px; overflow: hidden; background: linear-gradient(#070D2200, #070D228C 62%, #070D22B3); color: #fff; }
-.hr-top:not([data-night]) .sale { background: linear-gradient(#070D2200, #070D22A6 60%, #070D22CC); }
+.sale { position: absolute; pointer-events: none; left: 0; right: 0; bottom: 0; padding: 60px 0 74px; overflow: hidden; background: linear-gradient(#070D2200, #070D2247 55%, #070D2299); color: #fff; }
+.hr-top:not([data-night]) .sale { background: linear-gradient(#070D2200, #070D2280 58%, #070D22BF); }
 .sale-r { position: relative; }
 .sale-c { position: absolute; left: 0; right: 0; top: 0; height: 0; }
 .sale-c svg { position: absolute; left: 50%; bottom: -1px; margin-left: -1500px; max-width: none; overflow: visible; fill: none; stroke: #3A3F4B; stroke-width: 1.5; }
 .sale-b { position: absolute; width: 14px; height: 31px; margin: 0 0 -30px -7px; max-width: none; user-select: none; }
 .sale ul { position: relative; display: flex; justify-content: center; gap: 48px; padding: 0 16px; }
-.sale li { position: relative; }
+.sale li { position: relative; z-index: 0; }
 .sale li > .sale-b { left: -24px; top: -2px; margin: 0 0 0 -7px; }
-.sale a { position: relative; pointer-events: auto; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; gap: 2px 14px; min-width: 112px; padding: 12px 11px 8px; background: var(--papir) 0 0 / 100% 100% no-repeat; color: #1A1D23; white-space: nowrap; transform: rotate(var(--t)); transform-origin: 50% 0; border-radius: 1px; }
+.sale a { position: relative; pointer-events: auto; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; gap: 2px 14px; min-width: 112px; padding: 12px 11px 8px; color: #1A1D23; white-space: nowrap; transform-origin: 50% 0; }
+.sale a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--papir) 0 0 / 100% 100% no-repeat; transform: rotate(var(--t)); transform-origin: 50% 0; }
 .sale a > img { position: absolute; top: -8px; width: 8px; height: 20px; max-width: none; left: 14%; }
 .sale a > img + img { left: auto; right: 14%; }
 .sale a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
@@ -57,10 +58,8 @@ html.light .hm .sale-t { padding: 0 20px; margin-top: 17px; text-align: center; 
 @media (max-width: 349px) { .sale li > .sale-b { display: none; } }
 @media (hover: hover) { .sale a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; } }
 @media (prefers-reduced-motion: no-preference) {
-  .sale a { animation: sale-n 6.5s ease-in-out var(--d) infinite; }
-  .sale li:hover a { animation: sale-h 1.5s ease-out; }
-  @keyframes sale-n { 0%, 100% { transform: rotate(calc(var(--t) - 0.35deg)); } 50% { transform: rotate(calc(var(--t) + 0.35deg)); } }
-  @keyframes sale-h { 0%, 100% { transform: rotate(var(--t)); } 18% { transform: rotate(calc(var(--t) + 2.1deg)); } 42% { transform: rotate(calc(var(--t) - 1.4deg)); } 66% { transform: rotate(calc(var(--t) + 0.7deg)); } 84% { transform: rotate(calc(var(--t) - 0.3deg)); } }
+  .sale li:hover a { animation: sale-h 1.4s ease-out; }
+  @keyframes sale-h { 0%, 100% { transform: none; } 18% { transform: rotate(2deg); } 42% { transform: rotate(-1.4deg); } 66% { transform: rotate(0.7deg); } 84% { transform: rotate(-0.3deg); } }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -136,7 +135,10 @@ html.light .hm .hr-note { display: flex; flex-wrap: wrap; gap: 8px 22px; align-i
 }
 @media (min-aspect-ratio: 3/4) {
   .hr-w { left: 0; width: 100%; }
-  .hr-pic { width: calc(var(--u) * 1914); margin-left: calc(var(--u) * -957); aspect-ratio: 1914 / 1507; }
+  .hr-pic { width: calc(var(--u) * 1914); margin-left: calc(var(--u) * -957); aspect-ratio: 80 / 63; }
+  @supports (width: round(1.5px, 1px)) {
+    .hr-pic { --iw: round(calc(var(--u) * 1914), var(--x, 1px)); left: 0; top: round(calc(var(--cy) - var(--u) * 790), var(--x, 1px)); width: var(--iw); margin-left: max(round(down, calc(50% - var(--iw) / 2 + 0.05px), var(--x, 1px)), calc(100% - var(--iw))); }
+  }
 }
 @media (min-aspect-ratio: 1/1) and (min-width: 700px) {
   .hr-top { --k: clamp(0.7px, min(100vw / 1907, var(--h) / 915), 1.4px); --b: calc(var(--k) * 352 + var(--f) * 1.42 + max(50px, var(--k) * 58) + 36px); --u: max(calc(100vw / 1914), calc(var(--h) / 1480), calc(var(--b) / 786)); --f: max(17px, calc(var(--k) * 20)); --a: max(calc(var(--k) * 322 + var(--f) * 1.42 + var(--u) * (202 - var(--lift, 0))), var(--b)); --cy: max(var(--a), min(calc(var(--h) - var(--u) * 580), calc(var(--u) * 786))); }
@@ -146,12 +148,7 @@ html.light .hm .hr-note { display: flex; flex-wrap: wrap; gap: 8px 22px; align-i
   .hr-act { margin-top: calc(var(--k) * 30); }
   .hr-act .hm-btn { min-height: max(50px, calc(var(--k) * 58)); }
 }
-@media (min-width: 700px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .hr-pic { transform-origin: 50% 52%; animation: hr-gate linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-  }
-}
-@keyframes hr-gate { to { transform: scale(1.06); } }
+@media (min-aspect-ratio: 3/4) and (min-resolution: 1.05dppx) and (max-resolution: 1.95dppx) { .hr-pic { --x: 4px; } }
 
 html.light .hm .pp p, html.light .hm .of p, html.light .hm .qs p { line-height: 1.55; text-wrap: pretty; }
 .wk { padding-block: clamp(64px, 6.2vw, 96px) clamp(48px, 5vw, 76px); }
@@ -220,7 +217,7 @@ html.light .hm .rv .rv-h { margin-bottom: 11px; font-size: clamp(22px, 1.75vw, 2
 .cp-room img { display: block; width: 100%; height: 100%; }
 .cp-scr { position: absolute; z-index: 1; left: 6.6%; top: 44%; width: 86.8%; height: 40.8%; overflow: hidden; border-radius: 1.2% / 1.9%; background: #fff; }
 .cp-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.cp-new { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.cp-new { clip-path: inset(0 calc(100% - var(--x, 1px)) 0 0); }
 .cp-tag { position: absolute; left: 2.4%; bottom: 3.4%; padding: 5px 11px; border-radius: 7px; background: #166534; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.3; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
 .cp-tag.r { left: auto; right: 2.4%; background: var(--navy); }
 .cp-tag[data-on] { opacity: 1; }
