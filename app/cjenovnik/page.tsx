@@ -5,7 +5,7 @@ import { PricingPage } from "@/components/pages/PricingPage";
 
 const PAGE_URL = "https://mehiccdev.com/cjenovnik";
 const TITLE = "Cijene sajtova i web aplikacija | mehiccdev";
-const DESC = "Sajtovi od 690 KM, web aplikacije od 990 KM i rent a car sistem od 1.290 KM. Plaćate jednom, a tačnu cijenu potvrdimo na besplatnom pozivu.";
+const DESC = "Sajtovi od 490 KM, web aplikacije od 990 KM i rent a car sistem od 1.290 KM. Plaćate jednom, a tačnu cijenu potvrdimo na besplatnom pozivu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mehiccdev.com"),

@@ -164,7 +164,7 @@ export function PricingPage() {
             {KINDS.map((k) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => choose(k)}><span className="lg">{KIND_LABEL[l][k]}</span><span className="sm">{KIND_SHORT[l][k]}</span></button>)}
           </div>
           {kind === "rc" && promo && <p className="promo">{u.promo}</p>}
-          <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+          <div className="pls">
             {plans.map((p, i) => <PlanCard key={kind + p.name} p={p} i={i} lang={l} promo={kind !== "rc" || promo} href={kind === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"} />)}
           </div>
           <ul className="inc">{u.always.map((a) => <li key={a}>{a}</li>)}</ul>

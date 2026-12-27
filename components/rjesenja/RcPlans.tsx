@@ -14,7 +14,7 @@ export function RcPlans() {
   return (
     <>
       {promo && <p className="promo">{d.promo}</p>}
-      <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+      <div className="pls">
         {plansFor("rc", l).map((p, i) => <PlanCard key={p.name} p={p} i={i} lang={l} promo={promo} href="#upit" />)}
       </div>
       <ul className="inc">{d.always.map((a) => <li key={a}>{a}</li>)}</ul>

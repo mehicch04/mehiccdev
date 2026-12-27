@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Btn } from "@/components/home/Btn";
-import { money } from "@/components/home/money";
+import { halves, money } from "@/components/home/money";
 import { WHATSAPP } from "@/lib/contact";
 
 const RATE = 1.95583;
@@ -16,27 +16,27 @@ type Raw = Omit<Plan, "price" | "old" | "badge" | "what">;
 
 export const UI = {
   bs: {
-    once: "jednokratno", approx: "oko", ready: "Gotovo za", popular: "Najčešći izbor",
+    once: "jednokratno", approx: "oko", ready: "Gotovo za", popular: "Preporučujemo",
     showAll: (n: number) => (n === 1 ? "Još jedna stavka" : n < 5 ? `Još ${n} stavke` : `Još ${n} stavki`), showLess: "Prikažite manje",
     cta: "Zatražite ponudu", wa: "Pitajte na WhatsAppu",
     waText: (p: string, w: string) => `Pozdrav, zanima me paket ${p} (${w}).`,
-    promo: "Novogodišnje cijene do 31. januara 2027.",
-    always: ["Bez provizije po rezervaciji", "Bez mjesečne pretplate", "Podaci su vaši", "90+ na Google mjerenju brzine", "50% na početku, 50% po predaji"],
+    promo: "Pro paket po novogodišnjoj cijeni do 31. januara 2027.",
+    always: ["Bez provizije po rezervaciji", "Bez mjesečne pretplate", "Podaci su vaši", "90+ na Google mjerenju brzine"],
   },
   en: {
-    once: "one time", approx: "about", ready: "Ready in", popular: "Most chosen",
+    once: "one time", approx: "about", ready: "Ready in", popular: "Recommended",
     showAll: (n: number) => (n === 1 ? "One more item" : `${n} more items`), showLess: "Show less",
     cta: "Request an offer", wa: "Ask on WhatsApp",
     waText: (p: string, w: string) => `Hi, I'm interested in the ${p} package (${w}).`,
-    promo: "New Year prices until 31 January 2027.",
-    always: ["No fee per booking", "No monthly subscription", "Your data is yours", "90+ on Google's speed test", "50% upfront, 50% on delivery"],
+    promo: "The Pro package is at its New Year price until 31 January 2027.",
+    always: ["No fee per booking", "No monthly subscription", "Your data is yours", "90+ on Google's speed test"],
   },
 };
 
 const PRICES: Record<Kind, { price: number; old?: number }[]> = {
-  web: [{ price: 690 }, { price: 990, old: 1290 }, { price: 1490 }],
+  web: [{ price: 490 }, { price: 990, old: 1290 }, { price: 1490 }],
   app: [{ price: 990 }, { price: 1790, old: 2290 }, { price: 2890 }],
-  rc: [{ price: 1290, old: 1490 }, { price: 2190, old: 2490 }, { price: 2990, old: 3490 }],
+  rc: [{ price: 1290 }, { price: 2190, old: 2490 }, { price: 2990 }],
 };
 const BADGE: Record<Lang, Record<Kind, string>> = {
   bs: { web: "Uvodna cijena", app: "Uvodna cijena", rc: "Novogodišnja cijena" },
@@ -77,19 +77,19 @@ const RAW: Record<Lang, Record<Kind, Raw[]>> = {
     ],
     rc: [
       {
-        name: "Start", size: "3 do 9 vozila", tag: "Gosti rezervišu preko sajta, ne preko poruka.", time: "2 do 3 sedmice",
-        top: ["Sajt na 2 jezika, uredan na telefonu", "Gost pošalje upit s datumima za minut", "Upit stiže i kad su sva vozila zauzeta", "Vozila i cijene mijenjate sami"],
-        more: ["Email vama i potvrda gostu, odmah", "Galerija i cijena za svako vozilo", "Slike ubacujete s telefona, sistem ih sam smanji", "Zaštita od lažnih upita i botova", "Dugme za poziv i WhatsApp", "1 mjesec besplatne podrške"],
+        name: "Start", size: "3 do 9 vozila", tag: "Osnovni sajt preko kojeg stižu upiti.", time: "2 do 3 sedmice",
+        top: ["Vozila sa slikama i cijenama", "Gost pošalje upit s datumima", "Upit stiže na vaš email", "Dugme za poziv i WhatsApp"],
+        more: ["Vozila i cijene mijenjate sami", "Sajt na 2 jezika", "Zaštita od lažnih upita i botova", "1 mjesec besplatne podrške"],
       },
       {
         name: "Pro", size: "10 do 20 vozila", tag: "Bacite svesku i Excel. Sve je u jednom sistemu.", time: "3 do 4 sedmice", base: "Sve iz Start paketa, plus:",
-        top: ["Nema duplih rezervacija", "Cijela flota u jednom kalendaru, po tablicama", "Ljetne cijene i popusti se računaju sami", "Stigla kazna? Za sekundu znate ko je vozio"],
-        more: ["Potvrda jednim klikom, gost dobije email i WhatsApp", "Ugovor jednim klikom, s imenom vozača", "Sajt na 3 jezika, cijene u KM i EUR", "Pauza između najmova i tolerancija za kašnjenje", "Dostava na adresu, ruta i kilometraža", "Podsjetnik prije isteka registracije", "Zvončić s upozorenjima u panelu", "Analitika i izvoz u Excel", "2 mjeseca besplatne podrške"],
+        top: ["Cijela flota u jednom kalendaru, po tablicama", "Nema duplih rezervacija", "Potvrda jednim klikom, gost dobije email i WhatsApp", "Ugovor jednim klikom, s imenom vozača", "Ljetne cijene i popusti se računaju sami", "Stigla kazna? Za sekundu znate ko je vozio"],
+        more: ["Upit stiže i kad su sva vozila zauzeta", "Gost odmah dobije email da je upit stigao", "Sajt na 3 jezika, cijene u KM i EUR", "Pauza između najmova i tolerancija za kašnjenje", "Dostava na adresu, ruta i kilometraža", "Podsjetnik prije isteka registracije", "Zvončić s upozorenjima u panelu", "Analitika i izvoz u Excel", "Slike ubacujete s telefona, sistem ih sam smanji", "2 mjeseca besplatne podrške"],
       },
       {
-        name: "Premium", size: "20+ vozila, više lokacija", tag: "Više zarade od iste flote, i kad niste u firmi.", time: "4 do 6 sedmica", base: "Sve iz Pro paketa, plus:",
-        top: ["Duži najam ne gubite zbog kratkog", "Prazni dani između najmova prodaju se skuplje", "Radnici vide samo kalendar, cijene ne", "Više poslovnica u jednom panelu"],
-        more: ["Ista vozila kao jedan model, slobodno auto se dodijeli samo", "Lista „Čeka vozilo“, da se nijedna rezervacija ne izgubi", "Minimalan broj dana u sezoni", "Partnerska vozila i arhiva prodanih", "Sajt na 4 jezika", "Stranica za parking i transfere", "3 mjeseca besplatne podrške, s prednošću"],
+        name: "Premium", size: "20+ vozila, više lokacija", tag: "Za velike flote: više zarade od istih vozila.", time: "4 do 6 sedmica", base: "Sve iz Pro paketa, plus:",
+        top: ["Duži najam ne gubite zbog kratkog", "Prazni dani između najmova prodaju se skuplje", "Ista vozila kao jedan model, slobodno auto se dodijeli samo", "Radnici vide samo kalendar, cijene ne", "Više poslovnica u jednom panelu"],
+        more: ["Lista „Čeka vozilo“, da se nijedna rezervacija ne izgubi", "Minimalan broj dana u sezoni", "Partnerska vozila i arhiva prodanih", "Sajt na 4 jezika", "Stranica za parking i transfere", "3 mjeseca besplatne podrške, s prednošću"],
       },
     ],
   },
@@ -118,19 +118,19 @@ const RAW: Record<Lang, Record<Kind, Raw[]>> = {
     ],
     rc: [
       {
-        name: "Start", size: "3 to 9 vehicles", tag: "Guests book through your site, not through messages.", time: "2 to 3 weeks",
-        top: ["Site in 2 languages, clean on phones", "Guests send a request with dates in a minute", "Requests arrive even when every car is booked", "You change cars and prices yourself"],
-        more: ["Email to you and confirmation to the guest, instantly", "Gallery and price for every car", "Upload photos from your phone, the system shrinks them", "Protection from fake requests and bots", "Call and WhatsApp buttons", "1 month of free support"],
+        name: "Start", size: "3 to 9 vehicles", tag: "A basic site that brings in requests.", time: "2 to 3 weeks",
+        top: ["Cars with photos and prices", "Guests send a request with dates", "Requests arrive in your email", "Call and WhatsApp buttons"],
+        more: ["You change cars and prices yourself", "Site in 2 languages", "Protection from fake requests and bots", "1 month of free support"],
       },
       {
         name: "Pro", size: "10 to 20 vehicles", tag: "Drop the notebook and Excel. Everything in one system.", time: "3 to 4 weeks", base: "Everything in Start, plus:",
-        top: ["No double bookings", "The whole fleet in one calendar, by plate", "Summer prices and discounts calculated for you", "Got a fine? Know who drove in a second"],
-        more: ["One click confirmation, guest gets email and WhatsApp", "Contract in one click, with the driver's name", "Site in 3 languages, prices in BAM and EUR", "Buffer between rentals and grace time for late returns", "Delivery to an address, route and mileage", "Reminder before registration expires", "Alert bell in the panel", "Analytics and Excel export", "2 months of free support"],
+        top: ["The whole fleet in one calendar, by plate", "No double bookings", "One click confirmation, guest gets email and WhatsApp", "Contract in one click, with the driver's name", "Summer prices and discounts calculated for you", "Got a fine? Know who drove in a second"],
+        more: ["Requests arrive even when every car is booked", "Guests get an email right away that the request arrived", "Site in 3 languages, prices in BAM and EUR", "Buffer between rentals and grace time for late returns", "Delivery to an address, route and mileage", "Reminder before registration expires", "Alert bell in the panel", "Analytics and Excel export", "Upload photos from your phone, the system shrinks them", "2 months of free support"],
       },
       {
-        name: "Premium", size: "20+ vehicles, several locations", tag: "More revenue from the same fleet, even when you're away.", time: "4 to 6 weeks", base: "Everything in Pro, plus:",
-        top: ["Never lose a long rental to a short one", "Empty days between rentals sell at a higher price", "Staff see the calendar, not your prices", "Several branches in one panel"],
-        more: ["Identical cars as one model, a free car is assigned for you", "A “waiting for a car” list, so no booking gets lost", "Minimum days in season", "Partner vehicles and an archive of sold cars", "Site in 4 languages", "Parking and transfers page", "3 months of free support and priority"],
+        name: "Premium", size: "20+ vehicles, several locations", tag: "For large fleets: more revenue from the same cars.", time: "4 to 6 weeks", base: "Everything in Pro, plus:",
+        top: ["Never lose a long rental to a short one", "Empty days between rentals sell at a higher price", "Identical cars as one model, a free car is assigned for you", "Staff see the calendar, not your prices", "Several branches in one panel"],
+        more: ["A “waiting for a car” list, so no booking gets lost", "Minimum days in season", "Partner vehicles and an archive of sold cars", "Site in 4 languages", "Parking and transfers page", "3 months of free support and priority"],
       },
     ],
   },
@@ -151,10 +151,11 @@ export function PlanCard({ p, i, lang, promo, href }: { p: Plan; i: number; lang
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(d.waText(p.name, p.what))}`;
 
   return (
-    <article className="pl" data-main={i === 1 || undefined}>
+    <article className="pl" data-main={i === 1 || undefined} data-lite={i === 0 || undefined}>
       <p className="pl-s">{p.size}{i === 1 && <mark>{d.popular}</mark>}</p>
       <h3>{p.name}</h3>
       <p className="pl-c"><b>{money(price, lang)}</b>{deal && <s>{money(p.old!, lang)}</s>}</p>
+      <p className="pl-h">{halves(price, lang).map((x) => <span key={x}>{x} </span>)}</p>
       <p className="pl-t">{d.once}, {d.approx} {other(price, lang)}<br />{d.ready} {p.time}</p>
       <p className="pl-g">{p.tag}</p>
       <ul>
@@ -168,7 +169,7 @@ export function PlanCard({ p, i, lang, promo, href }: { p: Plan; i: number; lang
         {open ? d.showLess : d.showAll(p.more.length)}<ChevronDown size={17} aria-hidden />
       </button>
       <div className="pl-a">
-        <Btn href={href} tone={i === 1 ? undefined : "navy"}>{d.cta}</Btn>
+        <Btn href={href} tone={i === 1 ? undefined : i === 0 ? "line" : "navy"}>{d.cta}</Btn>
         <a href={wa} target="_blank" rel="noopener noreferrer" className="hm-link">{d.wa}</a>
       </div>
     </article>

@@ -15,7 +15,7 @@ const LIST: { name: string; img: string; href: string; live: boolean; cat: Recor
 ];
 
 const T = {
-  bs: { label: "Radili smo za", all: "Svi projekti", live: "Uživo", build: "U izradi" },
+  bs: { label: "Radili smo za", all: "Svi projekti", live: "Live", build: "U izradi" },
   en: { label: "We've worked with", all: "All projects", live: "Live", build: "In progress" },
 };
 

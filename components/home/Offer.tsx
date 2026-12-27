@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 import { PROMO_END, UI, plansFor, type Kind, type Lang, type Plan } from "@/components/sections/PlanCards";
 import { Btn } from "./Btn";
-import { money } from "./money";
+import { halves, money } from "./money";
 
 type Key = Kind | "mk";
 
@@ -12,9 +12,9 @@ const T = {
   bs: {
     h: ["Plaćate jednom.", "Cijenu znate unaprijed."],
     from: "od", mo: "mjesečno", once: "jednokratno", base: "Sve iz prethodnog, plus",
-    ask: "Zatražite ponudu", often: "Najčešći izbor",
+    ask: "Zatražite ponudu", often: "Preporučujemo",
     inc: "U svakoj cijeni",
-    incl: ["Bez provizije po rezervaciji", "Bez obavezne pretplate", "Podaci su vaši", "12 mjeseci garancije", "50% na početku, 50% po predaji"],
+    incl: ["Bez provizije po rezervaciji", "Bez obavezne pretplate", "Podaci su vaši", "12 mjeseci garancije"],
     rows: {
       rc: { n: "Rent a car sistem", p: "Gotov sistem za flotu: sajt za goste, kalendar, ugovori i kazne.", more: "Sve o rent a car sistemu", href: "/rjesenja/rent-a-car" },
       app: { n: "Web aplikacije", p: "Termini, rezervacije, prodaja i evidencija, onako kako vi radite.", more: "Cijeli cjenovnik", href: "/cjenovnik" },
@@ -27,9 +27,9 @@ const T = {
   en: {
     h: ["You pay once.", "You know the price upfront."],
     from: "from", mo: "a month", once: "one time", base: "Everything before, plus",
-    ask: "Request an offer", often: "Most chosen",
+    ask: "Request an offer", often: "Recommended",
     inc: "In every price",
-    incl: ["No fee per booking", "No required subscription", "Your data is yours", "12 month warranty", "50% upfront, 50% on delivery"],
+    incl: ["No fee per booking", "No required subscription", "Your data is yours", "12 month warranty"],
     rows: {
       rc: { n: "Car rental system", p: "A ready system for a fleet: guest site, calendar, contracts and fines.", more: "All about the car rental system", href: "/rjesenja/rent-a-car" },
       app: { n: "Web apps", p: "Appointments, bookings, sales and records, set up the way you work.", more: "Full price list", href: "/cjenovnik" },
@@ -87,17 +87,18 @@ export function Offer() {
                         {k === "rc" && rcPromo && <p className="of-promo">{UI[l].promo}</p>}
                         <div className="of-plans">
                           {plans.map((p, i) => (
-                            <div className="of-plan" key={p.name}>
+                            <div className="of-plan" key={p.name} data-main={i === 1 || undefined}>
                               <p className="of-size">{p.size}{i === 1 && <mark>{d.often}</mark>}</p>
                               <h4>{p.name}</h4>
                               <p className="of-price"><b>{money(cost(p, k), l)}</b>{p.old && (k !== "rc" || rcPromo) && <s>{money(p.old, l)}</s>}</p>
+                              <p className="of-half">{halves(cost(p, k), l).map((x) => <span key={x}>{x} </span>)}</p>
                               <p className="of-time">{d.once}, {p.time}</p>
                               <p className="of-tag">{p.tag}</p>
                               <ul>
                                 {i > 0 && <li className="of-base">{d.base}</li>}
                                 {p.top.map((x) => <li key={x}>{x}</li>)}
                               </ul>
-                              {i === 1 ? <Btn href={k === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"}>{d.ask}</Btn> : <a href={k === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"} className="hm-link">{d.ask}</a>}
+                              {i > 0 ? <Btn href={k === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"} tone={i === 1 ? undefined : "navy"}>{d.ask}</Btn> : <a href={k === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"} className="hm-link">{d.ask}</a>}
                             </div>
                           ))}
                         </div>

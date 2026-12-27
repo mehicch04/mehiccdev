@@ -78,7 +78,7 @@ export const OFFER = {
   city: "Mostar",
   phone: "+387 62 784 029",
   rentACarFrom: "1.290 KM",
-  siteFrom: "690 KM",
+  siteFrom: "490 KM",
   appFrom: "990 KM",
   hosting: "oko 40 KM mjesečno, plaćate direktno Vercelu",
   maintenance: "100 KM mjesečno, po želji",

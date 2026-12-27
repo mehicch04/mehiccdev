@@ -12,7 +12,7 @@ const T = {
   bs: {
     h: "Radovi",
     lead: "Fitnes, medicina, online casino i rent a car. Svaki projekat izgleda drugačije, jer je i svaki posao drugačiji.",
-    all: "Svi projekti", live: "Uživo", build: "U izradi",
+    all: "Svi projekti", live: "Live", build: "U izradi",
     ff: { n: "Fast & Furious", p: "Sistem za rent a car s 35 automobila: sajt na tri jezika i kalendar cijele flote.", a: "Kalendar flote na monitoru i izbor vozila na telefonu" },
     go: { n: "Adnan Gosto", p: "Web aplikacija za IFBB Pro trenera: sajt koji prodaje pakete i panel u kojem ga čekaju prijave.", a: "Naslovna stranica na laptopu i admin panel na telefonu" },
     ox: { n: "OxyBaric Mostar", p: "Sajt centra za oporavak s\u00a0hiperbaričnom komorom, s\u00a0upitom za termin.", a: "Hiperbarična komora i sajt OxyBarica na laptopu" },

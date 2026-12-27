@@ -257,13 +257,19 @@ html.light .hm .rv .rv-h { margin-bottom: 11px; font-size: clamp(22px, 1.75vw, 2
 .of-promo { font-size: 15px; font-weight: 600; color: var(--red); margin-bottom: 18px; }
 .of-plans { display: grid; }
 .of-plan { display: flex; flex-direction: column; align-items: flex-start; padding: 24px 0 28px; border-top: 1px solid var(--line); }
+.of-plan[data-main] { margin-block: 8px 20px; padding: 26px 22px 30px; border: 0; border-radius: 16px; background: var(--navy); color: #fff; }
+.of-plan[data-main] :is(.of-size, .of-time, .of-base, .of-price s) { color: #A9B7CA; }
+.of-plan[data-main] ul { color: #D7DFEA; }
+.of-plan[data-main] li:not(.of-base)::before { border-color: #4ADE80; }
+.of-plan[data-main] mark { background: #1F3A2C; color: #86EFAC; }
 .of-size { font-size: 15px; color: var(--mute); }
 .of-size mark { margin-left: 10px; background: #DCFCE7; color: #166534; font-weight: 600; font-size: 13.5px; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
 .of-plan h4 { margin-top: 4px; font-size: 23px; font-weight: 700; letter-spacing: -0.025em; }
 .of-price { margin-top: 16px; }
 .of-price b { font-size: clamp(32px, 3vw, 42px); font-weight: 700; font-stretch: 108%; letter-spacing: -0.04em; line-height: 1; }
 .of-price s { margin-left: 10px; font-size: 16px; color: #5F6D83; }
-.of-time { margin-top: 5px; font-size: 14.5px; color: var(--mute); }
+.of-half { margin-top: 13px; font-size: 16px; line-height: 1.35; font-weight: 600; }
+.of-time { margin-top: 4px; font-size: 14.5px; color: var(--mute); }
 .of-tag { margin-top: 16px; font-size: 16.5px; font-weight: 600; max-width: 30ch; }
 .of-plan ul { display: grid; gap: 8px; margin: 14px 0 24px; font-size: 15.5px; line-height: 1.4; color: #3C4A61; }
 .of-plan li:not(.of-base) { padding-left: 20px; position: relative; }
@@ -518,6 +524,8 @@ html.light .hm .qs-log .dots { display: flex; gap: 5px; padding: 15px 16px; }
   .of-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
   .of-plan { padding: 26px 32px 34px; border-top: 0; border-left: 1px solid var(--line); }
   .of-plan:first-child { padding-left: 0; border-left: 0; }
+  .of-plan:last-child { border-left: 0; padding-right: 0; }
+  .of-plan[data-main] { margin-block: 14px 26px; padding: 30px 30px 32px; }
   .of-more { margin-top: 0; }
   .of-mk { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .of-inc { grid-template-columns: auto minmax(0, 1fr); }

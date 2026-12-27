@@ -11,7 +11,7 @@ type L = "bs" | "en";
 const T = {
   bs: {
     h: "Radovi", sub: "Tri projekta su završena i možete ih otvoriti odmah. Na ostala tri upravo radimo.",
-    live: "Uživo", build: "U izradi", list: "Projekti", got: "Šta smo napravili", page: "Pogledajte projekat", site: "Otvorite", more: "Više o platformi",
+    live: "Live", build: "U izradi", list: "Projekti", got: "Šta smo napravili", page: "Pogledajte projekat", site: "Otvorite", more: "Više o platformi",
     next: "Imate posao za koji ovo treba?", nextP: "Napišite nam čime se bavite. Javimo se u roku od 24 sata.", cta: "Pošaljite poruku",
   },
   en: {
