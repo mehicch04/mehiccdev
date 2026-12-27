@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
-import sto1 from "./img/r-st2-1000.avif"; import sto2 from "./img/r-st2-1640.avif"; import sto3 from "./img/r-st2.webp";
-import sto4 from "./img/r-st2-m.avif"; import sto5 from "./img/r-st2-m.webp";
+import sto1 from "./img/r-lap-1200.avif"; import sto2 from "./img/r-lap-2400.avif"; import sto3 from "./img/r-lap.webp";
+import sto4 from "./img/r-lap-m.avif"; import sto5 from "./img/r-lap-m.webp";
 import ox1 from "./img/r-ox-640.avif"; import ox2 from "./img/r-ox-1000.avif"; import ox3 from "./img/r-ox.webp";
 import rb1 from "./img/r-rb-640.avif"; import rb2 from "./img/r-rb-1000.avif"; import rb3 from "./img/r-rb.webp";
 import rw1 from "./img/r-rbw-900.avif"; import rw2 from "./img/r-rbw-1700.avif"; import rw3 from "./img/r-rbw.webp";

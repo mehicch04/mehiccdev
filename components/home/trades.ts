@@ -7,8 +7,8 @@ export type Trade = { id: TradeId; kind: Kind; plan: number; bs: Text; en: Text 
 export const TRADES: Trade[] = [
   {
     id: "rac", kind: "rc", plan: 1,
-    bs: { tab: "Rent a car", h: "Cijela flota na jednom ekranu.", p: "Gost izabere auto i datume i odmah vidi ukupnu cijenu, a vi rezervacije, ugovore i kazne vodite iz jednog kalendara.", get: ["Upiti stižu i kad je sve zauzeto", "Vozila i cijene mijenjate sami", "Email vama i potvrda gostu odmah"], alt: "Ponuda vozila s cijenama na sajtu Fast & Furious i upiti gostiju na telefonu, sa testnim unosima", msg: ["Novi upit", "Škoda Octavia"] },
-    en: { tab: "Car rental", h: "The whole fleet on one screen.", p: "Guests pick a car and dates and see the total right away, and you run bookings, contracts and fines from one calendar.", get: ["Requests arrive even when every car is booked", "You change cars and prices yourself", "Email to you and confirmation to the guest, instantly"], alt: "Cars with prices on the Fast & Furious site and guest requests on a phone, with test entries", msg: ["New request", "Škoda Octavia"] },
+    bs: { tab: "Rent a car", h: "Cijela flota na jednom ekranu.", p: "Gost izabere auto i datume i odmah vidi ukupnu cijenu, a vi rezervacije, ugovore i kazne vodite iz jednog kalendara.", get: ["Upiti stižu i kad je sve zauzeto", "Vozila i cijene mijenjate sami", "Email vama i potvrda gostu odmah"], alt: "Početna stranica sajta Fast & Furious s pretragom vozila po datumu, i upiti gostiju na telefonu, sa testnim unosima", msg: ["Novi upit", "Škoda Octavia"] },
+    en: { tab: "Car rental", h: "The whole fleet on one screen.", p: "Guests pick a car and dates and see the total right away, and you run bookings, contracts and fines from one calendar.", get: ["Requests arrive even when every car is booked", "You change cars and prices yourself", "Email to you and confirmation to the guest, instantly"], alt: "The Fast & Furious home page with a search by date, and guest requests on a phone, with test entries", msg: ["New request", "Škoda Octavia"] },
   },
   {
     id: "ord", kind: "app", plan: 1,

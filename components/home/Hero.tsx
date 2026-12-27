@@ -51,9 +51,9 @@ const T = {
 const EVERY = 5200;
 const WIDE_SIZE = "(max-aspect-ratio: 1/1) 141vh, 100vw";
 const SMALL_SIZE = "78vh";
-const LAP_SIZE = "(max-width: 699px) 125vw, (max-width: 999px) 65vw, 557px";
-const PH_SIZE = "(max-width: 699px) 39vw, (max-width: 999px) 18vw, 154px";
-const ROOM_SIZE = "(max-width: 999px) 94vw, 800px";
+const LAP_SIZE = "(max-width: 699px) 88vw, (max-width: 1240px) 56vw, 700px";
+const PH_SIZE = "(max-width: 699px) 31vw, (max-width: 1240px) 15vw, 180px";
+const ROOM_SIZE = "(max-width: 1240px) 94vw, 1200px";
 
 export function Hero() {
   const { lang } = useLanguage();
@@ -153,9 +153,8 @@ export function Hero() {
               <div key={k} className={k ? "hr-scr hr-ph" : "hr-scr hr-lap"}>
                 {TRADES.map((x, i) => seen.includes(i) && (
                   <picture key={`${x.id}${l}`} data-on={i === on || undefined}>
-                    {!k && x.id !== "rac" && <source media="(max-width: 699px)" type="image/avif" srcSet={screen(x.id, 2, l).set} sizes={LAP_SIZE} />}
                     <source type="image/avif" srcSet={screen(x.id, k, l).set} sizes={k ? PH_SIZE : LAP_SIZE} />
-                    <img src={screen(x.id, k, l).src} width={k ? 154 : 557} height={k ? 333 : 348} alt={i === on && !k ? x[l].alt : ""} loading="lazy" decoding="async" draggable={false} />
+                    <img src={screen(x.id, k, l).src} width={k ? 180 : 700} height={k ? 390 : 439} alt={i === on && !k ? x[l].alt : ""} loading="lazy" decoding="async" draggable={false} />
                   </picture>
                 ))}
                 {k === 1 && (
