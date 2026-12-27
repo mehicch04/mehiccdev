@@ -17,26 +17,23 @@
 .hm .wrap .wrap { padding-inline: 0; }
 .hm h2.big { font-size: clamp(33px, 4.2vw, 56px); line-height: 1.02; max-width: 15ch; }
 .hm-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 54px; padding: 0 25px; border-radius: 11px;
-  background: var(--red); color: #fff; font-weight: 600; font-size: 16.5px; line-height: 1.2;
+  --edge: #981B1B; position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 0 28px; border-radius: 13px; text-align: center;
+  background: var(--red); color: #fff; font-weight: 620; font-size: 16.5px; line-height: 1.2;
+  box-shadow: 0 5px 0 var(--edge); transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background-color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.hm-btn.navy { background: var(--navy); }
-.hm-btn.white { background: #fff; color: var(--navy); }
-.hm-btn:active { background: #B91C1C; }
-.hm-btn.white:active { background: #FFD9D6; color: #B91C1C; }
-.hm-roll { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.27em; }
-.hm-roll > span { display: inline-flex; overflow: hidden; line-height: 1.3; }
-.hm-roll b { position: relative; display: inline-block; font-weight: inherit; }
-.hm-roll b::after { content: attr(data-c); position: absolute; left: 0; top: 100%; }
+.hm-btn.go { padding-inline: 36px; }
+.hm-btn.navy { --edge: #000; background: #1E2A44; }
+.hm-btn.white { --edge: #B4C0D0; background: #fff; color: var(--navy); }
+.hm-btn.go > span { position: relative; transition: transform 0.4s var(--ease); }
+.hm-btn.go svg { position: absolute; left: 100%; top: 50%; margin: -10px 0 0 9px; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-18px); transition: transform 0.4s var(--ease), opacity 0.25s ease; }
 @media (hover: hover) {
-  .hm-btn { transition: background-color 0.35s ease, color 0.35s ease; }
-  .hm-roll b { transition: transform 0.5s var(--ease) calc(var(--i) * 14ms); }
-  .hm-btn:hover { background: var(--navy); }
-  .hm-btn.navy:hover { background: var(--red); }
-  .hm-btn.white:hover { background: #FFD9D6; color: #B91C1C; }
-  .hm-btn:hover .hm-roll b { transform: translateY(-100%); }
+  .hm-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--edge); }
+  .hm-btn.go:hover > span { transform: translateX(-14px); }
+  .hm-btn.go:hover svg { opacity: 1; transform: none; }
 }
+.hm-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge); transition-duration: 0.06s; }
 .hm-link {
   font-weight: 600; font-size: 16.5px; line-height: 1.3;
   text-decoration: underline; text-decoration-color: #A9B7CA; text-decoration-thickness: 1.5px; text-underline-offset: 6px;
@@ -47,6 +44,7 @@
 .hm-link:hover { text-decoration-color: currentColor; }
 .hm :is(a, button, summary):focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .hm header.bg-transparent:not([data-dark]) ul a { color: #1F2D45; }
+.hm:has(.hr-top) header.bg-transparent:not([data-dark]) :is(ul a, nav > div > button:last-child) { color: #0B1526; }
 
 .hm header > nav, .hm #zakazi > div, .hm footer > div { max-width: 1312px; padding-inline: var(--pad); }
 
@@ -65,13 +63,13 @@ html.light .hm .hd p { margin-top: 16px; max-width: 56ch; font-size: clamp(17px,
 .hm .ph h1 { max-width: 15ch; font-size: clamp(38px, 5.6vw, 76px); line-height: 0.99; letter-spacing: -0.04em; font-stretch: 106%; text-wrap: balance; }
 html.light .hm .ph p.lead { margin-top: clamp(16px, 1.8vw, 26px); max-width: 46ch; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.48; color: #3C4A61; text-wrap: pretty; }
 html.light .hm .ph.dk p.lead { color: #C6D0DF; }
-.hm .ph-act { display: grid; gap: 12px; margin-top: clamp(24px, 2.6vw, 36px); }
-.hm .ph.dk .hm-btn.navy { background: #2A3958; }
+.hm .ph-act { display: grid; gap: 18px 12px; margin-top: clamp(24px, 2.6vw, 36px); }
+.hm .ph.dk .hm-btn.navy { --edge: #17213A; background: #2F4064; }
 .hm .ph.dk :is(a, button):focus-visible { outline-color: #fff; }
-.hm-btn.line { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px #B9C6D8; }
-.dk .hm-btn.line { color: #fff; box-shadow: inset 0 0 0 1.5px #52607A; }
-.hm-btn.line:active { background: #0F172A14; }
-@media (hover: hover) { .hm-btn.line:hover { background: var(--navy); color: #fff; box-shadow: inset 0 0 0 1.5px var(--navy); } .dk .hm-btn.line:hover { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1.5px #fff; } }
+.hm-btn.line { --edge: #B9C6D8; background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--edge), 0 5px 0 var(--edge); }
+.dk .hm-btn.line { --edge: #B4C0D0; }
+@media (hover: hover) { .hm-btn.line:hover { box-shadow: inset 0 0 0 1.5px var(--edge), 0 8px 0 var(--edge); } }
+.hm-btn.line:active { box-shadow: inset 0 0 0 1.5px var(--edge), 0 1px 0 var(--edge); }
 @media (min-width: 640px) { .hm .ph-act { display: flex; flex-wrap: wrap; } }
 @media (max-width: 639px) { .hm .ph-act .hm-btn { width: 100%; } }
 .hm main > section:not(.strip, .ph, [data-hero]) { padding-block: clamp(60px, 6vw, 92px); }
@@ -243,7 +241,7 @@ html.light .hm :is(.fl-e, .frm-e) { margin-top: 7px; font-size: 15px; line-heigh
 .pk input:checked + span { background: var(--navy); color: #fff; box-shadow: none; }
 .pk input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 2px; }
 .frm-s { width: 100%; border: 0; }
-.hm-btn:disabled { background: #DCE3EC; color: #5B6A81; cursor: not-allowed; }
+.hm-btn:disabled { --edge: #C3CDDA; background: #DCE3EC; color: #5B6A81; cursor: not-allowed; transform: none; box-shadow: 0 5px 0 var(--edge); }
 html.light .hm .frm-b .fine { margin-top: -8px; }
 .frm-b.done { justify-items: start; gap: 0; }
 .done > span { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px; border-radius: 50%; background: var(--ok); color: #fff; }
@@ -531,5 +529,6 @@ html.light .hm .ft-b p { font-size: 15px; color: #A9B7CA; }
   .mp-m button:not([data-on]) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hm-btn, .hm-btn * { transition: none; }
   .hm *, .hm *::before, .hm *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

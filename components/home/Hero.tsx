@@ -9,25 +9,25 @@ import { Pic } from "./Pic";
 import { ROOMS } from "./rooms";
 import { SCREENS } from "./screens";
 import { TRADES } from "./trades";
-import w1a from "./img/most-w-1920.avif";
-import w2a from "./img/most-w-2880.avif";
-import w3a from "./img/most-w-3840.avif";
-import w1 from "./img/most-w-1920.webp";
-import w2 from "./img/most-w-2880.webp";
-import w3 from "./img/most-w-3840.webp";
-import s1a from "./img/most-m-900.avif";
-import s2a from "./img/most-m-1400.avif";
-import s3a from "./img/most-m-2000.avif";
-import s1 from "./img/most-m-900.webp";
-import s2 from "./img/most-m-1400.webp";
-import s3 from "./img/most-m-2000.webp";
+import w1a from "./img/most-n-1920.avif";
+import w2a from "./img/most-n-2880.avif";
+import w3a from "./img/most-n-3840.avif";
+import w1 from "./img/most-n-1920.webp";
+import w2 from "./img/most-n-2880.webp";
+import w3 from "./img/most-n-3840.webp";
+import s1a from "./img/most-u-900.avif";
+import s2a from "./img/most-u-1400.avif";
+import s3a from "./img/most-u-2000.avif";
+import s1 from "./img/most-u-900.webp";
+import s2 from "./img/most-u-1400.webp";
+import s3 from "./img/most-u-2000.webp";
 
 const T = {
   bs: {
     h: ["Gradimo most", "do vaših kupaca."],
     p: "Sajtovi, web aplikacije i marketing za firme koje žele više upita i manje ručnog posla.",
     a: "Zakažite besplatan poziv", b: "Pogledajte radove",
-    most: "Stari most u Mostaru",
+    most: "Stari most u Mostaru", down: "Pogledajte dalje",
     pick: "Kako bi to izgledalo kod vas?",
     from: "od", once: "plaćate jednom", time: "Rok izrade", price: "Cijena", get: "Dobijate",
     sample: "Primjer dizajna", real: "Stvarni sistem: Fast & Furious, Banja Luka",
@@ -37,7 +37,7 @@ const T = {
     h: ["A bridge to", "your customers."],
     p: "Websites, web apps and marketing for businesses that want more inquiries and less manual work.",
     a: "Book a free call", b: "See our work",
-    most: "The Old Bridge in Mostar",
+    most: "The Old Bridge in Mostar", down: "See more",
     pick: "What would it look like for you?",
     from: "from", once: "you pay once", time: "Delivery", price: "Price", get: "You get",
     sample: "Design example", real: "Real system: Fast & Furious, Banja Luka",
@@ -46,8 +46,8 @@ const T = {
 };
 
 const EVERY = 5200;
-const WIDE_SIZE = "(max-width: 999px) max(96vw, min(152vh, 148vw)), max(84vw, min(160vh, 126vw))";
-const SMALL_SIZE = "(max-width: 430px) 69vw, 90vw";
+const WIDE_SIZE = "(max-aspect-ratio: 1/1) 141vh, 100vw";
+const SMALL_SIZE = "78vh";
 const LAP_SIZE = "(max-width: 699px) 76vw, (max-width: 999px) 50vw, 422px";
 const ROOM_SIZE = "(max-width: 999px) 94vw, 800px";
 
@@ -112,25 +112,28 @@ export function Hero() {
     <section className="hr strip" aria-labelledby="hr-h">
       <div className="hr-top">
         <picture className="hr-pic">
-          <source media="(min-width: 700px)" type="image/avif" srcSet={`${w1a.src} 1920w, ${w2a.src} 2880w, ${w3a.src} 3840w`} sizes={WIDE_SIZE} />
-          <source media="(min-width: 700px)" type="image/webp" srcSet={`${w1.src} 1920w, ${w2.src} 2880w, ${w3.src} 3840w`} sizes={WIDE_SIZE} />
+          <source media="(min-aspect-ratio: 3/4)" type="image/avif" srcSet={`${w1a.src} 1920w, ${w2a.src} 2880w, ${w3a.src} 3840w`} sizes={WIDE_SIZE} />
+          <source media="(min-aspect-ratio: 3/4)" type="image/webp" srcSet={`${w1.src} 1920w, ${w2.src} 2880w, ${w3.src} 3840w`} sizes={WIDE_SIZE} />
           <source type="image/avif" srcSet={`${s1a.src} 900w, ${s2a.src} 1400w, ${s3a.src} 2000w`} sizes={SMALL_SIZE} />
           <img src={s1.src} srcSet={`${s1.src} 900w, ${s2.src} 1400w, ${s3.src} 2000w`} sizes={SMALL_SIZE} alt={d.most} fetchPriority="high" decoding="async" draggable={false} />
         </picture>
 
         <div className="hr-copy">
           <h1 id="hr-h"><span>{d.h[0]}</span> <span>{d.h[1]}</span></h1>
-          <div>
-            <p>{d.p}</p>
-            <div className="hr-act">
-              <Btn href="#zakazi">{d.a}</Btn>
-              <Btn href="#portfolio" tone="white">{d.b}</Btn>
-            </div>
+          <p>{d.p}</p>
+          <div className="hr-act">
+            <Btn href="#zakazi">{d.a}</Btn>
+            <Btn href="#portfolio" tone="white">{d.b}</Btn>
           </div>
         </div>
+
+        <a className="hr-sc" href="#primjeri" aria-label={d.down}>
+          <svg width="20" height="31" viewBox="0 0 20 31" aria-hidden="true"><rect x="1" y="1" width="18" height="29" rx="9" /><path className="tk" d="M10 7.5v4" /></svg>
+          <svg className="st" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4" /></svg>
+        </a>
       </div>
 
-      <div className="wrap hr-pick">
+      <div className="wrap hr-pick" id="primjeri">
         <h2 className="big">{d.pick}</h2>
         <div className="hr-tabs" role="tablist" aria-label={d.pick} ref={tabs} onKeyDown={onKey} onPointerEnter={() => setSeen(TRADES.map((_, i) => i))}>
           {TRADES.map((x, i) => (

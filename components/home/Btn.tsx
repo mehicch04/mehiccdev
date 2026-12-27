@@ -1,16 +1,12 @@
 type Props = { href: string; children: string; tone?: "white" | "navy" | "line"; onClick?: () => void };
 
 export function Btn({ href, children, tone, onClick }: Props) {
-  let n = 0;
   const ext = href.startsWith("http");
   return (
-    <a href={href} onClick={onClick} className={tone ? `hm-btn ${tone}` : "hm-btn"} aria-label={children} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-      <span className="hm-roll" aria-hidden="true">
-        {children.split(" ").map((w, i) => (
-          <span key={i}>
-            {w.split("").map((c, j) => <b key={j} data-c={c} style={{ "--i": n++ } as React.CSSProperties}>{c}</b>)}
-          </span>
-        ))}
+    <a href={href} onClick={onClick} className={tone ? `hm-btn go ${tone}` : "hm-btn go"} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <span>
+        {children}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13.5 5.5 20 12l-6.5 6.5" /></svg>
       </span>
     </a>
   );
