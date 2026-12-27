@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
-import sto1 from "./img/r-sto-1000.avif"; import sto2 from "./img/r-sto-1640.avif"; import sto3 from "./img/r-sto.webp";
-import sto4 from "./img/r-sto-m.avif"; import sto5 from "./img/r-sto-m.webp";
+import sto1 from "./img/r-st2-1000.avif"; import sto2 from "./img/r-st2-1640.avif"; import sto3 from "./img/r-st2.webp";
+import sto4 from "./img/r-st2-m.avif"; import sto5 from "./img/r-st2-m.webp";
 import ox1 from "./img/r-ox-640.avif"; import ox2 from "./img/r-ox-1000.avif"; import ox3 from "./img/r-ox.webp";
 import rb1 from "./img/r-rb-640.avif"; import rb2 from "./img/r-rb-1000.avif"; import rb3 from "./img/r-rb.webp";
 import rw1 from "./img/r-rbw-900.avif"; import rw2 from "./img/r-rbw-1700.avif"; import rw3 from "./img/r-rbw.webp";
@@ -17,7 +17,7 @@ import mx4 from "./img/r-mx-m.avif"; import mx5 from "./img/r-mx-m.webp";
 export type Room = { w: [StaticImageData, StaticImageData, StaticImageData]; m?: [StaticImageData, StaticImageData] };
 
 export const ROOMS = {
-  sto: { w: [sto1, sto2, sto3], m: [sto4, sto5] },
+  st2: { w: [sto1, sto2, sto3], m: [sto4, sto5] },
   ox: { w: [ox1, ox2, ox3] },
   rb: { w: [rb1, rb2, rb3] },
   rbw: { w: [rw1, rw2, rw3], m: [rb2, rb3] },

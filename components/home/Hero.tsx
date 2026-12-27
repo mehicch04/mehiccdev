@@ -7,7 +7,7 @@ import { Btn } from "./Btn";
 import { money } from "./money";
 import { Pic } from "./Pic";
 import { ROOMS } from "./rooms";
-import { SCREENS } from "./screens";
+import { screen } from "./screens";
 import { TRADES } from "./trades";
 import w1a from "./img/most-n-1920.avif";
 import w2a from "./img/most-n-2880.avif";
@@ -48,7 +48,8 @@ const T = {
 const EVERY = 5200;
 const WIDE_SIZE = "(max-aspect-ratio: 1/1) 141vh, 100vw";
 const SMALL_SIZE = "78vh";
-const LAP_SIZE = "(max-width: 699px) 76vw, (max-width: 999px) 50vw, 422px";
+const LAP_SIZE = "(max-width: 699px) 125vw, (max-width: 999px) 65vw, 557px";
+const PH_SIZE = "(max-width: 699px) 39vw, (max-width: 999px) 18vw, 154px";
 const ROOM_SIZE = "(max-width: 999px) 94vw, 800px";
 
 export function Hero() {
@@ -106,8 +107,6 @@ export function Hero() {
     (tabs.current?.children[i] as HTMLElement | undefined)?.focus({ preventScroll: true });
   };
 
-  const pics = SCREENS[l];
-
   return (
     <section className="hr strip" aria-labelledby="hr-h">
       <div className="hr-top">
@@ -148,9 +147,11 @@ export function Hero() {
             {([0, 1] as const).map((k) => (
               <div key={k} className={k ? "hr-scr hr-ph" : "hr-scr hr-lap"}>
                 {TRADES.map((x, i) => seen.includes(i) && (
-                  <img key={`${x.id}${l}`} src={pics[x.id][k].src} width={pics[x.id][k].width} height={pics[x.id][k].height}
-                    srcSet={k ? undefined : `${pics[x.id][2].src} 900w, ${pics[x.id][0].src} 1500w`} sizes={k ? undefined : LAP_SIZE}
-                    alt={i === on && !k ? x[l].alt : ""} data-on={i === on || undefined} loading="lazy" decoding="async" draggable={false} />
+                  <picture key={`${x.id}${l}`} data-on={i === on || undefined}>
+                    {!k && x.id !== "rac" && <source media="(max-width: 699px)" type="image/avif" srcSet={screen(x.id, 2, l).set} sizes={LAP_SIZE} />}
+                    <source type="image/avif" srcSet={screen(x.id, k, l).set} sizes={k ? PH_SIZE : LAP_SIZE} />
+                    <img src={screen(x.id, k, l).src} width={k ? 154 : 557} height={k ? 333 : 348} alt={i === on && !k ? x[l].alt : ""} loading="lazy" decoding="async" draggable={false} />
+                  </picture>
                 ))}
                 {k === 1 && (
                   <div className="hr-msg" key={on} aria-hidden="true">
@@ -160,7 +161,7 @@ export function Hero() {
                 )}
               </div>
             ))}
-            <Pic room={ROOMS.sto} alt="" sizes={ROOM_SIZE} c="hr-room" />
+            <Pic room={ROOMS.st2} alt="" sizes={ROOM_SIZE} c="hr-room" />
           </div>
           <div className="hr-all">
             {TRADES.map((x, i) => {
