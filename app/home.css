@@ -7,8 +7,7 @@
 .hr-pic img { display: block; width: 100%; height: 100%; }
 .hr-top[data-night] { background: #0B1433; }
 .hr-w { position: absolute; top: 0; bottom: 0; left: -37.264%; width: 180.566%; pointer-events: none; }
-.hr-w > img { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; }
-.hr-w > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 69.874%; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.hr-w > canvas { position: absolute; }
 .hr-copy { display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(var(--cy) - 26px); padding: 78px var(--pad) 0; text-align: center; }
 .hr h1 { font-size: clamp(36px, 11.2vw, 92px); line-height: 1; letter-spacing: -0.045em; font-stretch: 104%; font-weight: 680; }
 .hr h1 span { display: block; white-space: nowrap; }
