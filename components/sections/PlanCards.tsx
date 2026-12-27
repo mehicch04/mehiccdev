@@ -3,16 +3,17 @@
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Btn } from "@/components/home/Btn";
-import { halves, money } from "@/components/home/money";
+import { euro, halves, money } from "@/components/home/money";
 import { WHATSAPP } from "@/lib/contact";
+import { useKampanja } from "@/components/kampanja/Provider";
+import { FULL, dayLabel, type Active } from "@/lib/kampanja";
 
 const RATE = 1.95583;
-export const PROMO_END = new Date("2027-02-01T00:00:00+01:00").getTime();
 
 export type Kind = "web" | "app" | "rc";
 export type Lang = "bs" | "en";
-export type Plan = { name: string; size: string; tag: string; time: string; base?: string; top: string[]; more: string[]; price: number; old?: number; badge: string; what: string };
-type Raw = Omit<Plan, "price" | "old" | "badge" | "what">;
+export type Plan = { name: string; size: string; tag: string; time: string; base?: string; top: string[]; more: string[]; price: number; old?: number; what: string };
+type Raw = Omit<Plan, "price" | "old" | "what">;
 
 export const UI = {
   bs: {
@@ -20,7 +21,6 @@ export const UI = {
     showAll: (n: number) => (n === 1 ? "Još jedna stavka" : n < 5 ? `Još ${n} stavke` : `Još ${n} stavki`), showLess: "Prikažite manje",
     cta: "Zatražite ponudu", wa: "Pitajte na WhatsAppu",
     waText: (p: string, w: string) => `Pozdrav, zanima me paket ${p} (${w}).`,
-    promo: "Pro paket po novogodišnjoj cijeni do 31. januara 2027.",
     always: ["Bez provizije po rezervaciji", "Bez mjesečne pretplate", "Podaci su vaši", "90+ na Google mjerenju brzine"],
   },
   en: {
@@ -28,19 +28,14 @@ export const UI = {
     showAll: (n: number) => (n === 1 ? "One more item" : `${n} more items`), showLess: "Show less",
     cta: "Request an offer", wa: "Ask on WhatsApp",
     waText: (p: string, w: string) => `Hi, I'm interested in the ${p} package (${w}).`,
-    promo: "The Pro package is at its New Year price until 31 January 2027.",
     always: ["No fee per booking", "No monthly subscription", "Your data is yours", "90+ on Google's speed test"],
   },
 };
 
-const PRICES: Record<Kind, { price: number; old?: number }[]> = {
-  web: [{ price: 490 }, { price: 990, old: 1290 }, { price: 1490 }],
-  app: [{ price: 990 }, { price: 1790, old: 2290 }, { price: 2890 }],
-  rc: [{ price: 1290 }, { price: 2190, old: 2490 }, { price: 2990 }],
-};
-const BADGE: Record<Lang, Record<Kind, string>> = {
-  bs: { web: "Uvodna cijena", app: "Uvodna cijena", rc: "Novogodišnja cijena" },
-  en: { web: "Launch price", app: "Launch price", rc: "New Year price" },
+const PRICES: Record<Kind, number[]> = {
+  web: [490, FULL.web, 1490],
+  app: [990, FULL.app, 2890],
+  rc: [1290, FULL.rc, 2990],
 };
 export const KIND_SHORT: Record<Lang, Record<Kind, string>> = {
   bs: { web: "Sajt", app: "Aplikacija", rc: "Rent a car" },
@@ -136,27 +131,40 @@ const RAW: Record<Lang, Record<Kind, Raw[]>> = {
   },
 };
 
-export function plansFor(kind: Kind, lang: Lang): Plan[] {
-  return RAW[lang][kind].map((p, i) => ({ ...p, ...PRICES[kind][i], badge: BADGE[lang][kind], what: KIND_LABEL[lang][kind] }));
+export function plansFor(kind: Kind, lang: Lang, k: Active | null): Plan[] {
+  return RAW[lang][kind].map((p, i) => {
+    const full = PRICES[kind][i];
+    const sale = i === 1 ? k?.prices[kind] : undefined;
+    return { ...p, ...(sale ? { price: sale, old: full } : { price: full }), what: KIND_LABEL[lang][kind] };
+  });
+}
+
+export const saving = (p: Plan, l: Lang) => {
+  if (!p.old) return "";
+  return l === "bs" ? `Ušteda ${money(p.old - p.price, l)}` : `Save €${(euro(p.old) - euro(p.price)).toLocaleString("en-US")}`;
+};
+
+export function SaleNote({ k, lang, c = "sale-n" }: { k: Active; lang: Lang; c?: string }) {
+  return <p className={c}>{k.title[lang]} {lang === "bs" ? "do" : "until"} {dayLabel(k.to, lang)}</p>;
 }
 
 const other = (n: number, l: Lang) => (l === "en" ? `${n.toLocaleString("en-US")} KM` : `${(Math.round(n / RATE / 5) * 5).toLocaleString("de-DE")} €`);
 
-export function PlanCard({ p, i, lang, promo, href }: { p: Plan; i: number; lang: Lang; promo: boolean; href: string }) {
+export function PlanCard({ p, i, lang, href }: { p: Plan; i: number; lang: Lang; href: string }) {
   const d = UI[lang];
-  const deal = promo && p.old !== undefined;
+  const k = useKampanja();
   const [open, setOpen] = useState(false);
   const id = useId();
-  const price = deal ? p.price : (p.old ?? p.price);
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(d.waText(p.name, p.what))}`;
 
   return (
     <article className="pl" data-main={i === 1 || undefined} data-lite={i === 0 || undefined}>
       <p className="pl-s">{p.size}{i === 1 && <mark>{d.popular}</mark>}</p>
       <h3>{p.name}</h3>
-      <p className="pl-c"><b>{money(price, lang)}</b>{deal && <s>{money(p.old!, lang)}</s>}</p>
-      <p className="pl-h">{halves(price, lang).map((x) => <span key={x}>{x} </span>)}</p>
-      <p className="pl-t">{d.once}, {d.approx} {other(price, lang)}<br />{d.ready} {p.time}</p>
+      {p.old && k && <p className="sale-l"><span>{k.label[lang]}</span><b>{saving(p, lang)}</b></p>}
+      <p className="pl-c"><b>{money(p.price, lang)}</b>{p.old && <s>{money(p.old, lang)}</s>}</p>
+      <p className="pl-h">{halves(p.price, lang).map((x) => <span key={x}>{x} </span>)}</p>
+      <p className="pl-t">{d.once}, {d.approx} {other(p.price, lang)}<br />{d.ready} {p.time}</p>
       <p className="pl-g">{p.tag}</p>
       <ul>
         {p.base && <li className="b">{p.base}</li>}

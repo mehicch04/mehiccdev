@@ -8,12 +8,20 @@ const secure = [
   { key: "Cache-Control", value: "no-store" },
 ];
 
+const preview = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+  { key: "Cache-Control", value: "no-store" },
+];
+
 const nextConfig = {
   async headers() {
     return [
       { source: "/admin/:path*", headers: secure },
       { source: "/admin", headers: secure },
       { source: "/api/admin/:path*", headers: secure },
+      { source: "/pregled-kampanje", headers: preview },
     ];
   },
 };

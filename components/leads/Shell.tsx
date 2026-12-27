@@ -4,7 +4,7 @@ import { Suspense, createContext, useCallback, useContext, useEffect, useMemo, u
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
-import { Settings, Type, Bookmark, Building2, CalendarCheck, Languages, Shield, CalendarClock, Download, Flame, Globe2, Inbox, LogOut, Moon, Phone, Search, Sun, Clock3, CornerDownLeft } from "lucide-react";
+import { Settings, Type, BadgePercent, Bookmark, Building2, CalendarCheck, Languages, Shield, CalendarClock, Download, Flame, Globe2, Inbox, LogOut, Moon, Phone, Search, Sun, Clock3, CornerDownLeft } from "lucide-react";
 import type { Stage } from "@/lib/leads/types";
 import { Avatar, Kbd, MenuItem, Popover, StatusIcon, ToastProvider } from "./ui";
 import { setLang, useT } from "./I18n";
@@ -20,6 +20,7 @@ const NAV = [
   { href: "/admin/firme", label: "Firme", icon: Building2, key: "F" },
   { href: "/admin/pretraga", label: "Pretraga", icon: Search, key: "T" },
   { href: "/admin/termini", label: "Termini", icon: CalendarClock, key: "K" },
+  { href: "/admin/kampanja", label: "Kampanja", icon: BadgePercent, key: "A" },
 ];
 
 const VIEWS = [
@@ -269,11 +270,11 @@ function MobileNav({ queue, pending }: { queue: number; pending: number }) {
   const { t, lang, when, ago, p } = useT();
   const path = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden">
       {NAV.map(({ href, label, icon: Icon }) => {
         const active = href === "/admin" ? path === "/admin" : path.startsWith(href);
         return (
-          <Link key={href} href={href} className={clsx("relative flex h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem]", active ? "text-fg" : "text-fg-3")}>
+          <Link key={href} href={href} className={clsx("relative flex h-14 min-w-0 flex-col items-center justify-center gap-0.5 text-[0.59rem] min-[375px]:text-[0.6875rem]", active ? "text-fg" : "text-fg-3")}>
             <Icon className="h-5 w-5" strokeWidth={active ? 2 : 1.6} />
             {t(label)}
             {href === "/admin/pozivi" && queue > 0 && <span className="absolute right-[28%] top-1.5 h-1.5 w-1.5 rounded-full bg-alert" />}
@@ -313,6 +314,7 @@ function Palette({ open, onClose, leads }: { open: boolean; onClose: () => void;
       { id: "a-search", label: "Nova pretraga firmi", group: "Akcije", icon: <Search className="h-4 w-4" />, run: go("/admin/pretraga"), hint: "G T" },
       { id: "a-board", label: "Otvori tablu", group: "Akcije", icon: <Building2 className="h-4 w-4" />, run: go("/admin/firme?view=tabla") },
       { id: "a-termini", label: "Termini sa sajta", group: "Akcije", icon: <CalendarClock className="h-4 w-4" />, run: go("/admin/termini"), hint: "G K" },
+      { id: "a-kampanja", label: "Uredi kampanju", group: "Akcije", icon: <BadgePercent className="h-4 w-4" />, run: go("/admin/kampanja"), hint: "G A" },
       {
         id: "a-lang",
         label: "Prebaci na engleski",
@@ -447,7 +449,7 @@ export default function Shell({ children, leads, counts, demo }: { children: Rea
         return;
       }
       if (g) {
-        const map: Record<string, string> = { d: "/admin", p: "/admin/pozivi", f: "/admin/firme", t: "/admin/pretraga", b: "/admin/firme?view=tabla", k: "/admin/termini" };
+        const map: Record<string, string> = { d: "/admin", p: "/admin/pozivi", f: "/admin/firme", t: "/admin/pretraga", b: "/admin/firme?view=tabla", k: "/admin/termini", a: "/admin/kampanja" };
         const href = map[e.key.toLowerCase()];
         if (href) {
           e.preventDefault();

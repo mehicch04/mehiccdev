@@ -11,18 +11,21 @@ interface LanguageContextValue {
 const KEY = "mehiccdev-lang";
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>("bs");
+export function LanguageProvider({ children, force }: { children: React.ReactNode; force?: Language }) {
+  const [own, setLangState] = useState<Language>("bs");
+  const lang = force ?? own;
 
   useEffect(() => {
+    if (force) return;
     try {
       if (localStorage.getItem(KEY) === "en") setLangState("en");
     } catch {}
-  }, []);
+  }, [force]);
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   const setLang = (next: Language) => {
+    if (force) return;
     setLangState(next);
     try { localStorage.setItem(KEY, next); } catch {}
   };

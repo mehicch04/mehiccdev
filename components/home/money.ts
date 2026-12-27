@@ -1,6 +1,6 @@
 import type { Lang } from "@/components/sections/PlanCards";
 
-const euro = (n: number) => Math.round(n / 1.95583 / 5) * 5;
+export const euro = (n: number) => Math.round(n / 1.95583 / 5) * 5;
 
 export const money = (n: number, l: Lang) =>
   l === "bs" ? `${n.toLocaleString("de-DE")} KM` : `€${euro(n).toLocaleString("en-US")}`;

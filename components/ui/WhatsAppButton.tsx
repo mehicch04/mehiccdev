@@ -8,7 +8,7 @@ import { useFloat } from "@/components/ui/useFloat";
 export function WhatsAppButton() {
   const { lang } = useLanguage();
   const show = useFloat(500, "#zakazi, #kontakt, #upit, #prijava, footer");
-  const admin = usePathname()?.startsWith("/admin");
+  const admin = /^\/(admin|pregled)/.test(usePathname() ?? "");
 
   const href = waLink(lang);
   if (!href || admin) return null;

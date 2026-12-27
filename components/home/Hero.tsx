@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
-import { PROMO_END, plansFor, type Lang } from "@/components/sections/PlanCards";
+import { useKampanja } from "@/components/kampanja/Provider";
+import { Sale } from "@/components/kampanja/Sale";
+import { plansFor, type Lang } from "@/components/sections/PlanCards";
 import { Btn } from "./Btn";
 import { money } from "./money";
+import { Night } from "./Night";
 import { Pic } from "./Pic";
 import { ROOMS } from "./rooms";
 import { screen } from "./screens";
@@ -59,7 +62,8 @@ export function Hero() {
   const [on, setOn] = useState(0);
   const [seen, setSeen] = useState<number[]>([0]);
   const [auto, setAuto] = useState(false);
-  const [promo, setPromo] = useState(true);
+  const k = useKampanja();
+  const night = !!k && k.look !== "dan";
   const dev = useRef<HTMLDivElement>(null);
   const tabs = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
@@ -71,7 +75,6 @@ export function Hero() {
   const stop = () => { touched.current = true; setAuto(false); };
 
   useEffect(() => {
-    setPromo(Date.now() < PROMO_END);
     const el = dev.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(([e]) => setAuto(e.isIntersecting && !touched.current), { threshold: 0.35 });
@@ -109,13 +112,13 @@ export function Hero() {
 
   return (
     <section className="hr strip" aria-labelledby="hr-h">
-      <div className="hr-top">
-        <picture className="hr-pic">
+      <div className="hr-top" data-night={night || undefined} data-hero={night || undefined} data-sale={k ? "" : undefined}>
+        {night ? <Night alt={d.most} wide={WIDE_SIZE} small={SMALL_SIZE} fire={k.look === "vatromet"} /> : <picture className="hr-pic">
           <source media="(min-aspect-ratio: 3/4)" type="image/avif" srcSet={`${w1a.src} 1920w, ${w2a.src} 2880w, ${w3a.src} 3840w`} sizes={WIDE_SIZE} />
           <source media="(min-aspect-ratio: 3/4)" type="image/webp" srcSet={`${w1.src} 1920w, ${w2.src} 2880w, ${w3.src} 3840w`} sizes={WIDE_SIZE} />
           <source type="image/avif" srcSet={`${s1a.src} 900w, ${s2a.src} 1400w, ${s3a.src} 2000w`} sizes={SMALL_SIZE} />
           <img src={s1.src} srcSet={`${s1.src} 900w, ${s2.src} 1400w, ${s3.src} 2000w`} sizes={SMALL_SIZE} alt={d.most} fetchPriority="high" decoding="async" draggable={false} />
-        </picture>
+        </picture>}
 
         <div className="hr-copy">
           <h1 id="hr-h"><span>{d.h[0]}</span> <span>{d.h[1]}</span></h1>
@@ -125,6 +128,8 @@ export function Hero() {
             <Btn href="#portfolio" tone="white">{d.b}</Btn>
           </div>
         </div>
+
+        {k && <Sale k={k} l={l} />}
 
         <a className="hr-sc" href="#primjeri" aria-label={d.down}>
           <svg width="20" height="31" viewBox="0 0 20 31" aria-hidden="true"><rect x="1" y="1" width="18" height="29" rx="9" /><path className="tk" d="M10 7.5v4" /></svg>
@@ -166,8 +171,7 @@ export function Hero() {
           <div className="hr-all">
             {TRADES.map((x, i) => {
               const t = x[l];
-              const plan = plansFor(x.kind, l)[x.plan];
-              const cost = x.kind === "rc" && !promo && plan.old ? plan.old : plan.price;
+              const plan = plansFor(x.kind, l, k)[x.plan];
               const rc = x.id === "rac";
               return (
                 <div key={x.id} className="hr-info" id={`p-${x.id}`} role="tabpanel" aria-labelledby={`t-${x.id}`} data-on={i === on || undefined}>
@@ -177,7 +181,7 @@ export function Hero() {
                   </div>
                   <ul aria-label={d.get}>{t.get.map((g) => <li key={g}>{g}</li>)}</ul>
                   <dl>
-                    <div><dt>{d.price}</dt><dd>{d.from} {money(cost, l)}</dd><dd className="s">{d.once}</dd></div>
+                    <div><dt>{d.price}</dt><dd>{d.from} {money(plan.price, l)}</dd><dd className="s">{plan.old && <><s>{money(plan.old, l)}</s>, </>}{d.once}</dd></div>
                     <div><dt>{d.time}</dt><dd>{plan.time}</dd></div>
                   </dl>
                   <p className="hr-note">

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/ui/LanguageProvider";
-import { PROMO_END, UI, plansFor, type Kind, type Lang, type Plan } from "@/components/sections/PlanCards";
+import { useKampanja } from "@/components/kampanja/Provider";
+import { SaleNote, plansFor, saving, type Kind, type Lang } from "@/components/sections/PlanCards";
 import { Btn } from "./Btn";
 import { halves, money } from "./money";
 
@@ -48,13 +49,13 @@ export function Offer() {
   const l: Lang = lang === "en" ? "en" : "bs";
   const d = T[l];
   const [open, setOpen] = useState<Key | null>("web");
-  const [rcPromo, setRcPromo] = useState(true);
+  const sale = useKampanja();
   useEffect(() => {
-    setRcPromo(Date.now() < PROMO_END);
     if (window.innerWidth < 900) setOpen(null);
+    const show = (e: Event) => setOpen((e as CustomEvent<Key>).detail);
+    window.addEventListener("mdv:ponuda", show);
+    return () => window.removeEventListener("mdv:ponuda", show);
   }, []);
-
-  const cost = (p: Plan, k: Key) => (k === "rc" && !rcPromo && p.old ? p.old : p.price);
 
   return (
     <section id="usluge" className="strip of" aria-labelledby="of-h">
@@ -65,9 +66,9 @@ export function Offer() {
         <div className="of-list">
           {ORDER.map((k) => {
             const r = d.rows[k];
-            const plans = k === "mk" ? [] : plansFor(k, l);
+            const plans = k === "mk" ? [] : plansFor(k, l, sale);
             const on = open === k;
-            const min = k === "mk" ? (l === "en" ? "€30" : "60 KM") : money(Math.min(...plans.map((p) => cost(p, k))), l);
+            const min = k === "mk" ? (l === "en" ? "€30" : "60 KM") : money(Math.min(...plans.map((p) => p.price)), l);
             return (
               <div className="of-row" key={k} data-on={on || undefined}>
                 <h3>
@@ -84,14 +85,15 @@ export function Offer() {
                       <div className="of-mk"><p>{d.mk}</p><Btn href="#zakazi" tone="navy">{d.mkCta}</Btn></div>
                     ) : (
                       <>
-                        {k === "rc" && rcPromo && <p className="of-promo">{UI[l].promo}</p>}
+                        {sale?.prices[k] && <SaleNote k={sale} lang={l} c="sale-n of-promo" />}
                         <div className="of-plans">
                           {plans.map((p, i) => (
                             <div className="of-plan" key={p.name} data-main={i === 1 || undefined}>
                               <p className="of-size">{p.size}{i === 1 && <mark>{d.often}</mark>}</p>
                               <h4>{p.name}</h4>
-                              <p className="of-price"><b>{money(cost(p, k), l)}</b>{p.old && (k !== "rc" || rcPromo) && <s>{money(p.old, l)}</s>}</p>
-                              <p className="of-half">{halves(cost(p, k), l).map((x) => <span key={x}>{x} </span>)}</p>
+                              {p.old && sale && <p className="sale-l"><span>{sale.label[l]}</span><b>{saving(p, l)}</b></p>}
+                              <p className="of-price"><b>{money(p.price, l)}</b>{p.old && <s>{money(p.old, l)}</s>}</p>
+                              <p className="of-half">{halves(p.price, l).map((x) => <span key={x}>{x} </span>)}</p>
                               <p className="of-time">{d.once}, {p.time}</p>
                               <p className="of-tag">{p.tag}</p>
                               <ul>

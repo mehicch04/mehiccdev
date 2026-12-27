@@ -9,7 +9,7 @@ export function ScrollTopButton() {
   const { lang } = useLanguage();
   const show = useFloat(900, "#zakazi, #kontakt, #upit, #prijava");
   const wa = useFloat(500, "#zakazi, #kontakt, #upit, #prijava, footer");
-  const admin = usePathname()?.startsWith("/admin");
+  const admin = /^\/(admin|pregled)/.test(usePathname() ?? "");
 
   if (admin) return null;
 

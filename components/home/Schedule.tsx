@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/components/ui/LanguageProvider";
 import { plansFor, type Lang } from "@/components/sections/PlanCards";
+import { useKampanja } from "@/components/kampanja/Provider";
 import { money } from "./money";
 import bare from "./img/res-prazno.webp";
 import siteBs from "./img/res-d-bs.webp";
@@ -179,7 +180,8 @@ export function Schedule() {
     paint(f + w * part);
   };
 
-  const plan = plansFor(kind, l)[PLAN[kind]];
+  const sale = useKampanja();
+  const plan = plansFor(kind, l, sale)[PLAN[kind]];
   const cols = [...Array.from({ length: n }, (_, i) => `${d.week} ${i + 1}`), d.after];
   const now = Math.min(n, Math.floor(t.current + 1e-6));
   const px = (i: { src: string; width: number; height: number }) => ({ src: near ? i.src : undefined, width: i.width, height: i.height, alt: "", decoding: "async" as const, draggable: false });

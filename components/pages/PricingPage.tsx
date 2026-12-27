@@ -6,8 +6,9 @@ import { useLanguage } from "@/components/ui/LanguageProvider";
 import { Head } from "@/components/ui/kit";
 import { Faq } from "@/components/sections/Faq";
 import { Booking } from "@/components/sections/Booking";
-import { KIND_LABEL, KIND_SHORT, PROMO_END, PlanCard, UI, plansFor, type Kind, type Lang } from "@/components/sections/PlanCards";
+import { KIND_LABEL, KIND_SHORT, PlanCard, SaleNote, UI, plansFor, type Kind, type Lang } from "@/components/sections/PlanCards";
 import { money } from "@/components/home/money";
+import { useKampanja } from "@/components/kampanja/Provider";
 
 const KINDS: Kind[] = ["web", "app", "rc"];
 const CALC: Record<Kind, { v: number; vmax: number; n: number; nmax: number }> = {
@@ -127,12 +128,15 @@ export function PricingPage() {
   const [val, setVal] = useState(CALC.web.v);
   const [num, setNum] = useState(CALC.web.n);
   const [tier, setTier] = useState(1);
-  const [promo, setPromo] = useState(true);
-  useEffect(() => { setPromo(Date.now() < PROMO_END); }, []);
+  const k = useKampanja();
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("paket");
+    if (KINDS.includes(q as Kind)) choose(q as Kind);
+  }, []);
 
   const choose = (k: Kind) => { setKind(k); setVal(CALC[k].v); setNum(CALC[k].n); setTier(1); };
-  const plans = plansFor(kind, l);
-  const cost = (k: Kind, i: number) => { const p = plansFor(k, l)[i]; return k === "rc" && !promo && p.old ? p.old : p.price; };
+  const plans = plansFor(kind, l, k);
+  const cost = (x: Kind, i: number) => plansFor(x, l, k)[i].price;
   const days = Math.max(1, Math.ceil(cost(kind, tier) / ((val * num) / 30)));
 
   return (
@@ -163,9 +167,9 @@ export function PricingPage() {
           <div className="tabs" role="group" aria-label={d.tabs}>
             {KINDS.map((k) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => choose(k)}><span className="lg">{KIND_LABEL[l][k]}</span><span className="sm">{KIND_SHORT[l][k]}</span></button>)}
           </div>
-          {kind === "rc" && promo && <p className="promo">{u.promo}</p>}
+          {k?.prices[kind] && <SaleNote k={k} lang={l} />}
           <div className="pls">
-            {plans.map((p, i) => <PlanCard key={kind + p.name} p={p} i={i} lang={l} promo={kind !== "rc" || promo} href={kind === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"} />)}
+            {plans.map((p, i) => <PlanCard key={kind + p.name} p={p} i={i} lang={l} href={kind === "rc" ? "/rjesenja/rent-a-car#upit" : "#zakazi"} />)}
           </div>
           <ul className="inc">{u.always.map((a) => <li key={a}>{a}</li>)}</ul>
           {kind === "rc" && <p className="mt-6"><a href="/rjesenja/rent-a-car" className="hm-link">{d.rcMore}</a></p>}

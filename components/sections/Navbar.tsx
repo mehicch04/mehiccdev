@@ -7,6 +7,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { useLanguage } from "@/components/ui/LanguageProvider";
+import { useKampanja } from "@/components/kampanja/Provider";
 
 const LABELS = {
   bs: { services: "Usluge", portfolio: "Portfolio", about: "O nama", saas: "Rent a car", pricing: "Cjenovnik", contact: "Kontakt", book: "Zakažite poziv", call: "Nazovite 062 784 029", menu: "Otvorite meni", close: "Zatvorite meni", language: "Jezik", home: "mehiccdev, naslovna" },
@@ -23,13 +24,15 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
   const { lang, setLang }           = useLanguage();
   const L = LABELS[(lang as "bs" | "en")] ?? LABELS.bs;
   const pathname = usePathname();
+  const sale = useKampanja();
+  const over = overDark || (!!sale && sale.look !== "dan" && /^\/($|pregled)/.test(pathname ?? ""));
   const here = (h: string) => pathname === h || (h === "/portfolio" && ["/maximum", "/fast-furious"].includes(pathname ?? ""));
   const bookHref = BOOKING_PAGES.includes(pathname ?? "") ? "#zakazi" : "/zakazi";
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      if (!overDark) return;
+      if (!over) return;
       const hero = document.querySelector<HTMLElement>("[data-hero]");
       setPast(hero ? window.scrollY > hero.offsetTop + hero.offsetHeight - 64 : true);
     };
@@ -40,9 +43,9 @@ export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [overDark]);
+  }, [over]);
 
-  const dark = overDark && !past;
+  const dark = over && !past;
   const item = dark
     ? "text-[#CBD5E1] hover:text-white hover:bg-white/[0.07]"
     : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)]";

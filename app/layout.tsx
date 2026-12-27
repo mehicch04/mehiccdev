@@ -3,6 +3,9 @@ import Script from "next/script";
 import { ThemeProvider }    from "@/components/ui/ThemeProvider";
 import { LanguageProvider } from "@/components/ui/LanguageProvider";
 import { mona, monaExt } from "@/components/home/font";
+import { KampanjaProvider } from "@/components/kampanja/Provider";
+import { activate } from "@/lib/kampanja";
+import { getKampanja } from "@/lib/kampanjaDb";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { ScrollTopButton } from "@/components/ui/ScrollTopButton";
 import "./globals.css";
@@ -105,7 +108,8 @@ const JSON_LD = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const k = await getKampanja();
   return (
     <html lang="bs" suppressHydrationWarning>
       <head>
@@ -115,7 +119,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`antialiased ${mona.variable} ${monaExt.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false}>
           <LanguageProvider>
-            {children}
+            <KampanjaProvider value={k} initial={activate(k, Date.now())}>
+              {children}
+            </KampanjaProvider>
             <WhatsAppButton />
             <ScrollTopButton />
           </LanguageProvider>
