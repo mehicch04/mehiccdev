@@ -214,6 +214,9 @@ export default function Termini() {
   const [mailOn, setMailOn] = useState(true);
   const [fail, setFail] = useState("");
   const [loading, setLoading] = useState(true);
+  const [blocks, setBlocks] = useState<string[]>([]);
+  const [wait, setWait] = useState("");
+  const toast = useToast();
   const [sel, setSel] = useState<string | null>(null);
   const [wk, setWk] = useState(startWeek);
   const [tab, setTab] = useState<Tab>("pending");
@@ -225,8 +228,9 @@ export default function Termini() {
     setLoading(false);
     if (r?.status === 401) return window.location.reload();
     if (!r?.ok) return setFail(r?.status === 503 ? "Baza nije podešena. Na Vercelu poveži Upstash Redis (Storage)." : "Učitavanje nije uspjelo.");
-    const j = (await r.json()) as { bookings: Booking[]; meet: string; mail: boolean };
+    const j = (await r.json()) as { bookings: Booking[]; blocks?: string[]; meet: string; mail: boolean };
     setFail("");
+    setBlocks(j.blocks ?? []);
     setData(j.bookings);
     setMeetDefault(j.meet);
     setMailOn(j.mail);
@@ -255,6 +259,14 @@ export default function Termini() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  const mark = async (id: string, set: string[], clear: string[]) => {
+    setWait(id);
+    const r = await fetch("/api/admin/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ set, clear }) }).catch(() => null);
+    setWait("");
+    if (!r?.ok) return toast(t("Akcija nije uspjela, pokušaj ponovo."));
+    setBlocks(((await r.json()) as { blocks: string[] }).blocks);
+  };
 
   const saved = (b: Booking) => setData((d) => d.map((x) => (x.id === b.id ? b : x)));
 
@@ -374,7 +386,39 @@ export default function Termini() {
                     const b = at[`${key(d)} ${slot}`];
                     const past = key(d) < today;
                     const cls = clsx("h-16 border-l border-line p-1", ti < SLOTS.length - 1 && "border-b");
-                    if (!b) return <div key={key(d)} className={clsx(cls, past && "bg-bg-subtle")} />;
+                    if (!b) {
+                      if (key(d) <= today) return <div key={key(d)} className={clsx(cls, "bg-bg-subtle")} />;
+                      const one = `${key(d)} ${slot}`;
+                      const every = `w${d.getDay()} ${slot}`;
+                      const week = blocks.includes(every);
+                      if (week || blocks.includes(one)) {
+                        return (
+                          <div key={key(d)} className={cls}>
+                            <div className={clsx("flex h-full flex-col justify-between rounded-md bg-bg-muted px-2 py-1 transition-opacity", wait === one && "opacity-50")}>
+                              <p className="flex items-center justify-between text-sm font-medium text-fg-2">
+                                {t(week ? "Zauzeto svake sedmice" : "Zauzeto")}
+                                <button disabled={!!wait} onClick={() => mark(one, [], [one, every])} className="grid h-6 w-6 place-items-center rounded text-fg-3 hover:bg-bg-hover hover:text-fg" aria-label={t("Oslobodi termin")} title={t("Oslobodi termin")}>
+                                  <X className="h-3.5 w-3.5" />
+                                </button>
+                              </p>
+                              {!week && (
+                                <button disabled={!!wait} onClick={() => mark(one, [every], [one])} className="self-start text-xs text-fg-3 underline decoration-fg-4 underline-offset-2 hover:text-fg">
+                                  {t("Ponavljaj svake sedmice")}
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      }
+                      return (
+                        <div key={key(d)} className={cls}>
+                          <button disabled={!!wait} onClick={() => mark(one, [one], [])} className="group h-full w-full rounded-md px-2 text-left text-xs text-fg-4 transition-colors hover:bg-bg-hover hover:text-fg">
+                            <span className="group-hover:hidden group-focus-visible:hidden">{t("Slobodno")}</span>
+                            <span className="hidden group-hover:inline group-focus-visible:inline">{t("Označi kao zauzeto")}</span>
+                          </button>
+                        </div>
+                      );
+                    }
                     return (
                       <div key={key(d)} className={cls}>
                         <button
@@ -397,6 +441,7 @@ export default function Termini() {
               ))}
             </div>
           </div>
+          <p className="border-t border-line px-3.5 py-2.5 text-xs text-fg-3">{t("Klikni na slobodan termin kad imaš druge obaveze. Na sajtu se odmah vidi kao zauzet i niko ga ne može izabrati.")}</p>
         </section>
 
         <section className="mt-6 overflow-hidden rounded-lg border border-line">

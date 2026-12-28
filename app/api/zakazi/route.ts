@@ -3,7 +3,7 @@ import { rateLimit } from "@/lib/rateLimit";
 import { captureInbound } from "@/lib/leads/inbound";
 import { isBot } from "@/lib/spam";
 import { isE164 } from "@/lib/phone";
-import { dbReady, listBookings, newId, saveBooking, type Booking } from "@/lib/db";
+import { blocked, dbReady, listBlocks, listBookings, newId, saveBooking, type Booking } from "@/lib/db";
 import { clientMail, mailer, ownerMail, SITE } from "@/lib/mails";
 import { sarajevoToUtc } from "@/lib/calendar";
 
@@ -62,8 +62,8 @@ export async function POST(req: Request) {
   }
 
   try {
-    const all = await listBookings();
-    if (all.some((b) => b.date === date && b.time === time && (b.status === "pending" || b.status === "approved"))) {
+    const [all, blocks] = await Promise.all([listBookings(), listBlocks()]);
+    if (blocked(blocks, date, time) || all.some((b) => b.date === date && b.time === time && (b.status === "pending" || b.status === "approved"))) {
       return NextResponse.json({ error: "taken" }, { status: 409 });
     }
   } catch (err) {

@@ -19,8 +19,7 @@ const T = {
     role: "Osnivač, mehiccdev",
     title: "Upoznavanje i plan projekta",
     meta: ["30 minuta", "Google Meet ili telefon", "Pon, sri, pet i sub, od 11 do 15 h"],
-    thisWeek: "Ova sedmica",
-    nextWeek: "Sljedeća sedmica",
+    soon: "Najbliži slobodan termin",
     s1: "Izaberite dan",
     s2: "Izaberite vrijeme",
     s3: "Vaši podaci",
@@ -61,8 +60,7 @@ const T = {
     role: "Founder, mehiccdev",
     title: "Intro and project plan",
     meta: ["30 minutes", "Google Meet or phone", "Mon, Wed, Fri and Sat, 11am to 3pm"],
-    thisWeek: "This week",
-    nextWeek: "Next week",
+    soon: "Next available time",
     s1: "Pick a day",
     s2: "Pick a time",
     s3: "Your details",
@@ -105,14 +103,7 @@ const SLOTS = ["11:00", "12:00", "13:00", "14:00"];
 const day0 = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const pad = (n: number) => String(n).padStart(2, "0");
 const key = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const monday = (d: Date) => { const x = day0(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
-
-function plural(n: number, l: Lang) {
-  if (l === "en") return `${n} ${n === 1 ? "slot" : "slots"} left`;
-  const w = n % 10 === 1 && n % 100 !== 11 ? "slobodan termin" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "slobodna termina" : "slobodnih termina";
-  return `Još ${n} ${w}`;
-}
 
 type Status = "off" | "full" | "few" | "open";
 
@@ -144,7 +135,6 @@ export function Booking({ first: top = false }: { first?: boolean }) {
     do x.setDate(x.getDate() + 1); while (!OPEN.includes(x.getDay()));
     return x;
   }, [today]);
-  const base = first ? monday(first).getTime() : 0;
 
   const busy = (x: Date) => {
     const r = real[key(x)];
@@ -190,27 +180,23 @@ export function Booking({ first: top = false }: { first?: boolean }) {
     const offset = (new Date(y, m, 1).getDay() + 6) % 7;
     const n = new Date(y, m + 1, 0).getDate();
     const all = [...Array<null>(offset).fill(null), ...Array.from({ length: n }, (_, i) => new Date(y, m, i + 1))];
-    const rows: (Date | null)[][] = [];
-    for (let i = 0; i < all.length; i += 7) rows.push(all.slice(i, i + 7));
-    return rows.filter((r) => r.some((x) => x && x > today)).flat();
+    let cut = 0;
+    while (cut + 7 < all.length && !all.slice(cut, cut + 7).some((x) => x && x > today)) cut += 7;
+    const left = all.slice(cut);
+    const want = Math.max(21, Math.ceil(left.length / 7) * 7);
+    for (let i = 1; left.length < want; i++) left.push(new Date(y, m, n + i));
+    return left;
   }, [view, today]);
 
-  const [weekFree, weekTotal] = useMemo(() => {
-    if (!today || !base) return [0, 0];
-    let f = 0, t = 0;
-    for (let i = 0; i < 7; i++) {
-      const x = new Date(base); x.setDate(x.getDate() + i);
-      if (status(x) !== "off") { f += SLOTS.length - busy(x).length; t += SLOTS.length; }
-    }
-    return [f, t];
-  }, [today, base, real]);
-
   const ready = !!(today && view && sel);
-  const thisWeek = !!today && monday(today).getTime() === base;
   const taken = sel ? busy(sel) : [];
   const canPrev = !!(view && firstFree) && view.getFullYear() * 12 + view.getMonth() > firstFree.getFullYear() * 12 + firstFree.getMonth();
   const move = (k: number) => view && setView(new Date(view.getFullYear(), view.getMonth() + k, 1));
-  const when = sel ? (l === "en" ? `${d.dayLong[sel.getDay()]}, ${d.months[sel.getMonth()]} ${sel.getDate()}` : `${d.dayLong[sel.getDay()]}, ${sel.getDate()}. ${d.months[sel.getMonth()]}`) : "";
+  const long = (x: Date) => (l === "en" ? `${d.dayLong[x.getDay()]}, ${d.months[x.getMonth()]} ${x.getDate()}` : `${d.dayLong[x.getDay()]}, ${x.getDate()}.\u00a0${d.months[x.getMonth()]}`);
+  const when = sel ? long(sel) : "";
+  const soon = firstFree ? SLOTS.find((t) => !busy(firstFree).includes(t)) : undefined;
+  const last = cells[cells.length - 1];
+  const title = view ? (last && last.getMonth() !== view.getMonth() && cells.filter((x) => x && x.getMonth() !== view.getMonth()).length > 6 ? `${d.months[view.getMonth()]} ${l === "en" ? "and" : "i"} ${d.months[last.getMonth()]}` : `${d.months[view.getMonth()]} ${view.getFullYear()}`) : "\u00a0";
 
   const submit = async () => {
     if (!sel || !slot) return;
@@ -270,21 +256,17 @@ export function Booking({ first: top = false }: { first?: boolean }) {
                 <li key={i} className="flex items-center gap-3"><Icon size={16} className="shrink-0 text-[#8FB3D9]" /> {d.meta[i]}</li>
               ))}
             </ul>
-            <div className="mt-7 hidden rounded-2xl bg-white/[0.05] p-4 lg:mt-auto lg:block">
-              <p className="text-[14px] font-semibold">{thisWeek ? d.thisWeek : d.nextWeek}</p>
-              <div className="mt-2.5 flex gap-[3px]">
-                {Array.from({ length: weekTotal || 16 }, (_, i) => (
-                  <span key={i} className={`h-2 flex-1 rounded-[2px] ${ready && i < weekTotal - weekFree ? "bg-[#DC2626]" : "bg-white/20"}`} />
-                ))}
-              </div>
-              <p className={`!mt-2.5 text-[14px] font-medium text-[#E2E8F0] transition-opacity ${ready ? "opacity-100" : "opacity-0"}`}>{plural(weekFree, l)}</p>
-            </div>
+            <button type="button" disabled={!ready || !soon} onClick={() => { if (!firstFree || !soon) return; setView(new Date(firstFree.getFullYear(), firstFree.getMonth(), 1)); setSel(firstFree); setSlot(soon); setStep("pick"); setErr(""); }}
+              className="mt-7 hidden rounded-2xl bg-white/[0.06] p-4 text-left transition-colors hover:bg-white/[0.11] lg:mt-auto lg:block">
+              <span className="block text-[14px] text-[#A9B7CA]">{d.soon}</span>
+              <span className={`mt-1.5 block text-[16px] font-semibold leading-snug transition-opacity ${ready ? "opacity-100" : "opacity-0"}`}>{firstFree && soon ? `${long(firstFree)} ${d.at}\u00a0${soon}` : "\u00a0"}</span>
+            </button>
           </div>
 
           <div className={`border-b border-[#EEF2F6] p-6 sm:p-8 lg:border-b-0 lg:border-r ${step === "pick" ? "" : "hidden"}`}>
             <div className="flex items-center gap-2.5"><Num n={1} on={step === "pick"} /><p className="text-[15px] font-semibold text-[#0F172A]">{d.s1}</p></div>
             <div className="mt-5 flex items-center justify-between">
-              <p className="text-[16px] font-semibold capitalize text-[#0F172A]">{view ? `${d.months[view.getMonth()]} ${view.getFullYear()}` : " "}</p>
+              <p className="text-[16px] font-semibold text-[#0F172A] first-letter:uppercase">{title}</p>
               <div className="flex gap-1.5">
                 <button type="button" disabled={!canPrev} onClick={() => move(-1)} aria-label={d.prev} className="grid h-9 w-9 place-items-center rounded-xl border border-[#E2E8F0] text-[#0F172A] transition-colors hover:bg-[#F8FAFC] disabled:text-[#CBD5E1] disabled:hover:bg-transparent"><ChevronLeft size={17} /></button>
                 <button type="button" disabled={!ready} onClick={() => move(1)} aria-label={d.next} className="grid h-9 w-9 place-items-center rounded-xl border border-[#E2E8F0] text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"><ChevronRight size={17} /></button>

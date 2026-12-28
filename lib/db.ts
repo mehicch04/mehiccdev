@@ -58,4 +58,24 @@ export async function listBookings() {
   return vals.map(parse).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
 }
 
+const BKEY = "mehiccdev:blocks";
+const gb = globalThis as unknown as { __mdvBlocks?: Map<string, string> };
+const bmem = () => (gb.__mdvBlocks ??= new Map());
+
+export const isBlock = (k: string) => /^(\d{4}-\d{2}-\d{2}|w[0-6]) \d{2}:\d{2}$/.test(k);
+
+export async function listBlocks() {
+  return remote ? (await redis<string[] | null>(["HVALS", BKEY])) ?? [] : Array.from(bmem().values());
+}
+
+export async function setBlock(k: string, on: boolean) {
+  if (remote) await redis(on ? ["HSET", BKEY, k, k] : ["HDEL", BKEY, k]);
+  else if (on) bmem().set(k, k);
+  else bmem().delete(k);
+}
+
+export const weekKey = (date: string, time: string) => `w${new Date(`${date}T12:00:00Z`).getUTCDay()} ${time}`;
+
+export const blocked = (list: string[], date: string, time: string) => list.includes(`${date} ${time}`) || list.includes(weekKey(date, time));
+
 export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;

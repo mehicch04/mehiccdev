@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/adminAuth";
-import { dbReady, getBooking, listBookings, saveBooking } from "@/lib/db";
+import { dbReady, getBooking, isBlock, listBlocks, listBookings, saveBooking, setBlock } from "@/lib/db";
 import { clientMail, ics, mailer } from "@/lib/mails";
 
 export const runtime = "nodejs";
@@ -12,12 +12,32 @@ export async function GET(req: Request) {
   if (!(await isAdmin(req))) return deny();
   if (!dbReady()) return NextResponse.json({ error: "db_not_configured" }, { status: 503 });
   try {
+    const [bookings, blocks] = await Promise.all([listBookings(), listBlocks()]);
     return NextResponse.json(
-      { bookings: await listBookings(), meet: process.env.MEET_LINK ?? "", mail: !!process.env.RESEND_API_KEY },
+      { bookings, blocks, meet: process.env.MEET_LINK ?? "", mail: !!process.env.RESEND_API_KEY },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (err) {
     console.error("[admin] Čitanje baze nije uspjelo:", err);
+    return NextResponse.json({ error: "db_error" }, { status: 503 });
+  }
+}
+
+export async function POST(req: Request) {
+  if (!(await isAdmin(req))) return deny();
+  if (!dbReady()) return NextResponse.json({ error: "db_not_configured" }, { status: 503 });
+  const body = (await req.json().catch(() => null)) as { set?: string[]; clear?: string[] } | null;
+  const set = Array.isArray(body?.set) ? body.set : [];
+  const clear = Array.isArray(body?.clear) ? body.clear : [];
+  if (!set.length && !clear.length || ![...set, ...clear].every((k) => typeof k === "string" && isBlock(k)) || set.length + clear.length > 8) {
+    return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  }
+  try {
+    for (const k of clear) await setBlock(k, false);
+    for (const k of set) await setBlock(k, true);
+    return NextResponse.json({ blocks: await listBlocks() });
+  } catch (err) {
+    console.error("[admin] Zauzeti termini nisu sačuvani:", err);
     return NextResponse.json({ error: "db_error" }, { status: 503 });
   }
 }

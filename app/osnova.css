@@ -222,7 +222,7 @@ html.light .hm .svc .svc-c { margin-top: 6px; color: var(--mute); }
 html.light .hm .qa-l p { padding: 0 44px 24px 2px; font-size: 17px; line-height: 1.55; color: #3C4A61; text-wrap: pretty; }
 .qa-a { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 24px; }
 
-.frm { display: grid; gap: 40px; }
+.frm { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
 @media (max-width: 1023px) {
   .frm { gap: 26px; }
   .frm-l { display: contents; }
@@ -267,6 +267,7 @@ html.light .hm .frm-b .fine { margin-top: -8px; }
 .who { display: flex; align-items: center; gap: 15px; margin-top: 26px; }
 .who img { flex: none; width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
 html.light .hm .who p { font-size: 15.5px; line-height: 1.4; color: var(--mute); }
+.who > div { min-width: 0; overflow-wrap: anywhere; }
 .who b { display: block; font-size: 17px; font-weight: 600; color: var(--navy); }
 .who-h + .who { margin-top: 18px; }
 .who-h { margin-top: 38px; font-size: 18px; }
