@@ -13,7 +13,7 @@ const T = {
   bs: {
     h: "Platforma za nekretnine",
     sub: "Gradimo je za agencije i vlasnike nekretnina iz BiH, Srbije, Hrvatske i Crne Gore. Izlazi u oktobru 2027.",
-    pic: "Reljefna maketa Balkana, a ispred nje platforma na laptopu i telefonu", picNote: "Prikaz dizajna. Oglasi i cijene na slici su primjer.",
+    pic: "Platforma za nekretnine na laptopu i telefonu, sa vilom u Budvi", picNote: "Prikaz dizajna. Oglasi i cijene na slici su primjer.",
     primary: "Prijavite agenciju", secondary: "Zakažite poziv",
     what: "Manje prekucavanja, više vremena za kupce", whatSub: "Tri stvari na kojima trenutno radimo.",
     f: [
@@ -32,7 +32,7 @@ const T = {
   en: {
     h: "A real estate platform",
     sub: "We are building it for agencies and property owners in Bosnia and Herzegovina, Serbia, Croatia and Montenegro. It launches in October 2027.",
-    pic: "A relief model of the Balkans with the platform on a laptop and a phone in front of it", picNote: "Design preview. The listings and prices in the picture are examples.",
+    pic: "The real estate platform on a laptop and a phone, showing a villa in Budva", picNote: "Design preview. The listings and prices in the picture are examples.",
     primary: "Sign up your agency", secondary: "Book a call",
     what: "Less retyping, more time for buyers", whatSub: "Three things we are working on right now.",
     f: [

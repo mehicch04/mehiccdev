@@ -10,12 +10,12 @@ import { PROJECTS, type Project } from "./data";
 type L = "bs" | "en";
 const T = {
   bs: {
-    h: "Radovi", sub: "Tri projekta su završena i možete ih otvoriti odmah. Na ostala tri upravo radimo.",
+    h: "Radovi", sub: "Četiri projekta su završena i možete ih otvoriti odmah. Na ostala dva upravo radimo.",
     live: "Live", build: "U izradi", list: "Projekti", got: "Šta smo napravili", page: "Pogledajte projekat", site: "Otvorite", more: "Više o platformi",
     next: "Imate posao za koji ovo treba?", nextP: "Napišite nam čime se bavite. Javimo se u roku od 24 sata.", cta: "Pošaljite poruku",
   },
   en: {
-    h: "Our work", sub: "Three projects are finished and you can open them right away. We are working on the other three.",
+    h: "Our work", sub: "Four projects are finished and you can open them right away. We are working on the other two.",
     live: "Live", build: "In progress", list: "Projects", got: "What we built", page: "See the project", site: "Open", more: "More about the platform",
     next: "Need something like this for your business?", nextP: "Tell us what you do. We get back to you within 24 hours.", cta: "Send a message",
   },
@@ -23,6 +23,7 @@ const T = {
 
 const SIZES = {
   wide: "(max-width: 1311px) 94vw, 1200px",
+  over: "(max-width: 1311px) 94vw, 1200px",
   split: "(max-width: 1023px) 94vw, 700px",
   stage: "(max-width: 1699px) 100vw, 1700px",
   map: "100vw",
@@ -47,7 +48,7 @@ function One({ p, l }: { p: Project; l: L }) {
           <ul aria-label={d.got}>{p.got[l].map((x) => <li key={x}>{x}</li>)}</ul>
           {(p.page || p.site) && (
             <div className="pj-a">
-              {p.page && <Btn href={p.page} tone={p.shape === "map" ? "white" : "navy"}>{p.id === "nekretnine" ? d.more : d.page}</Btn>}
+              {p.page && <Btn href={p.page} tone="navy">{p.id === "nekretnine" ? d.more : d.page}</Btn>}
               {p.site && <a href={p.site} target="_blank" rel="noopener noreferrer" className="hm-link">{d.site} {p.url}</a>}
             </div>
           )}

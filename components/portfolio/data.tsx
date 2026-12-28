@@ -2,7 +2,7 @@ import { ROOMS, type Room } from "@/components/home/rooms";
 
 type L = "bs" | "en";
 export type Project = {
-  id: string; live: boolean; room: Room; shape: "wide" | "split" | "stage" | "map"; alt: Record<L, string>;
+  id: string; live: boolean; room: Room; shape: "wide" | "over" | "split" | "stage" | "map"; alt: Record<L, string>;
   name: Record<L, string>; kind: Record<L, string>; desc: Record<L, string>; got: Record<L, string[]>;
   does?: Record<L, [string, string][]>; note?: Record<L, string>;
   site?: string; page?: string; url?: string;
@@ -24,6 +24,20 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: "adnan-gosto", live: true, room: ROOMS.go, shape: "over", site: "https://adnangosto.com", url: "adnangosto.com",
+    alt: { bs: "Naslovna stranica na laptopu i panel na telefonu", en: "Home page on a laptop and the panel on a phone" },
+    name: { bs: "Adnan Gosto", en: "Adnan Gosto" },
+    kind: { bs: "Web aplikacija za trenera", en: "Web app for a coach" },
+    desc: {
+      bs: "Adnan je IFBB Pro trener čiji su takmičari osvojili Arnold Classic. Posjetilac izabere cilj, sajt mu predloži paket, a prijava kroz upitnik od šest koraka stiže Adnanu u panel.",
+      en: "Adnan is an IFBB Pro coach whose athletes have won the Arnold Classic. Visitors pick a goal, the site suggests a plan, and a six step questionnaire lands in Adnan's panel.",
+    },
+    got: {
+      bs: ["Paket predložen prema cilju", "Prijava u šest koraka", "Panel za cijeli sajt", "Galerija klijenata i rezultata", "Javni cjenovnik", "Automatski emailovi"],
+      en: ["Plan suggested by goal", "Six step application", "Panel for the whole site", "Gallery of clients and results", "Public price list", "Automatic emails"],
+    },
+  },
+  {
     id: "maximum", live: true, room: ROOMS.mx, shape: "split", page: "/maximum", site: "https://maximum-rent.vercel.app", url: "maximum-rent.vercel.app",
     alt: { bs: "Naslovna stranica Maximuma na laptopu", en: "Maximum home page on a laptop" },
     name: { bs: "Maximum Rent a Car", en: "Maximum Rent a Car" },
@@ -35,20 +49,6 @@ export const PROJECTS: Project[] = [
     got: {
       bs: ["Online rezervacije", "Panel za vlasnika", "Automatski ugovori", "Preuzimanje i povrat vozila", "4 jezika: HR, EN, DE i ES", "Google ocjena brzine 100"],
       en: ["Online bookings", "Owner's panel", "Automatic contracts", "Vehicle pickup and return", "4 languages: HR, EN, DE and ES", "Google speed score of 100"],
-    },
-  },
-  {
-    id: "adnan-gosto", live: true, room: ROOMS.go, shape: "wide", site: "https://adnangosto.com", url: "adnangosto.com",
-    alt: { bs: "Naslovna stranica na laptopu i panel na telefonu", en: "Home page on a laptop and the panel on a phone" },
-    name: { bs: "Adnan Gosto", en: "Adnan Gosto" },
-    kind: { bs: "Web aplikacija za trenera", en: "Web app for a coach" },
-    desc: {
-      bs: "Adnan je IFBB Pro trener čiji su takmičari osvojili Arnold Classic. Posjetilac izabere cilj, sajt mu predloži paket, a prijava kroz upitnik od šest koraka stiže Adnanu u panel.",
-      en: "Adnan is an IFBB Pro coach whose athletes have won the Arnold Classic. Visitors pick a goal, the site suggests a plan, and a six step questionnaire lands in Adnan's panel.",
-    },
-    got: {
-      bs: ["Paket predložen prema cilju", "Prijava u šest koraka", "Panel za cijeli sajt", "Galerija klijenata i rezultata", "Javni cjenovnik", "Automatski emailovi"],
-      en: ["Plan suggested by goal", "Six step application", "Panel for the whole site", "Gallery of clients and results", "Public price list", "Automatic emails"],
     },
   },
   {
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "nekretnine", live: false, room: ROOMS.ne, shape: "map", page: "/flagship",
-    alt: { bs: "Reljefna maketa Balkana s gradovima, a ispred nje platforma na laptopu i telefonu", en: "A relief model of the Balkans with cities, and the platform on a laptop and a phone in front of it" },
+    alt: { bs: "Platforma za nekretnine na laptopu i telefonu, sa vilom u Budvi", en: "The real estate platform on a laptop and a phone, showing a villa in Budva" },
     name: { bs: "Platforma za nekretnine", en: "Real estate platform" },
     kind: { bs: "Naš proizvod", en: "Our own product" },
     desc: {

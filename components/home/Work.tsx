@@ -24,10 +24,10 @@ const T = {
       altOld: "Stara naslovna stranica Maximuma", altNew: "Nova naslovna stranica Maximuma",
     },
     rv: {
-      label: "Recenzija klijenta", stars: "Ocjena 5 od 5", who: "Fast & Furious Rent a Car", where: "Banja Luka", yes: "Preporučuje saradnju",
+      label: "Recenzija klijenta", stars: "Ocjena 5 od 5", who: "Fast & Furious Rent a Car",
       h: "„Sve preporuke za Mehić Development!“",
-      p: ["Sa saradnjom sam izuzetno zadovoljan. Od samog početka komunikacija je bila na visokom nivou, uz maksimalnu posvećenost, profesionalnost i razumijevanje svih naših zahtjeva i ideja. Posebno bih istakao spremnost da sasluša prijedloge, prihvati sugestije i uloži dodatni trud kako bi konačan rezultat bio što kvalitetniji. Sve dogovorene izmjene i dorade rješavali smo kroz korektnu i otvorenu komunikaciju. ", "Dobio sam upravo ono što sam očekivao", ", a saradnju bih svakako preporučio svima koji traže pouzdanog, odgovornog i profesionalnog developera."],
-      when: "18. decembar 2026.", note: "", see: "Pogledajte projekat",
+      p: "Sa saradnjom sam izuzetno zadovoljan. Od samog početka komunikacija je bila na visokom nivou, uz maksimalnu posvećenost, profesionalnost i razumijevanje svih naših zahtjeva i ideja. Posebno bih istakao spremnost da sasluša prijedloge, prihvati sugestije i uloži dodatni trud kako bi konačan rezultat bio što kvalitetniji. Sve dogovorene izmjene i dorade rješavali smo kroz korektnu i otvorenu komunikaciju. Dobio sam upravo ono što sam očekivao, a saradnju bih svakako preporučio svima koji traže pouzdanog, odgovornog i profesionalnog developera.",
+      when: "18. decembar 2026.", note: "", see: "Pogledajte projekat", more: "Cijela recenzija",
     },
   },
   en: {
@@ -45,10 +45,10 @@ const T = {
       altOld: "The old Maximum home page", altNew: "The new Maximum home page",
     },
     rv: {
-      label: "Client review", stars: "Rated 5 out of 5", who: "Fast & Furious Rent a Car", where: "Banja Luka", yes: "Recommends us",
+      label: "Client review", stars: "Rated 5 out of 5", who: "Fast & Furious Rent a Car",
       h: "“Full recommendation for Mehić Development!”",
-      p: ["I am extremely satisfied with our cooperation. From the very beginning the communication was at a high level, with maximum dedication, professionalism and understanding of all our requests and ideas. I would especially point out the readiness to hear our proposals, accept suggestions and put in extra effort to make the final result as good as possible. We handled all agreed changes through fair and open communication. ", "I got exactly what I expected", ", and I would certainly recommend working together to anyone looking for a reliable, responsible and professional developer."],
-      when: "18 December 2026", note: "Translated from Bosnian", see: "See the project",
+      p: "I am extremely satisfied with our cooperation. From the very beginning the communication was at a high level, with maximum dedication, professionalism and understanding of all our requests and ideas. I would especially point out the readiness to hear our proposals, accept suggestions and put in extra effort to make the final result as good as possible. We handled all agreed changes through fair and open communication. I got exactly what I expected, and I would certainly recommend working together to anyone looking for a reliable, responsible and professional developer.",
+      when: "18 December 2026", note: "Translated from Bosnian", see: "See the project", more: "Full review",
     },
   },
 };
@@ -164,7 +164,8 @@ export function Work() {
   const { lang } = useLanguage();
   const d = T[lang === "en" ? "en" : "bs"];
   const [mx, mxSeen] = useSeen<HTMLDivElement>(0.45);
-  const [rv, rvSeen] = useSeen<HTMLElement>(0.5);
+  const [rv, rvSeen] = useSeen<HTMLElement>(0.35);
+  const [all, setAll] = useState(false);
 
   return (
     <section id="portfolio" className="strip wk" aria-labelledby="wk-h">
@@ -180,24 +181,16 @@ export function Work() {
           <Tile c="rb" href="/portfolio#roobet" n={d.rb.n} p={d.rb.p} s={d.live} room={ROOMS.rb} alt={d.rb.a} sizes={SMALL} />
 
           <figure className="wk-t rv" ref={rv} data-seen={rvSeen || undefined} aria-label={d.rv.label}>
-            <div className="rv-c">
-              <figcaption>
-                <img src={ffLogo.src} width={96} height={96} alt="" loading="lazy" />
-                <span><b>{d.rv.who}</b>{d.rv.where}</span>
-              </figcaption>
-              <p className="rv-s">
-                <span role="img" aria-label={d.rv.stars}>{[0, 1, 2, 3, 4].map((i) => <svg key={i} viewBox="0 0 20 20" aria-hidden="true" style={{ "--i": i } as React.CSSProperties}><path d="M10 1.4L12.6 6.9L18.6 7.7L14.2 11.8L15.3 17.8L10 14.9L4.7 17.8L5.8 11.8L1.4 7.7L7.4 6.9Z" /></svg>)}</span>
-                {d.rv.when}
-              </p>
-              <blockquote>
-                <p className="rv-h">{d.rv.h}</p>
-                <p>{d.rv.p[0]}<mark>{d.rv.p[1]}</mark>{d.rv.p[2]}</p>
-              </blockquote>
-              <div className="rv-f">
-                <span className="rv-ok"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.4L8.6 14L15 6.8" /></svg>{d.rv.yes}</span>
-                {d.rv.note && <span>{d.rv.note}</span>}
-              </div>
-            </div>
+            <span className="rv-s" role="img" aria-label={d.rv.stars}>{[0, 1, 2, 3, 4].map((i) => <svg key={i} viewBox="0 0 20 20" aria-hidden="true" style={{ "--i": i } as React.CSSProperties}><path d="M10 1.4L12.6 6.9L18.6 7.7L14.2 11.8L15.3 17.8L10 14.9L4.7 17.8L5.8 11.8L1.4 7.7L7.4 6.9Z" /></svg>)}</span>
+            <blockquote>
+              <p className="rv-h">{d.rv.h}</p>
+              <p id="rv-p" className="rv-p" data-all={all || undefined}>{d.rv.p}</p>
+              {!all && <button type="button" className="hm-link rv-m" aria-expanded={false} aria-controls="rv-p" onClick={() => setAll(true)}>{d.rv.more}</button>}
+            </blockquote>
+            <figcaption>
+              <img src={ffLogo.src} width={96} height={96} alt="" loading="lazy" />
+              <span><b>{d.rv.who}</b>{d.rv.when}{d.rv.note && <><br />{d.rv.note}</>}</span>
+            </figcaption>
             <a href="/fast-furious" className="hm-link">{d.rv.see}</a>
           </figure>
 
