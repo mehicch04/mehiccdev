@@ -4,7 +4,6 @@ import { useLanguage } from "@/components/ui/LanguageProvider";
 import { Booking } from "@/components/sections/Booking";
 import { Btn } from "@/components/home/Btn";
 import { Pic } from "@/components/home/Pic";
-import mxShot from "@/components/home/img/mx-novi-d.webp";
 import { PROJECTS, type Project } from "./data";
 
 type L = "bs" | "en";
@@ -24,8 +23,8 @@ const T = {
 const SIZES = {
   wide: "(max-width: 1311px) 94vw, 1200px",
   over: "(max-width: 1311px) 94vw, 1200px",
-  split: "(max-width: 1023px) 94vw, 700px",
-  stage: "(max-width: 1699px) 100vw, 1700px",
+  split: "(max-width: 1023px) 94vw, (max-width: 1279px) 56vw, 688px",
+  stage: "100vw",
   map: "100vw",
 };
 
@@ -36,7 +35,6 @@ function One({ p, l }: { p: Project; l: L }) {
       <div className="wrap">
         <div className="pj-i">
           <Pic room={p.room} alt={p.alt[l]} sizes={SIZES[p.shape]} />
-          {p.id === "maximum" && <img className="pj-mx" src={mxShot.src} width={mxShot.width} height={mxShot.height} alt="" loading="lazy" />}
         </div>
         <div className="pj-x">
           <div>

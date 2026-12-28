@@ -141,7 +141,7 @@ export function FastFuriousCaseStudy() {
               <div className="ph-act"><Btn href={SITE}>{d.visit}</Btn><Btn href="/rjesenja/rent-a-car#paketi" tone="line">{d.packs}</Btn></div>
             </div>
           </div>
-          <Pic room={ROOMS.ff} alt={d.roomAlt} sizes="(max-width: 1311px) 94vw, 1200px" c="cs-room" now />
+          <Pic room={ROOMS.ffp} alt={d.roomAlt} sizes="(max-width: 1311px) 94vw, 1200px" c="cs-room" now />
           <ul className="nums">{d.stats.map(([v, l]) => <li key={l}><b>{v}</b><span>{l}</span></li>)}</ul>
         </div>
       </section>

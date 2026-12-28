@@ -6,7 +6,6 @@ import { Booking } from "@/components/sections/Booking";
 import { Btn } from "@/components/home/Btn";
 import { Pic } from "@/components/home/Pic";
 import { ROOMS } from "@/components/home/rooms";
-import mxShot from "@/components/home/img/mx-novi-d.webp";
 import { Head, Lightbox, preloadImage, type ZoomState } from "@/components/ui/kit";
 import { Layer, Next, PhoneShot, Shot, ThemeTabs, type Theme } from "./parts";
 
@@ -98,8 +97,7 @@ export function MaximumCaseStudy() {
               <div className="ph-act"><Btn href={`https://${HOST}`}>{d.visit}</Btn><Btn href="/rjesenja/rent-a-car#kako-radi" tone="line">{d.demo}</Btn></div>
             </div>
             <div className="pj-i">
-              <Pic room={ROOMS.mx} alt={d.roomAlt} sizes="(max-width: 1023px) 94vw, 640px" now />
-              <img className="pj-mx" src={mxShot.src} width={mxShot.width} height={mxShot.height} alt="" />
+              <Pic room={ROOMS.mxp} alt={d.roomAlt} sizes="(max-width: 1023px) 94vw, 640px" now />
             </div>
           </div>
           <ul className="nums">{d.stats.map(([v, l]) => <li key={l}><b>{v}</b><span>{l}</span></li>)}</ul>

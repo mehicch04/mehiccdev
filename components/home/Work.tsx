@@ -145,8 +145,8 @@ function Compare({ d, go }: { d: (typeof T)["bs"]["mx"]; go: boolean }) {
   );
 }
 
-const BIG = "(max-width: 1099px) 94vw, 760px";
-const SMALL = "(max-width: 699px) 118vw, (max-width: 1099px) 60vw, 460px";
+const BIG = "(max-width: 1099px) 94vw, (max-width: 1279px) 57vw, 743px";
+const SMALL = "(max-width: 699px) 118vw, (max-width: 1099px) 60vw, (max-width: 1279px) 38vw, 440px";
 
 function Tile({ c, href, n, p, s, room, alt, sizes }: { c: string; href: string; n: string; p: string; s: string; room: Room; alt: string; sizes: string }) {
   return (

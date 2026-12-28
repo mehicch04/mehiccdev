@@ -10,7 +10,7 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    id: "fast-furious", live: true, room: ROOMS.ff, shape: "wide", page: "/fast-furious", site: "https://ff-rentacar.com", url: "ff-rentacar.com",
+    id: "fast-furious", live: true, room: ROOMS.ffp, shape: "wide", page: "/fast-furious", site: "https://ff-rentacar.com", url: "ff-rentacar.com",
     alt: { bs: "Kalendar flote na monitoru i izbor vozila na telefonu", en: "Fleet calendar on a monitor and car selection on a phone" },
     name: { bs: "Fast & Furious", en: "Fast & Furious" },
     kind: { bs: "Rent a car sistem", en: "Car rental system" },
@@ -24,7 +24,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "adnan-gosto", live: true, room: ROOMS.go, shape: "over", site: "https://adnangosto.com", url: "adnangosto.com",
+    id: "adnan-gosto", live: true, room: ROOMS.gop, shape: "over", site: "https://adnangosto.com", url: "adnangosto.com",
     alt: { bs: "Naslovna stranica na laptopu i panel na telefonu", en: "Home page on a laptop and the panel on a phone" },
     name: { bs: "Adnan Gosto", en: "Adnan Gosto" },
     kind: { bs: "Web aplikacija za trenera", en: "Web app for a coach" },
@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "maximum", live: true, room: ROOMS.mx, shape: "split", page: "/maximum", site: "https://maximum-rent.vercel.app", url: "maximum-rent.vercel.app",
+    id: "maximum", live: true, room: ROOMS.mxp, shape: "split", page: "/maximum", site: "https://maximum-rent.vercel.app", url: "maximum-rent.vercel.app",
     alt: { bs: "Naslovna stranica Maximuma na laptopu", en: "Maximum home page on a laptop" },
     name: { bs: "Maximum Rent a Car", en: "Maximum Rent a Car" },
     kind: { bs: "Rent a car sistem", en: "Car rental system" },
@@ -52,7 +52,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "roobet", live: true, room: ROOMS.rbw, shape: "stage", site: "https://roobet.com/", url: "roobet.com",
+    id: "roobet", live: true, room: ROOMS.rbp, shape: "stage", site: "https://roobet.com/", url: "roobet.com",
     alt: { bs: "Roobet na laptopu i telefonu, na stolu za rulet", en: "Roobet on a laptop and a phone, on a roulette table" },
     name: { bs: "Roobet Rewards", en: "Roobet Rewards" },
     kind: { bs: "Dizajn za online casino", en: "Design for an online casino" },
@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "oxybaric", live: false, room: ROOMS.oxw, shape: "split",
+    id: "oxybaric", live: false, room: ROOMS.oxp, shape: "split",
     alt: { bs: "Hiperbarična komora u centru i sajt OxyBarica na laptopu", en: "A hyperbaric chamber at the center and the OxyBaric website on a laptop" },
     name: { bs: "OxyBaric Mostar", en: "OxyBaric Mostar" },
     kind: { bs: "Sajt centra za oporavak", en: "Website of a recovery center" },
