@@ -14,7 +14,13 @@ import s1 from "./img/most-ngu-1240.webp";
 import s2a from "./img/most-ngu-1595.avif";
 import s2 from "./img/most-ngu-1595.webp";
 
-const Vatromet = dynamic(() => import("./Vatromet").then((m) => m.Vatromet), { ssr: false });
+const Vatromet = dynamic(
+  () => {
+    const load = () => import("./Vatromet").then((m) => m.Vatromet);
+    return load().catch(() => new Promise((r) => { setTimeout(r, 2500); }).then(load)).catch(() => () => null);
+  },
+  { ssr: false },
+);
 
 export function Night({ alt, wide, small, fire }: { alt: string; wide: string; small: string; fire: boolean }) {
   return (

@@ -83,6 +83,14 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
+    let id = 0;
+    const all = () => { id = window.setTimeout(() => setSeen(TRADES.map((_, i) => i)), 1600); };
+    if (document.readyState === "complete") all();
+    else window.addEventListener("load", all, { once: true });
+    return () => { window.clearTimeout(id); window.removeEventListener("load", all); };
+  }, []);
+
+  useEffect(() => {
     if (!auto) return;
     const next = (on + 1) % TRADES.length;
     const pre = window.setTimeout(() => setSeen((s) => (s.includes(next) ? s : [...s, next])), 700);

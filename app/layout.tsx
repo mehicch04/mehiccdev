@@ -8,6 +8,7 @@ import { activate } from "@/lib/kampanja";
 import { getKampanja } from "@/lib/kampanjaDb";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { ScrollTopButton } from "@/components/ui/ScrollTopButton";
+import { Rezerva } from "@/components/ui/Rezerva";
 import "./globals.css";
 import "./osnova.css";
 
@@ -51,6 +52,8 @@ export const metadata: Metadata = {
 };
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
+const RETRY = `(function(){var k="mdv-ponovo";function go(){if(performance.now()>20000||location.pathname.indexOf("/admin")===0)return;try{var t=+sessionStorage.getItem(k)||0;if(Date.now()-t<60000)return;sessionStorage.setItem(k,Date.now())}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||!t.tagName)return;if(t.tagName==="SCRIPT"&&/_next\\/static/.test(t.src)&&!t.dataset.webpack)go();if(t.tagName==="LINK"&&t.rel==="stylesheet"&&/_next\\/static/.test(t.href))go()},true)})()`;
 
 const SITE = "https://mehiccdev.com";
 const OG = [`${SITE}/og/mehiccdev.jpg`, `${SITE}/og/mehiccdev-kvadrat.jpg`];
@@ -113,6 +116,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="bs" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: RETRY }} />
         <script type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       </head>
@@ -124,6 +128,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </KampanjaProvider>
             <WhatsAppButton />
             <ScrollTopButton />
+            <Rezerva />
           </LanguageProvider>
         </ThemeProvider>
         {GA_ID && (
